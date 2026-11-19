@@ -3,15 +3,12 @@
 import Image from "next/image";
 import { PROFILES } from "@/data";
 import type { Profile } from "@/types";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import Link from "next/link";
 
 function ProfileCard({ profile }: { profile: Profile }) {
   return (
     <Link
-      href={VELLOEARN_REGISTER_URL}
-      target="_blank"
-      rel="noopener noreferrer"
+      href="/dashboard/chatting"
       className="group relative rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 aspect-[2/3] block"
     >
       <Image
@@ -22,7 +19,7 @@ function ProfileCard({ profile }: { profile: Profile }) {
         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-      
+
       <div className="absolute top-3 right-3">
         <span className="flex items-center gap-1.5 bg-emerald-500 text-white text-[10px] font-semibold px-2 py-1 rounded-full">
           <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
@@ -63,7 +60,7 @@ export default function ChattingGrid() {
             </p>
           </div>
           <Link
-            href="/earn/chatting"
+            href="/dashboard/chatting"
             className="text-sm font-semibold text-rose-500 hover:text-rose-600 transition-colors shrink-0"
           >
             See all active chatters →

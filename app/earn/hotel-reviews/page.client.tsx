@@ -414,9 +414,7 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
 
               <div className="flex flex-col sm:flex-row gap-3 mb-10">
                 <Link
-                  href={VELLOEARN_REGISTER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/dashboard/hotels"
                   className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
                 >
                   Browse Open Reviews →
@@ -496,14 +494,12 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
 
                 <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
                   <span className="text-gray-400">+{HOTELS.length - 5} more tasks</span>
-                  <a
-                    href={VELLOEARN_REGISTER_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/dashboard/hotels"
                     className="text-rose-500 font-medium hover:text-rose-600 transition-colors"
                   >
                     See all →
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -583,14 +579,12 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
             <p>Payouts are per completed review. Tasks refresh daily.</p>
-            <a
-              href={VELLOEARN_REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/dashboard/hotels"
               className="font-semibold text-rose-500 hover:text-rose-600 transition-colors"
             >
               See all open tasks →
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -616,9 +610,7 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
           </div>
           <div className="mt-10 text-center">
             <Link
-              href={VELLOEARN_REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/dashboard/hotels"
               className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-10 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95"
             >
               Start Reviewing →
@@ -718,14 +710,14 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link
+            <a
               href={VELLOEARN_REGISTER_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-rose-600 font-semibold text-sm hover:text-rose-700 transition inline-flex items-center gap-1"
             >
               Still have questions? Ask us directly →
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -791,9 +783,7 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
             Free to join · Instant {geo.payoutMethods} payouts · No experience needed
           </p>
           <Link
-            href={VELLOEARN_REGISTER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/dashboard/hotels"
             className="inline-block bg-white text-rose-600 font-bold px-10 py-4 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all duration-150"
           >
             Start Reviewing →

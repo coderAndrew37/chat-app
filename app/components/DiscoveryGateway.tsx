@@ -1,7 +1,8 @@
 "use client";
 
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 type Choice = "hotels" | "chatting" | null;
 
@@ -15,7 +16,7 @@ export default function DiscoveryGateway({ onChoice, isOpen }: DiscoveryGatewayP
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111111]/95 backdrop-blur-sm p-4 sm:p-6 animate-in fade-in duration-300">
-      {/* Close Button */}
+      {/* Close — dismisses the modal and falls through to the hotels default */}
       <button
         onClick={() => onChoice(null)}
         className="absolute top-6 right-6 p-2 rounded-full bg-white/10 text-white/60 hover:text-white hover:bg-white/20 transition-all"
@@ -34,14 +35,14 @@ export default function DiscoveryGateway({ onChoice, isOpen }: DiscoveryGatewayP
             Review Hotels
           </h1>
           <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
-            Choose the activity you want to explore. You will be taken directly to the section you select.
+            Pick a track and start earning — both take under 2 minutes to begin.
           </p>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
-          {/* Option 1: Chatting */}
-          <button
-            onClick={() => onChoice("chatting")}
+          {/* Option 1: Chatting → /dashboard/chatting */}
+          <Link
+            href="/dashboard/chatting"
             className="group relative flex flex-col text-left overflow-hidden rounded-2xl bg-[#1a1a1a] border border-white/10 hover:border-amber-500/50 transition-all duration-300"
           >
             <div className="absolute inset-0 bg-gradient-to-t from-[#111] via-[#111]/80 to-transparent z-10" />
@@ -58,15 +59,16 @@ export default function DiscoveryGateway({ onChoice, isOpen }: DiscoveryGatewayP
               <p className="text-sm text-gray-400 leading-relaxed mb-6 flex-1">
                 Chat lonely foreigners from around the globe who need someone to talk to and keep them company.
               </p>
-              <div className="w-full bg-amber-500 text-black font-bold text-sm uppercase tracking-wide py-3.5 rounded-lg text-center group-hover:bg-amber-400 transition-colors">
-                Chat with Foreigners
+              <div className="flex items-center justify-center gap-2 w-full bg-amber-500 text-black font-bold text-sm uppercase tracking-wide py-3.5 rounded-lg text-center group-hover:bg-amber-400 transition-colors">
+                Start Chatting Now
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </div>
             </div>
-          </button>
+          </Link>
 
-          {/* Option 2: Hotel Reviews */}
-          <button
-            onClick={() => onChoice("hotels")}
+          {/* Option 2: Hotel Reviews → /dashboard/hotels */}
+          <Link
+            href="/dashboard/hotels"
             className="group relative flex flex-col text-left overflow-hidden rounded-2xl bg-[#1a1a1a] border border-white/10 hover:border-amber-500/50 transition-all duration-300"
           >
             <div className="absolute inset-0 bg-gradient-to-t from-[#111] via-[#111]/80 to-transparent z-10" />
@@ -83,11 +85,12 @@ export default function DiscoveryGateway({ onChoice, isOpen }: DiscoveryGatewayP
               <p className="text-sm text-gray-400 leading-relaxed mb-6 flex-1">
                 Explore hotel rooms, interior designs and food choices. Rate and review hotels and discover the hotel-review opportunity.
               </p>
-              <div className="w-full bg-amber-500 text-black font-bold text-sm uppercase tracking-wide py-3.5 rounded-lg text-center group-hover:bg-amber-400 transition-colors">
-                Review Hotels
+              <div className="flex items-center justify-center gap-2 w-full bg-amber-500 text-black font-bold text-sm uppercase tracking-wide py-3.5 rounded-lg text-center group-hover:bg-amber-400 transition-colors">
+                Start Reviewing Now
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </div>
             </div>
-          </button>
+          </Link>
         </div>
       </div>
     </div>

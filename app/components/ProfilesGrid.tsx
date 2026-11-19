@@ -5,7 +5,6 @@ import { PROFILES } from "@/data";
 import type { Profile } from "@/types";
 import LiveForeignersOnline from "./LiveForeignersOnline";
 
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants"; // Import the constant
 import Link from "next/link";
 
 // Individual card — lock icon overlay, no "Chat Now" button
@@ -13,9 +12,7 @@ import Link from "next/link";
 function ProfileCard({ profile }: { profile: Profile }) {
   return (
     <Link
-      href={VELLOEARN_REGISTER_URL}
-   
-      rel="noopener noreferrer"
+      href="/dashboard/chatting"
       className="group relative rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 aspect-[2/3] block"
     >
       <Image
@@ -119,14 +116,12 @@ export default function ProfilesGrid({ onApplyClick }: ProfilesGridProps) {
               <p className="text-gray-500 text-sm mb-5">
                 Apply to unlock access and start earning
               </p>
-              <a
-                href={VELLOEARN_REGISTER_URL}
-             
-                rel="noopener noreferrer"
+              <Link
+                href="/dashboard/chatting"
                 className="bg-rose-500 hover:bg-rose-600 text-white font-bold px-7 py-3 rounded-full shadow-md shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-sm inline-block"
               >
                 Apply to Join the Team
-              </a>
+              </Link>
             </div>
           </div>
         </div>

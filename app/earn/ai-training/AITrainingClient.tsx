@@ -43,11 +43,11 @@ interface AITask {
   category: string;
   title: string;
   description: string;
-  payPerTask: number; // KES equivalent
+  payPerTask: number;
   estMinutes: number;
   difficulty: "Beginner" | "Intermediate" | "Language";
   urgency: "Open" | "Urgent" | "High demand" | "New" | "Premium" | "Consistent";
-  thumbnail: string; // NEW — small visual per task
+  thumbnail: string;
 }
 
 interface LocalizationConfig {
@@ -65,7 +65,6 @@ interface LocalizationConfig {
   objections: { q: string; a: string }[];
 }
 
-// Unsplash thumbnails per task category — small, illustrative, not stock-photo-corporate
 const THUMBS = {
   rate: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=250&fit=crop&q=80",
   label: "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=400&h=250&fit=crop&q=80",
@@ -190,7 +189,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     currency: "KES",
     wallet: "M-Pesa",
     fxFromKES: 1,
-    heroSubText: "Free to join · Instant M-Pesa payouts · No experience needed",
+    heroSubText: "Instant M-Pesa payouts · No experience needed",
     dialectNote: "Your Swahili, your slang, your clarity.",
     tasksSectionNote:
       "Your real responses help train models to understand how Kenyans actually talk.",
@@ -200,7 +199,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       "M-Pesa alongside standard bank transfers, converting cleanly into KES",
     howItWorks: [
       {
-        title: "1. Sign up free",
+        title: "1. Sign up",
         body: "Create your account, verify your phone. No fees, no CV, no interview. Active within minutes.",
       },
       {
@@ -257,7 +256,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     currency: "UGX",
     wallet: "MTN MoMo & Airtel Money",
     fxFromKES: 28,
-    heroSubText: "Free to join · Instant Mobile Money payouts · No experience needed",
+    heroSubText: "Easy to join · Instant Mobile Money payouts · No experience needed",
     dialectNote: "Your local phrasing, your context, your clarity.",
     tasksSectionNote:
       "Your real responses help train models to understand localized phrases used across Uganda.",
@@ -267,7 +266,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       "MTN Mobile Money and Airtel Money alongside standard bank transfers, converting cleanly into UGX",
     howItWorks: [
       {
-        title: "1. Sign up free",
+        title: "1. Sign up",
         body: "Create your account, verify your phone. No fees, no CV, no interview.",
       },
       {
@@ -324,7 +323,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     currency: "GHS",
     wallet: "MTN MoMo & Telecel Cash",
     fxFromKES: 0.11,
-    heroSubText: "Free to join · Instant Mobile Money payouts · No experience needed",
+    heroSubText: "Easy to join · Instant Mobile Money payouts · No experience needed",
     dialectNote: "Your local expressions, your context, your clarity.",
     tasksSectionNote:
       "Your inputs train AI to accurately process West African English and localized terms.",
@@ -334,7 +333,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       "MTN Mobile Money and Telecel Cash alongside direct local bank routing, converting cleanly into GHS",
     howItWorks: [
       {
-        title: "1. Sign up free",
+        title: "1. Sign up",
         body: "Create your account, verify your phone. No fees, no CV, no interview.",
       },
       {
@@ -412,7 +411,7 @@ const DIFFICULTY_STYLES: Record<AITask["difficulty"], string> = {
   Language: "text-violet-600",
 };
 
-// ─── Task card (NOW WITH IMAGE) ──────────────────────────────────────────────
+// ─── Task card ───────────────────────────────────────────────────────────────
 
 function TaskCard({ task, geo }: { task: AITask; geo: LocalizationConfig }) {
   return (
@@ -483,14 +482,12 @@ function TaskCard({ task, geo }: { task: AITask; geo: LocalizationConfig }) {
           </span>
         </div>
 
-        <a
-          href={VELLOEARN_REGISTER_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/dashboard/ai-training"
           className="block text-center bg-gray-900 hover:bg-violet-500 text-white text-xs font-bold py-2.5 rounded-lg transition-colors"
         >
           Apply for this task
-        </a>
+        </Link>
       </div>
     </div>
   );
@@ -591,14 +588,12 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 mb-8">
-                <a
-                  href={VELLOEARN_REGISTER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/dashboard/ai-training"
                   className="bg-violet-500 hover:bg-violet-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-violet-200 transition-all hover:scale-105 active:scale-95 text-center"
                 >
                   Browse Open Tasks →
-                </a>
+                </Link>
                 <a
                   href="#tasks"
                   className="bg-white hover:bg-gray-50 text-gray-600 font-semibold text-base px-8 py-4 rounded-full border border-gray-200 shadow-sm transition-all hover:scale-105 active:scale-95 text-center"
@@ -685,14 +680,12 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
             <p>Payouts shown are per completed task. Quality approval required.</p>
-            <a
-              href={VELLOEARN_REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/dashboard/ai-training"
               className="font-semibold text-violet-500 hover:text-violet-600 transition-colors"
             >
               See all open tasks →
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -725,14 +718,12 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
             ))}
           </div>
           <div className="mt-10 text-center">
-            <a
-              href={VELLOEARN_REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/dashboard/ai-training"
               className="inline-block bg-violet-500 hover:bg-violet-600 text-white font-bold text-base px-10 py-4 rounded-full shadow-lg shadow-violet-200 transition-all hover:scale-105 active:scale-95"
             >
               Browse Open Tasks →
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -953,19 +944,17 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
             Pick a task. Start earning this week.
           </h2>
           <p className="text-violet-100 mb-8 leading-relaxed">
-            Free to join. No experience needed. Your first completed task could be your
+            Easy to join. No experience needed. Your first completed task could be your
             first payout.
           </p>
-          <a
-            href={VELLOEARN_REGISTER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/dashboard/ai-training"
             className="inline-block bg-white text-violet-600 font-bold text-base px-10 py-4 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all"
           >
             Browse Open Tasks →
-          </a>
+          </Link>
           <p className="text-violet-200 text-xs mt-4">
-            Free to join · Instant {geo.wallet} payouts · No experience needed
+             Instant {geo.wallet} payouts · No experience needed
           </p>
         </div>
       </section>

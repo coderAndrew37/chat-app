@@ -1,21 +1,22 @@
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import Image from "next/image";
+import Link from "next/link";
 
 type Choice = "hotels" | "chatting" | null;
 
 export default function Hero({ choice }: { choice: Choice }) {
   const isChatting = choice === "chatting";
 
-  const title = isChatting 
-    ? "Get paid to chat with foreigners." 
+  const title = isChatting
+    ? "Get paid to chat with foreigners."
     : "Get paid to review hotels across Kenya.";
-    
+
   const description = isChatting
     ? "Chat with lonely foreigners looking for conversation. Make friends, share your culture, and earn money instantly. No experience needed."
     : "Real properties need real reviews. Pick a hotel, complete the review task, earn KES 250–800 per approved submission. Paid straight to M-Pesa.";
 
   const badgeText = isChatting ? "Remote Chatting · Most Popular" : "Hotel review tasks · Kenya";
   const primaryCta = isChatting ? "Start chatting now" : "Browse open reviews";
+  const primaryHref = isChatting ? "/dashboard/chatting" : "/dashboard/hotels";
   const secondaryCta = isChatting ? "See active chatters below ↓" : "See hotels below ↓";
   const secondaryHref = isChatting ? "#chatting" : "#hotels";
 
@@ -35,14 +36,12 @@ export default function Hero({ choice }: { choice: Choice }) {
               {description}
             </p>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-              <a
-                href={VELLOEARN_REGISTER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={primaryHref}
                 className="bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3.5 rounded-lg transition-colors text-sm shadow-sm"
               >
                 {primaryCta}
-              </a>
+              </Link>
               <a
                 href={secondaryHref}
                 className="text-gray-700 hover:text-gray-900 font-semibold text-sm px-4 py-3.5"
@@ -64,7 +63,7 @@ export default function Hero({ choice }: { choice: Choice }) {
             <div className="absolute inset-0 grid grid-cols-2 gap-3">
               <div className="relative rounded-2xl overflow-hidden">
                 <Image
-                  src={isChatting 
+                  src={isChatting
                     ? "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=900&fit=crop&q=80"
                     : "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=900&fit=crop&q=80"
                   }

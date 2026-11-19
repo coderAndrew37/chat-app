@@ -5,7 +5,6 @@ import DeepDiveAccordion from "./DeepDiveAccordion";
 import Requirements from "./Requirements";
 import SmartImage from "./SmartImage";
 import TestimonialSlider from "./TestimonialSlider";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -71,7 +70,7 @@ const EARNING_METHODS = [
     tagline: "Earn KES 250–800 per approved review.",
     detail:
       "Real hotels, lodges, and resorts need honest reviews from real people. Pick a task, complete the review, get paid instantly.",
-    href: "/earn/hotel-reviews",
+    href: "/dashboard/hotels",
     badge: "🔥 New",
     image: "/earn/hotel-reviews.jpg",
     unsplashFallback:
@@ -83,7 +82,7 @@ const EARNING_METHODS = [
     tagline: "Train models. Get paid per task.",
     detail:
       "Rate AI responses, label data, rewrite unnatural outputs. Small tasks, fast payouts, no tech background needed.",
-    href: "/earn/ai-training",
+    href: "/dashboard/ai-training",
     badge: "📈 High demand",
     image: "/earn/ai-training.jpg",
     unsplashFallback:
@@ -95,7 +94,7 @@ const EARNING_METHODS = [
     tagline: "Customer support & moderation tasks.",
     detail:
       "Handle real chats for global brands. Approved playbooks, structured shifts, consistent pay.",
-    href: "/earn/chatting",
+    href: "/dashboard/chatting",
     badge: "⚡ Popular",
     image: "/earn/chatting.jpg",
     unsplashFallback:
@@ -119,7 +118,7 @@ const EARNING_METHODS = [
     tagline: "Your opinions have real value.",
     detail:
       "Paid surveys, product testing, and consumer research tasks. Quick tasks, consistent payouts to M-Pesa.",
-    href: "/earn/surveys",
+    href: "/dashboard/surveys",
     badge: "⚡ Quick start",
     image: "/earn/surveys.jpg",
     unsplashFallback:
@@ -177,7 +176,7 @@ export default function LandingInteractive() {
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
                 <Link
-                  href="/earn/hotel-reviews"
+                  href="/dashboard"
                   className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
                 >
                   Browse Open Tasks →
@@ -507,19 +506,19 @@ export default function LandingInteractive() {
                 icon: "🏨",
                 label: "Hotel reviews",
                 sub: "KES 250–800 / review",
-                href: "/earn/hotel-reviews",
+                href: "/dashboard/hotels",
               },
               {
                 icon: "🤖",
                 label: "AI training",
                 sub: "KES 90–200 / task",
-                href: "/earn/ai-training",
+                href: "/dashboard/ai-training",
               },
               {
                 icon: "💬",
                 label: "Chat work",
                 sub: "Per completed shift",
-                href: "/earn/chatting",
+                href: "/dashboard/chatting",
               },
               {
                 icon: "🌍",
@@ -545,7 +544,7 @@ export default function LandingInteractive() {
           <p className="text-center text-xs text-gray-400 mt-6">
             Also on VelloEarn:{" "}
             <Link
-              href="/earn/surveys"
+              href="/dashboard/surveys"
               className="text-rose-500 hover:underline font-medium"
             >
               surveys
@@ -636,7 +635,7 @@ export default function LandingInteractive() {
           </div>
 
           <Link
-            href="/earn/hotel-reviews"
+            href="/dashboard"
             className="inline-block bg-white text-rose-500 hover:bg-rose-50 font-extrabold text-lg sm:text-xl px-10 sm:px-12 py-4 sm:py-5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all"
           >
             Browse Open Tasks →

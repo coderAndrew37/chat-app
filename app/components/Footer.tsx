@@ -23,9 +23,9 @@ const REGIONAL = [
 ];
 
 const COMPANY = [
-  { label: "How It Works",  href: "/join" },
+  { label: "How It Works",  href: "/dashboard" },
   { label: "Testimonials",  href: "/#testimonials" },
-  { label: "Apply Now",     href: "/join" },
+  { label: "Apply Now",     href: "/dashboard" },
 ];
 
 const LEGAL = [

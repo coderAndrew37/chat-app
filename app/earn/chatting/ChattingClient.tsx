@@ -3,7 +3,6 @@
 import { ProfilesGrid } from "@/app/components";
 import Requirements from "@/app/components/Requirements";
 import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -294,8 +293,7 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
 
         <div className="flex flex-col sm:flex-row gap-3 mb-10">
           <Link
-            href={VELLOEARN_REGISTER_URL}
-            rel="noopener noreferrer"
+            href="/dashboard/chatting"
             className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
           >
             Start Chatting Now — One-time Fee →
@@ -439,9 +437,7 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
 
           <div className="mt-10 text-center">
             <Link
-              href={VELLOEARN_REGISTER_URL}
-              
-              rel="noopener noreferrer"
+              href="/dashboard/chatting"
               className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-10 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95"
             >
               Start Chatting Now →
@@ -603,9 +599,7 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
             One-time fee to join. No experience needed. Your first conversation could be your first payout.
           </p>
           <Link
-            href={VELLOEARN_REGISTER_URL}
-            
-            rel="noopener noreferrer"
+            href="/dashboard/chatting"
             className="inline-block bg-white text-rose-500 font-bold text-base px-10 py-4 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all"
           >
             Start Chatting Now — One-time Fee →

@@ -1,20 +1,31 @@
 import { BASE_URL } from "@/lib/config";
-import { Award, Clock, MessageCircle, Shield, Users, Zap } from "lucide-react";
+import {
+  Award,
+  Bot,
+  ClipboardList,
+  Clock,
+  Hotel,
+  Layers,
+  MessageCircle,
+  Shield,
+  UserPlus,
+  Users,
+  Zap,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "How It Works — Chat with Foreigners & Earn M-Pesa | VelloEarn",
+  title: "How It Works — Earn M-Pesa from Home | VelloEarn",
   description:
-    "Learn how VelloEarn works. Easy to join. Chat with lonely foreigners. Earn M-Pesa instantly. No fees, no experience needed. Start today.",
+    "Four ways to earn M-Pesa from your phone: hotel reviews, chatting with foreigners, AI training, and surveys. Instant M-Pesa payouts. No experience needed.",
   alternates: {
     canonical: `${BASE_URL}/how-it-works`,
   },
   openGraph: {
-    title: "How It Works — Chat & Earn in Kenya",
+    title: "How It Works — Earn M-Pesa from Home | VelloEarn",
     description:
-      "Easy to join. Chat with lonely foreigners. Earn M-Pesa instantly. No fees, no experience needed.",
+      "Four ways to earn on VelloEarn: hotel reviews, chatting, AI training, surveys. Instant M-Pesa payouts. No experience needed.",
     type: "website",
     locale: "en_KE",
     siteName: "VelloEarn",
@@ -22,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "How It Works — Chat & Earn in Kenya",
+    title: "How It Works — Earn M-Pesa from Home | VelloEarn",
     description:
-      "Easy to join. Chat with lonely foreigners. Earn M-Pesa instantly. No fees, no experience needed.",
+      "Four ways to earn on VelloEarn: hotel reviews, chatting, AI training, surveys. Instant M-Pesa payouts.",
   },
 };
 
@@ -33,38 +44,102 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "How to earn money by chatting with foreigners on VelloEarn",
+  name: "How to earn money on VelloEarn",
   description:
-    "A step-by-step guide to earning money by chatting with lonely foreigners on VelloEarn. Easy to join, no experience needed, instant M-Pesa payouts.",
+    "A step-by-step guide to earning money on VelloEarn through four task types: hotel reviews, chatting with foreigners, AI training, and surveys. Instant M-Pesa payouts.",
+  totalTime: "PT30M",
   step: [
     {
       "@type": "HowToStep",
       position: 1,
       name: "Create your account",
-      text: "Sign up in 2 minutes. No registration fees, no CV, no interview. Your account is active immediately.",
+      text: "Sign up in 2 minutes with your phone number. No CV, no interview. Your account is active immediately after a one-time registration fee.",
     },
     {
       "@type": "HowToStep",
       position: 2,
-      name: "Browse live profiles",
-      text: "See who's online and looking to chat. Browse profiles of lonely foreigners from USA, UK, Europe, and more.",
+      name: "Pick your earning track",
+      text: "Choose from hotel reviews, chatting with foreigners, AI training, or surveys. Try all four — most members run more than one.",
     },
     {
       "@type": "HowToStep",
       position: 3,
-      name: "Start chatting and earning",
-      text: "Start conversations, share your culture, build friendships. Every conversation earns you money.",
+      name: "Complete tasks and earn",
+      text: "Each track pays per approved submission. Hotel reviews verify in about a minute, chatting earns per message, AI tasks pay per completed task, surveys pay per completion.",
     },
     {
       "@type": "HowToStep",
       position: 4,
       name: "Withdraw to M-Pesa instantly",
-      text: "Your earnings accumulate with every chat. Withdraw to M-Pesa anytime with no minimum balance.",
+      text: "Earnings credit as tasks are approved. Withdraw to M-Pesa anytime with no minimum balance. Most payouts clear within 30 minutes.",
     },
   ],
 };
 
 // ─── Static data ──────────────────────────────────────────────────────────────
+
+interface Track {
+  emoji: string;
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+  earning: string;
+  href: string;
+  accentBg: string;
+  accentText: string;
+  accentBorder: string;
+}
+
+const TRACKS: Track[] = [
+  {
+    emoji: "🏨",
+    icon: <Hotel className="w-6 h-6" />,
+    title: "Hotel Reviews",
+    description:
+      "Review hotels across Kenya. Rate five areas, write what you know. Verified in about a minute.",
+    earning: "KES 250–800 per review",
+    href: "/dashboard/hotels",
+    accentBg: "bg-rose-50",
+    accentText: "text-rose-600",
+    accentBorder: "hover:border-rose-300",
+  },
+  {
+    emoji: "💬",
+    icon: <MessageCircle className="w-6 h-6" />,
+    title: "Chat with Foreigners",
+    description:
+      "Real conversations with lonely foreigners from the USA, UK, Europe. No scripts — just be yourself.",
+    earning: "Paid per message",
+    href: "/dashboard/chatting",
+    accentBg: "bg-pink-50",
+    accentText: "text-pink-600",
+    accentBorder: "hover:border-pink-300",
+  },
+  {
+    emoji: "🤖",
+    icon: <Bot className="w-6 h-6" />,
+    title: "AI Training",
+    description:
+      "Rate AI responses, label images, verify academic answers. No tech background needed — just judgment.",
+    earning: "KES 90–200 per task",
+    href: "/dashboard/ai-training",
+    accentBg: "bg-violet-50",
+    accentText: "text-violet-600",
+    accentBorder: "hover:border-violet-300",
+  },
+  {
+    emoji: "📋",
+    icon: <ClipboardList className="w-6 h-6" />,
+    title: "Surveys",
+    description:
+      "Share opinions on products and brands. Short surveys, quick payouts, flexible timing.",
+    earning: "Paid per survey",
+    href: "/dashboard/surveys",
+    accentBg: "bg-amber-50",
+    accentText: "text-amber-600",
+    accentBorder: "hover:border-amber-300",
+  },
+];
 
 interface Step {
   number: number;
@@ -72,37 +147,40 @@ interface Step {
   title: string;
   description: string;
   detail: string;
-  image?: string;
 }
 
 const STEPS: Step[] = [
   {
     number: 1,
-    icon: <MessageCircle className="w-6 h-6" />,
+    icon: <UserPlus className="w-6 h-6" />,
     title: "Sign Up",
     description: "Create your account in 2 minutes",
-    detail: "No registration fees. No CV. No interview. Your account is active immediately. Just provide your phone number and create a profile.",
+    detail:
+      "No CV. No interview. Provide your phone number, set a password, and your account is active immediately. One-time registration fee, no hidden charges.",
   },
   {
     number: 2,
-    icon: <Users className="w-6 h-6" />,
-    title: "Browse Live Profiles",
-    description: "Find people to chat with",
-    detail: "See who's online right now. Browse profiles of lonely foreigners from USA, UK, Canada, Australia, and Europe. Each profile shows their interests and what they're looking for.",
+    icon: <Layers className="w-6 h-6" />,
+    title: "Pick Your Track",
+    description: "Four tracks, one wallet",
+    detail:
+      "Choose from hotel reviews, chatting with foreigners, AI training, or surveys. Try one or all four — most members run more than one to stack income.",
   },
   {
     number: 3,
     icon: <Zap className="w-6 h-6" />,
-    title: "Start Chatting",
-    description: "Earn from every conversation",
-    detail: "Start a conversation with anyone online. Chat about daily life, culture, hobbies, or whatever they want to talk about. Every message earns you money. The more you chat, the more you earn.",
+    title: "Do the Work",
+    description: "Earn from every approved task",
+    detail:
+      "Complete tasks at your own pace. Each track pays per approved submission — no schedules, no minimums, no manager checking in.",
   },
   {
     number: 4,
     icon: <Award className="w-6 h-6" />,
-    title: "Earn & Withdraw",
-    description: "M-Pesa payout instantly",
-    detail: "Your earnings grow with every chat. Withdraw to M-Pesa anytime you want — no minimum balance, no waiting periods. Most payouts clear within 30 minutes.",
+    title: "Withdraw to M-Pesa",
+    description: "Instant payouts, no minimum",
+    detail:
+      "Earnings credit as tasks are approved. Withdraw to M-Pesa anytime with no minimum balance. Most payouts clear within 30 minutes.",
   },
 ];
 
@@ -115,23 +193,27 @@ interface Feature {
 const FEATURES: Feature[] = [
   {
     icon: <Shield className="w-6 h-6 text-emerald-500" />,
-    title: "100% Easy to join",
-    description: "No registration fees. No monthly subscriptions. No hidden charges. Ever.",
+    title: "One-time fee, no surprises",
+    description:
+      "One-time registration fee. No monthly subscriptions. No hidden charges. Ever.",
   },
   {
     icon: <Clock className="w-6 h-6 text-rose-500" />,
     title: "Instant M-Pesa Payouts",
-    description: "Withdraw your earnings anytime. No minimum balance. Most payouts clear within 30 minutes.",
+    description:
+      "Withdraw your earnings anytime. No minimum balance. Most payouts clear within 30 minutes.",
   },
   {
     icon: <Users className="w-6 h-6 text-blue-500" />,
-    title: "50,000+ Active Chatters",
-    description: "Join a thriving community of Kenyans earning money by chatting with foreigners.",
+    title: "61,000+ Active Members",
+    description:
+      "Join a thriving community of Kenyans earning across all four tracks.",
   },
   {
     icon: <Zap className="w-6 h-6 text-amber-500" />,
-    title: "Chat Anytime, Anywhere",
-    description: "Work from your phone. No office, no schedule. Chat whenever you have free time.",
+    title: "Tasks Anytime, Anywhere",
+    description:
+      "Work from your phone. No office, no schedule. Open the app whenever you have a spare moment.",
   },
 ];
 
@@ -142,6 +224,7 @@ interface Testimonial {
   quote: string;
   earnings: string;
   avatar: string;
+  track: string;
 }
 
 const TESTIMONIALS: Testimonial[] = [
@@ -149,25 +232,34 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Grace M.",
     age: 24,
     location: "Nairobi",
-    quote: "I started chatting with foreigners on VelloEarn and made KES 5,000 in my first week. It's so easy — I just chat during my breaks and after work.",
-    earnings: "KES 5,000/week",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=80",
+    quote:
+      "I run chat sessions during my lunch break. I've made KES 8,400 this month — it pays my transport and a little extra.",
+    earnings: "KES 8,400/month",
+    avatar:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=80",
+    track: "Chatting",
   },
   {
     name: "David O.",
     age: 31,
     location: "Mombasa",
-    quote: "I was skeptical at first, but VelloEarn is legit. I've made KES 12,000 this month just chatting with people from the UK and USA. The M-Pesa payouts are instant.",
-    earnings: "KES 12,000/month",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80",
+    quote:
+      "I review hotels I already know in Mombasa. Twelve reviews this month so far — the M-Pesa hits my phone within minutes of approval.",
+    earnings: "KES 9,600/month",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80",
+    track: "Hotel reviews",
   },
   {
     name: "Sarah K.",
     age: 27,
     location: "Kisumu",
-    quote: "I love chatting with foreigners and learning about their cultures. Getting paid for it is just a bonus. I've made friends all over the world while earning.",
-    earnings: "KES 8,000/month",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=80",
+    quote:
+      "I do AI training tasks between classes. Rating responses is easy — it's basically reading and judging quality. I cleared KES 11,200 last month.",
+    earnings: "KES 11,200/month",
+    avatar:
+      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=80",
+    track: "AI training",
   },
 ];
 
@@ -182,7 +274,6 @@ export default function HowItWorks() {
       />
 
       <main className="bg-white min-h-screen">
-
         {/* ── HERO ─────────────────────────────────────────────────────────── */}
         <section className="relative pt-28 pb-16 overflow-hidden bg-gradient-to-br from-rose-50 via-white to-pink-50">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-rose-200/20 rounded-full blur-3xl pointer-events-none" />
@@ -196,29 +287,28 @@ export default function HowItWorks() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-gray-900 mb-6">
-              Chat with foreigners.
+              Earn M-Pesa from home.
               <br />
-              <span className="text-rose-500">Earn M-Pesa instantly.</span>
+              <span className="text-rose-500">Four proven ways.</span>
             </h1>
 
             <p className="text-lg text-gray-500 leading-relaxed max-w-2xl mx-auto mb-10">
-              Four simple steps from signing up to your first M-Pesa payout. 
-              Easy to join. No experience needed. Start today.
+              Hotel reviews. Chatting. AI training. Surveys. Pick what fits your schedule —
+              or run all four. One-time registration fee, no hidden charges. Instant M-Pesa payouts.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href={VELLOEARN_REGISTER_URL}
-                rel="noopener noreferrer"
+                href="/dashboard"
                 className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95"
               >
-                Start Chatting Now
+                Start Earning Now
               </Link>
               <Link
-                href="#steps"
+                href="#tracks"
                 className="bg-white hover:bg-gray-50 text-gray-700 font-semibold text-base px-8 py-4 rounded-full border border-gray-200 shadow-sm transition-all hover:scale-105 active:scale-95"
               >
-                See the steps ↓
+                See the four tracks ↓
               </Link>
             </div>
           </div>
@@ -229,10 +319,10 @@ export default function HowItWorks() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[
-                { label: "Easy to join", value: "100%" },
+                { label: "Ways to earn", value: "4" },
                 { label: "M-Pesa payout time", value: "< 30 min" },
-                { label: "Active chatters", value: "61,000+" },
-                { label: "Chat availability", value: "24/7" },
+                { label: "Active members", value: "61,000+" },
+                { label: "Task availability", value: "24/7" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
                   <div className="text-2xl font-bold text-rose-500">{stat.value}</div>
@@ -243,8 +333,55 @@ export default function HowItWorks() {
           </div>
         </section>
 
+        {/* ── FOUR WAYS TO EARN ─────────────────────────────────────────────── */}
+        <section id="tracks" className="py-20 bg-gray-50 border-t border-gray-100">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-14">
+              <p className="text-xs font-mono text-rose-400 uppercase tracking-widest mb-3">
+                Four ways to earn
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
+                Pick one track. Or run all four.
+              </h2>
+              <p className="text-gray-500 max-w-xl mx-auto mt-2">
+                Each track is independent — your earnings from all four land in the same
+                wallet. Most members start with one and add more as they get comfortable.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {TRACKS.map((track) => (
+                <Link
+                  key={track.href}
+                  href={track.href}
+                  className={`group bg-white border border-gray-100 ${track.accentBorder} rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col`}
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div className={`w-12 h-12 rounded-2xl ${track.accentBg} ${track.accentText} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                      {track.icon}
+                    </div>
+                    <span className="text-3xl">{track.emoji}</span>
+                  </div>
+                  <h3 className="font-bold text-gray-900 text-base mb-2 group-hover:text-rose-500 transition-colors">
+                    {track.title}
+                  </h3>
+                  <p className="text-sm text-gray-500 leading-relaxed mb-4 flex-1">
+                    {track.description}
+                  </p>
+                  <div className={`text-xs font-bold ${track.accentText} mb-3`}>
+                    {track.earning}
+                  </div>
+                  <div className="text-xs font-semibold text-gray-700 group-hover:text-rose-500 transition-colors inline-flex items-center gap-1">
+                    Open track →
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ── STEPS ─────────────────────────────────────────────────────────── */}
-        <section id="steps" className="py-20 bg-gray-50 border-t border-gray-100">
+        <section id="steps" className="py-20 bg-white border-t border-gray-100">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <p className="text-xs font-mono text-rose-400 uppercase tracking-widest mb-3">
@@ -254,7 +391,7 @@ export default function HowItWorks() {
                 How to start earning today
               </h2>
               <p className="text-gray-500 max-w-lg mx-auto mt-2">
-                From sign up to your first M-Pesa payout in hours, not days.
+                From sign up to your first M-Pesa payout in hours, not days — on any track.
               </p>
             </div>
 
@@ -264,7 +401,7 @@ export default function HowItWorks() {
                   key={step.number}
                   className={`flex flex-col ${
                     index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-                  } gap-8 lg:gap-12 items-center bg-white border border-gray-100 rounded-3xl p-8 shadow-sm hover:shadow-md transition-shadow`}
+                  } gap-8 lg:gap-12 items-center bg-gray-50 border border-gray-100 rounded-3xl p-8 shadow-sm hover:shadow-md transition-shadow`}
                 >
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-4">
@@ -286,22 +423,22 @@ export default function HowItWorks() {
               ))}
             </div>
 
-            {/* CTA after steps */}
             <div className="mt-12 text-center">
               <Link
-                href={VELLOEARN_REGISTER_URL}
-                rel="noopener noreferrer"
+                href="/dashboard"
                 className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-10 py-4 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-200"
               >
                 Start Your Account →
               </Link>
-              <p className="text-gray-400 text-sm mt-3">One-time registration fees · No hidden charges</p>
+              <p className="text-gray-400 text-sm mt-3">
+                One-time registration fee · No hidden charges · Instant M-Pesa payouts
+              </p>
             </div>
           </div>
         </section>
 
         {/* ── FEATURES ──────────────────────────────────────────────────────── */}
-        <section className="py-20 bg-white border-t border-gray-100">
+        <section className="py-20 bg-gray-50 border-t border-gray-100">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <p className="text-xs font-mono text-rose-400 uppercase tracking-widest mb-3">
@@ -316,9 +453,9 @@ export default function HowItWorks() {
               {FEATURES.map((feature) => (
                 <div
                   key={feature.title}
-                  className="bg-gray-50 border border-gray-100 rounded-2xl p-6 text-center hover:border-rose-200 transition-colors group"
+                  className="bg-white border border-gray-100 rounded-2xl p-6 text-center hover:border-rose-200 transition-colors group"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-white border border-gray-100 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <div className="w-14 h-14 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                     {feature.icon}
                   </div>
                   <h3 className="font-bold text-gray-900 mb-2">{feature.title}</h3>
@@ -330,14 +467,14 @@ export default function HowItWorks() {
         </section>
 
         {/* ── TESTIMONIALS ──────────────────────────────────────────────────── */}
-        <section className="py-20 bg-gray-50 border-t border-gray-100">
+        <section className="py-20 bg-white border-t border-gray-100">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <p className="text-xs font-mono text-rose-400 uppercase tracking-widest mb-3">
                 Real stories
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
-                What Kenyan chatters are saying
+                What Kenyan earners are saying
               </h2>
             </div>
 
@@ -345,10 +482,26 @@ export default function HowItWorks() {
               {TESTIMONIALS.map((t) => (
                 <div
                   key={t.name}
-                  className="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow"
+                  className="bg-gray-50 border border-gray-100 rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow"
                 >
-                  
-                  <p className="text-gray-600 text-sm leading-relaxed mb-4 italic">&quot;{t.quote}&quot;</p>
+                  <div className="flex items-center gap-3 mb-4">
+                    <img
+                      src={t.avatar}
+                      alt={t.name}
+                      className="w-12 h-12 rounded-full object-cover"
+                    />
+                    <div>
+                      <div className="font-semibold text-gray-900 text-sm">
+                        {t.name}, {t.age}
+                      </div>
+                      <div className="text-xs text-gray-400">
+                        {t.location} · <span className="text-rose-500">{t.track}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-4 italic">
+                    &quot;{t.quote}&quot;
+                  </p>
                   <div className="inline-block bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full">
                     Earns {t.earnings}
                   </div>
@@ -359,7 +512,7 @@ export default function HowItWorks() {
         </section>
 
         {/* ── FAQ ───────────────────────────────────────────────────────────── */}
-        <section className="py-20 bg-white border-t border-gray-100">
+        <section className="py-20 bg-gray-50 border-t border-gray-100">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <p className="text-xs font-mono text-rose-400 uppercase tracking-widest mb-3">
@@ -374,41 +527,50 @@ export default function HowItWorks() {
               {[
                 {
                   q: "How much does it cost to join VelloEarn?",
-                  a: "VelloEarn is completely Easy to join. No registration fees, no monthly subscriptions, no hidden charges — ever.",
+                  a: "There's a one-time registration fee — no monthly subscriptions, no hidden charges. You pay once to join and earn from your first approved task on any track.",
+                },
+                {
+                  q: "What kinds of tasks are on VelloEarn?",
+                  a: "Four tracks: hotel reviews (rate hotels you know), chatting with foreigners (paid conversations), AI training (rate AI responses, label data), and surveys (share opinions on products and brands). Most members run more than one.",
                 },
                 {
                   q: "Do I need a bank account to receive payments?",
                   a: "No. All earnings are paid directly to your M-Pesa wallet. No bank account, PayPal, or international payment processor is required.",
                 },
                 {
-                  q: "Who will I be chatting with?",
-                  a: "You'll chat with lonely foreigners from countries like the USA, UK, Canada, Australia, and Europe. They're looking for genuine conversation and cultural exchange.",
-                },
-                {
                   q: "How long does it take to start earning?",
-                  a: "Immediately. After signing up, you can browse live profiles and start chatting right away. Most members earn within their first hour.",
+                  a: "Immediately. After signing up, pick a track and start your first task. Hotel reviews verify in about a minute; chat earnings accumulate per message; AI tasks pay per approved submission; surveys pay on completion.",
                 },
                 {
                   q: "Do I need experience or perfect English?",
-                  a: "No. You just need conversational English and a friendly personality. No degrees, no experience, no CV needed.",
+                  a: "No. All four tracks are open to anyone with a phone and conversational English. No degrees, no CV, no prior experience required.",
+                },
+                {
+                  q: "Do I need a laptop?",
+                  a: "No. Everything runs on a smartphone. A stable internet connection and a M-Pesa-enabled phone number are all you need.",
                 },
               ].map((faq, index) => (
                 <details
                   key={index}
-                  className="group bg-gray-50 border border-gray-200 hover:border-rose-200 rounded-2xl transition-colors duration-200"
+                  className="group bg-white border border-gray-200 hover:border-rose-200 rounded-2xl transition-colors duration-200"
                 >
                   <summary className="flex items-center justify-between cursor-pointer list-none p-6">
                     <span className="font-semibold text-gray-900 text-sm sm:text-base pr-4">
                       {faq.q}
                     </span>
-                    <span className="shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center text-gray-400 group-open:bg-rose-100 group-open:text-rose-500 transition-all">
+                    <span className="shrink-0 w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 group-open:bg-rose-100 group-open:text-rose-500 transition-all">
                       <svg
                         className="w-4 h-4 transition-transform duration-200 group-open:rotate-45"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2.5}
+                          d="M12 4v16m8-8H4"
+                        />
                       </svg>
                     </span>
                   </summary>
@@ -427,22 +589,22 @@ export default function HowItWorks() {
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/10 rounded-full translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
-            <div className="text-5xl mb-5">💬</div>
+            <div className="text-5xl mb-5">🇰🇪</div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-              Ready to start chatting and earning?
+              Ready to start earning on your own terms?
             </h2>
             <p className="text-rose-100 text-lg mb-10 leading-relaxed max-w-xl mx-auto">
-              Easy to join. No experience needed. Your first M-Pesa payout could be today.
+              Four tracks, one wallet. Pick what fits your schedule — or run them all.
+              Your first M-Pesa payout could be today.
             </p>
             <Link
-              href={VELLOEARN_REGISTER_URL}
-              rel="noopener noreferrer"
+              href="/dashboard"
               className="inline-block bg-white hover:bg-rose-50 text-rose-500 font-bold text-base px-10 py-4 rounded-full shadow-xl transition-all hover:scale-105 active:scale-95"
             >
-              Start Chatting Now →
+              Start Earning Now →
             </Link>
             <p className="text-rose-200 text-xs mt-5">
-              No registration fees · Instant M-Pesa payouts · 61,000+ active chatters
+              One-time registration fee · Instant M-Pesa payouts · 61,000+ active members
             </p>
           </div>
         </section>
@@ -450,14 +612,20 @@ export default function HowItWorks() {
         {/* ── NAV LINKS ─────────────────────────────────────────────────────── */}
         <div className="border-t border-gray-100 py-6 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-5 text-xs text-gray-400">
-            <Link href="/" className="hover:text-gray-600 transition-colors">← Home</Link>
-            <Link href="/about" className="hover:text-gray-600 transition-colors">About</Link>
-            <Link href="/earn/chatting" className="hover:text-gray-600 transition-colors">Chatting track</Link>
-            <Link href="/faq" className="hover:text-gray-600 transition-colors">FAQ</Link>
-            <Link href={VELLOEARN_REGISTER_URL} rel="noopener noreferrer" className="hover:text-gray-600 transition-colors">Start chatting</Link>
+            <Link href="/" className="hover:text-gray-600 transition-colors">
+              ← Home
+            </Link>
+            <Link href="/about" className="hover:text-gray-600 transition-colors">
+              About
+            </Link>
+            <Link href="/faq" className="hover:text-gray-600 transition-colors">
+              FAQ
+            </Link>
+            <Link href="/dashboard" className="hover:text-gray-600 transition-colors">
+              Start earning
+            </Link>
           </div>
         </div>
-
       </main>
     </>
   );

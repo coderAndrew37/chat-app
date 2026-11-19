@@ -1,5 +1,4 @@
 import { BASE_URL } from "@/lib/config";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -311,14 +310,12 @@ export default function AboutPage() {
                 </p>
                 <p className="text-xs text-gray-400">No ongoing fees · Start chatting today · 61,000+ active chatters</p>
               </div>
-              <a
-                href={VELLOEARN_REGISTER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/dashboard/chatting"
                 className="shrink-0 bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm px-8 py-3 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-200"
               >
                 Start Chatting Now →
-              </a>
+              </Link>
             </div>
           </div>
         </section>
@@ -500,14 +497,12 @@ export default function AboutPage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
               <p className="text-gray-500 text-sm mb-2">Ready to start chatting?</p>
-              <a
-                href={VELLOEARN_REGISTER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/dashboard/chatting"
                 className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-10 py-4 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-200"
               >
                 Start Chatting Now →
-              </a>
+              </Link>
               <p className="text-gray-400 text-xs mt-3">No registration fees · Instant M-Pesa payouts</p>
             </div>
           </div>
@@ -651,7 +646,7 @@ export default function AboutPage() {
               ))}
             </div>
 
-            {/* FAQ CTA */}
+            {/* FAQ CTA — external WhatsApp channel, stays as-is */}
             <div className="mt-10 text-center">
               <p className="text-gray-500 text-sm mb-4">Still have questions?</p>
               <a
@@ -692,14 +687,12 @@ export default function AboutPage() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-                  <a
-                    href={VELLOEARN_REGISTER_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/dashboard/chatting"
                     className="inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-10 py-4 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-200"
                   >
                     Start Chatting Now →
-                  </a>
+                  </Link>
                   <Link
                     href="/how-it-works"
                     className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 font-semibold text-base px-8 py-4 rounded-full transition-all hover:scale-105 active:scale-95 shadow-sm"
@@ -722,10 +715,10 @@ export default function AboutPage() {
         <div className="border-t border-gray-100 py-6 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-5 text-xs text-gray-400">
             <Link href="/" className="hover:text-gray-600 transition-colors">← Home</Link>
-            <Link href="/earn/chatting" className="hover:text-gray-600 transition-colors">Chatting track</Link>
+            <Link href="/chatting" className="hover:text-gray-600 transition-colors">Chatting track</Link>
             <Link href="/how-it-works" className="hover:text-gray-600 transition-colors">How it works</Link>
             <Link href="/faq" className="hover:text-gray-600 transition-colors">FAQ</Link>
-            <a href={VELLOEARN_REGISTER_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gray-600 transition-colors">Start chatting</a>
+            <Link href="/dashboard/chatting" className="hover:text-gray-600 transition-colors">Start chatting</Link>
           </div>
         </div>
 

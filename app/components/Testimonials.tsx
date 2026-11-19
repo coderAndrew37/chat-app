@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Star, CheckCircle, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 interface TestimonialItem {
   id: string;
@@ -131,7 +130,7 @@ export default function Testimonials() {
 
         {/* Main Testimonial Card */}
         <div className="relative bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-md transition-all duration-300">
-          
+
           {/* Header Row: User Info & Earnings */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
             <div className="flex items-center gap-3.5">
@@ -211,7 +210,7 @@ export default function Testimonials() {
         {/* High Converting Direct CTA */}
         <div className="mt-8 text-center flex flex-col items-center">
           <Link
-            href={VELLOEARN_REGISTER_URL}
+            href="/dashboard"
             className="inline-flex items-center justify-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-bold px-8 py-3.5 rounded-full shadow-lg shadow-rose-500/20 transition-all text-sm sm:text-base hover:scale-[1.02]"
           >
             Start Earning Like {t.name.split(" ")[0]} Today

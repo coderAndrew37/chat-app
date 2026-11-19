@@ -1,6 +1,5 @@
 "use client";
 
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import { Briefcase, CheckCircle2, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -23,7 +22,8 @@ type Profile = {
 const unsplash = (photoId: string) =>
   `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=200&h=200&q=80`;
 
-const PLACEHOLDER_LINK = VELLOEARN_REGISTER_URL;
+// Every profile links into the chatting task grid; the grid holds the live queue.
+const TASK_ROUTE = "/dashboard/chatting";
 
 const PROFILES: Profile[] = [
   {
@@ -33,7 +33,7 @@ const PROFILES: Profile[] = [
     country: "USA",
     flag: "US",
     avatar: unsplash("photo-1566616213894-2d4e1baee5d8"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "Daily life & travel chatting",
     rateUsd: "$0.12 / msg",
     fullDescription: "Margaret is looking for a friendly conversational partner to talk about daily life routines, travel experiences across East Africa, and family stories.",
@@ -47,7 +47,7 @@ const PROFILES: Profile[] = [
     country: "UK",
     flag: "GB",
     avatar: unsplash("photo-1544694032-19eb3ee39243"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "Language practice & story sharing",
     rateUsd: "$0.15 / msg",
     fullDescription: "Robert enjoys deep conversations about history, classic literature, and sharing life stories from the UK while practicing conversational flow.",
@@ -61,7 +61,7 @@ const PROFILES: Profile[] = [
     country: "Germany",
     flag: "DE",
     avatar: unsplash("photo-1543430720-fa600c67e423"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "English conversation assistant",
     rateUsd: "$14.00 / hr",
     fullDescription: "Helga wants hourly text chat sessions to practice her English conversational skills. Help her improve fluency through casual discussions.",
@@ -75,7 +75,7 @@ const PROFILES: Profile[] = [
     country: "Canada",
     flag: "CA",
     avatar: unsplash("photo-1515515957482-9bfec374dbc4"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "Evening casual companion chat",
     rateUsd: "$0.10 / msg",
     fullDescription: "James seeks lighthearted evening chats discussing nature, Canadian outdoors, sports, and current technology trends.",
@@ -89,7 +89,7 @@ const PROFILES: Profile[] = [
     country: "Australia",
     flag: "AU",
     avatar: unsplash("photo-1616286608358-0e1b143f7d2f"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "Friendly advice & chat companion",
     rateUsd: "$0.14 / msg",
     fullDescription: "Karen loves chatting with friendly people around the world about healthy lifestyle habits, cooking recipes, and local everyday life.",
@@ -103,7 +103,7 @@ const PROFILES: Profile[] = [
     country: "Sweden",
     flag: "SE",
     avatar: unsplash("photo-1590074251929-76f7c465a3bd"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "Culture exchange & news discussions",
     rateUsd: "$16.00 / hr",
     fullDescription: "Lars is interested in discussing global news, economic trends, and cultural differences between Europe and Africa in structured hourly sessions.",
@@ -117,7 +117,7 @@ const PROFILES: Profile[] = [
     country: "Norway",
     flag: "NO",
     avatar: unsplash("photo-1446161543652-83eaa65fddab"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "Voice note & text messaging",
     rateUsd: "$0.18 / msg",
     fullDescription: "Ingrid prefers short voice clips and text messages sharing daily photos, weather updates, and music recommendations.",
@@ -131,7 +131,7 @@ const PROFILES: Profile[] = [
     country: "France",
     flag: "FR",
     avatar: unsplash("photo-1620894177222-b3d04146f00d"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "French & English practice chat",
     rateUsd: "$0.13 / msg",
     fullDescription: "Pierre enjoys language exchange chats blending basic French phrases with conversational English.",
@@ -145,7 +145,7 @@ const PROFILES: Profile[] = [
     country: "Italy",
     flag: "IT",
     avatar: unsplash("photo-1634552516330-ab1ccc0f605e"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "Lifestyle & recipe chat partner",
     rateUsd: "$0.11 / msg",
     fullDescription: "Sofia is looking for someone to exchange family cooking recipes, traditional fashion trends, and local neighborhood stories.",
@@ -159,7 +159,7 @@ const PROFILES: Profile[] = [
     country: "Netherlands",
     flag: "NL",
     avatar: unsplash("photo-1627622718888-1c8f96aadbbe"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "Direct message responding",
     rateUsd: "$12.50 / hr",
     fullDescription: "Anouk hires chat assistants to keep her company during work breaks with casual, engaging conversations.",
@@ -173,7 +173,7 @@ const PROFILES: Profile[] = [
     country: "USA",
     flag: "US",
     avatar: unsplash("photo-1613061886834-92a52edf31f0"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "Sports & history discussions",
     rateUsd: "$0.15 / msg",
     fullDescription: "William is a sports and history enthusiast who loves sharing historical trivia and discussing international football and basketball matches.",
@@ -187,7 +187,7 @@ const PROFILES: Profile[] = [
     country: "UK",
     flag: "GB",
     avatar: unsplash("photo-1665062173657-3912ae7991e0"),
-    link: PLACEHOLDER_LINK,
+    link: TASK_ROUTE,
     jobBrief: "Daily friendly catchup text",
     rateUsd: "$0.12 / msg",
     fullDescription: "Diane is looking for regular daily check-ins to chat about daily motivation, morning tea routines, and good book recommendations.",
@@ -202,7 +202,6 @@ const MAX_TYPE_DURATION_MS = 1200;
 const TICK_MS = 150;
 
 export default function LiveForeignersOnline() {
-  // Initialize state cleanly without synchronous state setter calls inside useEffect
   const [typingIds, setTypingIds] = useState<Set<string>>(() => {
     const initial = new Set<string>();
     const numInitial = Math.floor(Math.random() * 3) + 2;
@@ -217,7 +216,6 @@ export default function LiveForeignersOnline() {
   const expiryMap = useRef<Map<string, number>>(new Map());
 
   useEffect(() => {
-    // Populate expiry times asynchronously for initial set
     const now = Date.now();
     typingIds.forEach((id) => {
       expiryMap.current.set(
@@ -232,7 +230,6 @@ export default function LiveForeignersOnline() {
       setTypingIds((prev) => {
         const next = new Set(prev);
 
-        // Remove expired typers
         for (const id of next) {
           const exp = expiryMap.current.get(id);
           if (exp && exp <= currentTime) {
@@ -241,7 +238,6 @@ export default function LiveForeignersOnline() {
           }
         }
 
-        // Add new typers asynchronously via interval ticks
         const available = PROFILES.filter((p) => !next.has(p.id));
         const slotsAvailable = MAX_CONCURRENT_TYPERS - next.size;
 
@@ -292,7 +288,7 @@ export default function LiveForeignersOnline() {
 
         <div className="mt-8 text-center">
           <Link
-            href={PLACEHOLDER_LINK}
+            href={TASK_ROUTE}
             className="inline-flex items-center gap-1 text-sm font-medium text-teal-700 underline decoration-teal-300 underline-offset-4 hover:text-teal-800"
           >
             👉 + 58 more active — join to chat
@@ -300,7 +296,6 @@ export default function LiveForeignersOnline() {
         </div>
       </div>
 
-      {/* Task Details Modal */}
       {selectedTaskProfile && (
         <TaskModal
           profile={selectedTaskProfile}
@@ -323,7 +318,6 @@ function ProfileCard({
   return (
     <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-md">
       <div>
-        {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="relative shrink-0">
@@ -362,13 +356,11 @@ function ProfileCard({
             </div>
           </div>
 
-          {/* Rate Badge */}
           <div className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200 shrink-0">
             {profile.rateUsd}
           </div>
         </div>
 
-        {/* Job Brief */}
         <div className="mt-4 rounded-xl bg-slate-50 p-3 border border-slate-100">
           <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
             <Briefcase className="h-3.5 w-3.5 text-slate-400" />
@@ -380,7 +372,6 @@ function ProfileCard({
         </div>
       </div>
 
-      {/* Actions */}
       <div className="mt-4 flex items-center gap-2">
         <Link
           href={profile.link}
@@ -410,7 +401,6 @@ function TaskModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs animate-in fade-in duration-200">
       <div className="relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl">
-        {/* Close Button */}
         <button
           onClick={onClose}
           className="absolute right-4 top-4 rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
@@ -418,7 +408,6 @@ function TaskModal({
           <X className="h-5 w-5" />
         </button>
 
-        {/* Header Profile */}
         <div className="flex items-center gap-4 border-b border-slate-100 pb-4">
           <div className="relative">
             <img
@@ -444,7 +433,6 @@ function TaskModal({
           </div>
         </div>
 
-        {/* Task Details */}
         <div className="my-5 space-y-4">
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
@@ -486,7 +474,6 @@ function TaskModal({
           </div>
         </div>
 
-        {/* Modal Actions */}
         <div className="flex items-center gap-3 pt-2">
           <button
             type="button"

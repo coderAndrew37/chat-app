@@ -1,8 +1,9 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 // app/components/LiveForeignersLearning.tsx
 "use client";
 
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import { BookOpen } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type Learner = {
@@ -38,7 +39,6 @@ const LEARNERS: Learner[] = [
   { id: "15", name: "Hans M.", age: 66, country: "Austria", flag: "AT", level: "Advanced", learningGoal: "Cultural", avatar: unsplash("photo-1500648767791-00dcc994a43e") },
 ];
 
-// More concurrent "learning" indicators
 const MAX_CONCURRENT_LEARNERS = 6;
 const MIN_LEARN_DURATION_MS = 500;
 const MAX_LEARN_DURATION_MS = 1500;
@@ -49,7 +49,6 @@ function LiveForeignersLearning() {
   const expiryMap = useRef<Map<string, number>>(new Map());
 
   useEffect(() => {
-    // Initialize with some random active learners
     const initialActive = new Set<string>();
     const numInitial = Math.floor(Math.random() * 3) + 3;
     const shuffled = [...LEARNERS].sort(() => Math.random() - 0.5);
@@ -68,7 +67,6 @@ function LiveForeignersLearning() {
       setActiveIds((prev) => {
         const next = new Set(prev);
 
-        // Remove expired
         for (const id of next) {
           const exp = expiryMap.current.get(id);
           if (exp && exp <= now) {
@@ -77,17 +75,16 @@ function LiveForeignersLearning() {
           }
         }
 
-        // Add new active learners
         const available = LEARNERS.filter((p) => !next.has(p.id));
         const slotsAvailable = MAX_CONCURRENT_LEARNERS - next.size;
-        
+
         if (slotsAvailable > 0 && available.length > 0 && Math.random() < 0.75) {
           const toAdd = Math.min(
             Math.floor(Math.random() * 3) + 1,
             slotsAvailable,
             available.length
           );
-          
+
           const shuffled = [...available].sort(() => Math.random() - 0.5);
           for (let i = 0; i < toAdd; i++) {
             const pick = shuffled[i];
@@ -106,10 +103,6 @@ function LiveForeignersLearning() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleLearnerClick = () => {
-    window.location.href = VELLOEARN_REGISTER_URL;
-  };
-
   return (
     <div className="bg-white rounded-3xl shadow-2xl shadow-emerald-100/50 border border-gray-100 p-4 h-[500px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
       <div className="flex items-center justify-between mb-4 sticky top-0 bg-white z-10 pb-2 border-b border-gray-50">
@@ -120,12 +113,12 @@ function LiveForeignersLearning() {
         </div>
         <span className="text-xs text-emerald-500 font-medium animate-pulse">booking now...</span>
       </div>
-      
+
       <div className="space-y-2">
         {LEARNERS.map((learner) => (
-          <div 
-            key={learner.id} 
-            onClick={handleLearnerClick}
+          <Link
+            key={learner.id}
+            href="/dashboard/chatting"
             className="flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50 transition-all cursor-pointer group"
           >
             <div className="relative shrink-0">
@@ -139,7 +132,7 @@ function LiveForeignersLearning() {
                 <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
               )}
             </div>
-            
+
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] font-semibold text-gray-400">{learner.flag}</span>
@@ -168,23 +161,23 @@ function LiveForeignersLearning() {
                 )}
               </div>
             </div>
-            
+
             <div className="opacity-0 group-hover:opacity-100 transition-opacity">
               <span className="text-xs text-emerald-500 font-medium">→</span>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
-      
+
       <div className="mt-4 pt-3 border-t border-gray-100 sticky bottom-0 bg-white">
         <div className="flex items-center justify-between text-xs">
           <span className="text-gray-400">+{LEARNERS.length + 12} more waiting</span>
-          <button 
-            onClick={handleLearnerClick}
+          <Link
+            href="/dashboard/chatting"
             className="text-emerald-500 font-medium hover:text-emerald-600 transition-colors flex items-center gap-1"
           >
             Start teaching →
-          </button>
+          </Link>
         </div>
       </div>
     </div>

@@ -19,7 +19,6 @@ import Link from "next/link";
 import Image from "next/image";
 import Script from "next/script";
 import LiveForeignersOnline from "@/app/components/LiveForeignersOnline";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 // Define the unified Promise-based params type for Next.js 15
 interface PageProps {
@@ -202,8 +201,7 @@ export default async function CityPage({ params }: PageProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link
-                    href={VELLOEARN_REGISTER_URL}
-                    rel="noopener noreferrer"
+                    href="/dashboard"
                     className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
                   >
                     Start Earning Now — One-time Fee →
@@ -270,8 +268,7 @@ export default async function CityPage({ params }: PageProps) {
 
                 {/* Bottom Right - Stats Card */}
                 <Link
-                  href={VELLOEARN_REGISTER_URL}
-                  rel="noopener noreferrer"
+                  href="/dashboard"
                   className="relative rounded-2xl overflow-hidden h-40 bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center shadow-xl group hover:scale-105 transition-transform duration-300"
                 >
                   <div className="text-center text-white p-4">
@@ -362,8 +359,7 @@ export default async function CityPage({ params }: PageProps) {
                     </li>
                   </ul>
                   <Link
-                    href={VELLOEARN_REGISTER_URL}
-                    rel="noopener noreferrer"
+                    href="/dashboard/chatting"
                     className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3 rounded-full transition-all hover:scale-105 text-sm"
                   >
                     Start Chatting →
@@ -408,8 +404,7 @@ export default async function CityPage({ params }: PageProps) {
                     </li>
                   </ul>
                   <Link
-                    href={VELLOEARN_REGISTER_URL}
-                    rel="noopener noreferrer"
+                    href="/dashboard/ai-training"
                     className="inline-block bg-violet-500 hover:bg-violet-600 text-white font-bold px-6 py-3 rounded-full transition-all hover:scale-105 text-sm"
                   >
                     Start AI Training  →
@@ -549,8 +544,7 @@ export default async function CityPage({ params }: PageProps) {
             </div>
 
             <Link
-              href={VELLOEARN_REGISTER_URL}
-              rel="noopener noreferrer"
+              href="/dashboard"
               className="inline-block bg-white text-rose-500 hover:bg-rose-50 font-extrabold text-xl px-12 py-5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all"
             >
               Start Earning Now →

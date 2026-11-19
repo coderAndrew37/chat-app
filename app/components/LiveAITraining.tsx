@@ -1,8 +1,8 @@
 // app/components/LiveAITraining.tsx
 "use client";
 
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import { TrendingUp } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type AITask = {
@@ -66,14 +66,14 @@ function LiveAITraining() {
 
         const available = AI_TASKS.filter((p) => !next.has(p.id));
         const slotsAvailable = MAX_CONCURRENT_TASKS - next.size;
-        
+
         if (slotsAvailable > 0 && available.length > 0 && Math.random() < 0.6) {
           const toAdd = Math.min(
             Math.floor(Math.random() * 2) + 1,
             slotsAvailable,
             available.length
           );
-          
+
           const shuffled = [...available].sort(() => Math.random() - 0.5);
           for (let i = 0; i < toAdd; i++) {
             const pick = shuffled[i];
@@ -92,15 +92,11 @@ function LiveAITraining() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleTaskClick = () => {
-    window.location.href = VELLOEARN_REGISTER_URL;
-  };
-
   const urgencyColors = {
     High: "bg-red-100 text-red-600",
     Medium: "bg-orange-100 text-orange-600",
     Premium: "bg-amber-100 text-amber-600",
-    Skilled: "bg-violet-100 text-violet-600"
+    Skilled: "bg-violet-100 text-violet-600",
   };
 
   return (
@@ -116,13 +112,13 @@ function LiveAITraining() {
           new tasks
         </span>
       </div>
-      
+
       <div className="space-y-2">
         {AI_TASKS.map((task) => (
-          <div 
-            key={task.id} 
-            onClick={handleTaskClick}
-            className="flex items-center gap-3 p-2 rounded-xl hover:bg-violet-50 transition-all cursor-pointer group"
+          <Link
+            key={task.id}
+            href="/dashboard/ai-training"
+            className="flex items-center gap-3 p-2 rounded-xl hover:bg-violet-50 transition-all group"
           >
             <div className="relative shrink-0 w-10 h-10 bg-violet-100 rounded-xl flex items-center justify-center text-xl">
               {task.logo}
@@ -130,13 +126,17 @@ function LiveAITraining() {
                 <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-violet-400 animate-ping" />
               )}
             </div>
-            
+
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="text-sm font-medium text-gray-900 truncate group-hover:text-violet-600 transition-colors">
                   {task.title}
                 </span>
-                <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full whitespace-nowrap ${urgencyColors[task.urgency as keyof typeof urgencyColors]}`}>
+                <span
+                  className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full whitespace-nowrap ${
+                    urgencyColors[task.urgency as keyof typeof urgencyColors]
+                  }`}
+                >
                   {task.urgency}
                 </span>
               </div>
@@ -158,23 +158,23 @@ function LiveAITraining() {
                 )}
               </div>
             </div>
-            
+
             <div className="opacity-0 group-hover:opacity-100 transition-opacity">
               <span className="text-xs text-violet-500 font-medium">→</span>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
-      
+
       <div className="mt-4 pt-3 border-t border-gray-100 sticky bottom-0 bg-white">
         <div className="flex items-center justify-between text-xs">
           <span className="text-gray-400">+{AI_TASKS.length * 2} more tasks available</span>
-          <button 
-            onClick={handleTaskClick}
+          <Link
+            href="/dashboard/ai-training"
             className="text-violet-500 font-medium hover:text-violet-600 transition-colors flex items-center gap-1"
           >
             Start training →
-          </button>
+          </Link>
         </div>
       </div>
     </div>

@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import LiveForeignersLearning from "@/app/components/LiveForeignersLearning";
 import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
-
 
 // --- Components ---
 
@@ -19,8 +17,8 @@ function SmartImage({
   const [imgSrc, setImgSrc] = useState(src);
   const props = { src: imgSrc, alt, className, onError: () => setImgSrc(fallback), sizes, priority };
   return fill
-    ? <Image {...props} fill unoptimized alt="" />
-    : <Image {...props} width={width ?? 400} height={height ?? 300} unoptimized alt=""/>;
+    ? <Image {...props} fill unoptimized />
+    : <Image {...props} width={width ?? 400} height={height ?? 300} unoptimized />;
 }
 
 function ObjAccordion({ q, a }: { q: string; a: string }) {
@@ -207,10 +205,10 @@ export default function SurveysClient({ countryTarget }: SurveysClientProps) {
       {/* ── Hero ── */}
       <section className="relative pt-12 pb-16 sm:pt-16 sm:pb-20 overflow-hidden bg-gradient-to-br from-amber-50 via-white to-orange-50">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-amber-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-        
+
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-            
+
             {/* Left - Content */}
             <div>
               <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-600 mb-6 sm:mb-8 transition">
@@ -237,12 +235,10 @@ export default function SurveysClient({ countryTarget }: SurveysClientProps) {
 
               <div className="flex flex-col sm:flex-row gap-3 mb-10">
                 <Link
-                  href={VELLOEARN_REGISTER_URL}
-                
-                  rel="noopener noreferrer"
+                  href="/dashboard/surveys"
                   className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-amber-200 transition-all hover:scale-105 active:scale-95 text-center"
                 >
-                  Start Earning  →
+                  Start Earning →
                 </Link>
                 <Link
                   href="#how-it-works"
@@ -266,9 +262,7 @@ export default function SurveysClient({ countryTarget }: SurveysClientProps) {
             <div className="relative grid grid-cols-2 gap-3 mt-8 lg:mt-0">
               {/* Main Image - Surveys */}
               <Link
-                href={VELLOEARN_REGISTER_URL}
-              
-                rel="noopener noreferrer"
+                href="/dashboard/surveys"
                 className="col-span-2 relative rounded-2xl overflow-hidden h-48 sm:h-56 shadow-xl group"
               >
                 <Image
@@ -280,15 +274,13 @@ export default function SurveysClient({ countryTarget }: SurveysClientProps) {
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all duration-300" />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
                   <p className="text-white font-bold text-sm group-hover:text-amber-300 transition-colors">📋 Paid surveys</p>
-                  <p className="text-white/70 text-xs">KES 80–350 each · 5–20 minutes →</p>
+                  <p className="text-white/70 text-xs">{config.taskTypes[0].pay} · {config.taskTypes[0].time} →</p>
                 </div>
               </Link>
 
               {/* Bottom Left - Focus Groups */}
               <Link
-                href={VELLOEARN_REGISTER_URL}
-              
-                rel="noopener noreferrer"
+                href="/dashboard/surveys"
                 className="relative rounded-2xl overflow-hidden h-40 shadow-xl group"
               >
                 <Image
@@ -300,20 +292,18 @@ export default function SurveysClient({ countryTarget }: SurveysClientProps) {
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all duration-300" />
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
                   <p className="text-white font-bold text-xs group-hover:text-amber-300 transition-colors">🎙️ Focus groups</p>
-                  <p className="text-white/60 text-[10px]">KES 1,200–3,000 each →</p>
+                  <p className="text-white/60 text-[10px]">{config.taskTypes[3].pay} →</p>
                 </div>
               </Link>
 
               {/* Bottom Right - Stats Card */}
               <Link
-                href={VELLOEARN_REGISTER_URL}
-              
-                rel="noopener noreferrer"
+                href="/dashboard/surveys"
                 className="relative rounded-2xl overflow-hidden h-40 bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-xl group hover:scale-105 transition-transform duration-300"
               >
                 <div className="text-center text-white p-4">
-                  <div className="text-3xl font-extrabold group-hover:scale-110 transition-transform duration-300">KES 80+</div>
-                  <div className="text-sm text-amber-100">Per survey</div>
+                  <div className="text-3xl font-extrabold group-hover:scale-110 transition-transform duration-300">{config.heroStats[0].v}</div>
+                  <div className="text-sm text-amber-100">{config.heroStats[0].l}</div>
                   <div className="text-xs text-amber-200 mt-1 group-hover:text-white transition-colors">Start earning →</div>
                 </div>
               </Link>
@@ -345,7 +335,7 @@ export default function SurveysClient({ countryTarget }: SurveysClientProps) {
       <section className="py-16 bg-gray-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-12">
-            <span className="text-amber-500 font-semibold text-sm uppercase tracking-wider">What you'll do</span>
+            <span className="text-amber-500 font-semibold text-sm uppercase tracking-wider">What you&apos;ll do</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-4">Four types of research tasks. All pay real money.</h2>
           </div>
           <div className="grid sm:grid-cols-2 gap-5">
@@ -396,12 +386,10 @@ export default function SurveysClient({ countryTarget }: SurveysClientProps) {
           </div>
           <div className="mt-10 text-center">
             <Link
-              href={VELLOEARN_REGISTER_URL}
-            
-              rel="noopener noreferrer"
+              href="/dashboard/surveys"
               className="inline-block bg-amber-500 hover:bg-amber-600 text-white font-bold text-base px-10 py-4 rounded-full shadow-lg shadow-amber-200 transition-all hover:scale-105 active:scale-95"
             >
-              Start Earning  →
+              Start Earning →
             </Link>
           </div>
         </div>
@@ -465,19 +453,19 @@ export default function SurveysClient({ countryTarget }: SurveysClientProps) {
         <div className="absolute inset-0 bg-gradient-to-br from-amber-500 to-orange-600" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full translate-x-1/3 -translate-y-1/2 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-white/10 rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
-        
+
         <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
           <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full mb-6">
             📋 Join 5,000+ survey takers
           </div>
-          
+
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4">
             Your opinion is worth <br />
             <span className="text-amber-200">real money.</span>
           </h2>
-          
+
           <p className="text-amber-100 text-lg mb-8 max-w-xl mx-auto">
-            Easy to join. Complete surveys, test products, join focus groups. 
+            Easy to join. Complete surveys, test products, join focus groups.
             No experience needed. Get paid instantly to {config.paymentMethod}.
           </p>
 
@@ -489,14 +477,12 @@ export default function SurveysClient({ countryTarget }: SurveysClientProps) {
           </div>
 
           <Link
-            href={VELLOEARN_REGISTER_URL}
-          
-            rel="noopener noreferrer"
+            href="/dashboard/surveys"
             className="inline-block bg-white text-amber-600 hover:bg-amber-50 font-extrabold text-xl px-12 py-5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all"
           >
-            Start Earning  →
+            Start Earning →
           </Link>
-          
+
           <p className="text-amber-200/70 text-sm mt-4">
             No credit card · No payment required · Start earning instantly
           </p>

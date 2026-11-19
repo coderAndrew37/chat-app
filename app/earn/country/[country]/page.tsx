@@ -22,8 +22,6 @@ import { notFound } from "next/navigation";
 import Script from "next/script";
 import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
 import LiveForeignersOnline from "@/app/components/LiveForeignersOnline";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
-
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -177,7 +175,7 @@ export default async function CountryPage({ params }: PageProps) {
 
           <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-              
+
               {/* Left - Content */}
               <div>
                 <div className="inline-flex items-center gap-2 bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1.5 rounded-full mb-4 uppercase tracking-wider">
@@ -190,8 +188,8 @@ export default async function CountryPage({ params }: PageProps) {
                 </h1>
 
                 <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-4 max-w-lg">
-                  No experience? No problem. Thousands of {demonym} are already earning by 
-                  chatting with lonely foreigners and training AI. One-time registration fee to join. 
+                  No experience? No problem. Thousands of {demonym} are already earning by
+                  chatting with lonely foreigners and training AI. One-time registration fee to join.
                   {payment} payouts daily.
                 </p>
 
@@ -216,14 +214,12 @@ export default async function CountryPage({ params }: PageProps) {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <a
-                    href={VELLOEARN_REGISTER_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/dashboard"
                     className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
                   >
                     Start Earning Now →
-                  </a>
+                  </Link>
                   <Link
                     href="#how-it-works"
                     className="bg-white hover:bg-gray-50 text-gray-600 font-semibold text-base px-8 py-4 rounded-full border border-gray-200 shadow-sm transition-all hover:scale-105 active:scale-95 text-center"
@@ -280,7 +276,7 @@ export default async function CountryPage({ params }: PageProps) {
         </section>
 
         <LiveForeignersOnline />
-        
+
         <TrainingChannelBanner />
 
         {/* ── 60/40 Split: Chatting & AI Training ── */}
@@ -292,7 +288,7 @@ export default async function CountryPage({ params }: PageProps) {
                 The 2 biggest earners in {country}
               </h2>
               <p className="text-gray-500 max-w-xl mx-auto">
-                60% of our members earn through chatting. 40% through AI training. 
+                60% of our members earn through chatting. 40% through AI training.
                 Most do both.
               </p>
             </div>
@@ -322,14 +318,12 @@ export default async function CountryPage({ params }: PageProps) {
                       <span className="text-emerald-500">✓</span> Earn ~{avgEarning}/month part-time
                     </li>
                   </ul>
-                  <a
-                    href={VELLOEARN_REGISTER_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/dashboard/chatting"
                     className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3 rounded-full transition-all hover:scale-105 text-sm"
                   >
                     Start Chatting →
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -357,14 +351,12 @@ export default async function CountryPage({ params }: PageProps) {
                       <span className="text-emerald-500">✓</span> Earn ~{avgEarning}/month part-time
                     </li>
                   </ul>
-                  <a
-                    href={VELLOEARN_REGISTER_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/dashboard/ai-training"
                     className="inline-block bg-violet-500 hover:bg-violet-600 text-white font-bold px-6 py-3 rounded-full transition-all hover:scale-105 text-sm"
                   >
                     Start AI Training →
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -557,7 +549,7 @@ export default async function CountryPage({ params }: PageProps) {
             </h2>
 
             <p className="text-rose-100 text-lg mb-8 max-w-xl mx-auto">
-              One-time registration fee. Chat with foreigners or train AI. No experience needed. 
+              One-time registration fee. Chat with foreigners or train AI. No experience needed.
               No ongoing fees. Start earning immediately.
             </p>
 
@@ -568,14 +560,12 @@ export default async function CountryPage({ params }: PageProps) {
               <span>⚡ Instant {payment} payouts</span>
             </div>
 
-            <a
-              href={VELLOEARN_REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/dashboard"
               className="inline-block bg-white text-rose-500 hover:bg-rose-50 font-extrabold text-xl px-12 py-5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all"
             >
               Start Earning Now →
-            </a>
+            </Link>
 
             <p className="text-rose-200/70 text-sm mt-4">
               No credit card · No payment required · Start earning instantly

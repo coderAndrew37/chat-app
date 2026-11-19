@@ -1,6 +1,5 @@
 "use client";
 
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import { Clock } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -17,13 +16,12 @@ export interface LanguageTask {
 }
 
 interface LiveLocalLanguageProps {
-  languageName: string; // e.g., "Setswana", "Twi", "Luganda", "Bemba"
-  countryName: string;  // e.g., "Botswana", "Ghana", "Uganda", "Zambia"
-  currencySymbol?: string; // e.g., "P", "GHS", "UGX", "ZMW"
+  languageName: string;
+  countryName: string;
+  currencySymbol?: string;
   sampleTasks?: LanguageTask[];
 }
 
-// Default mock live tasks
 const defaultTasks: LanguageTask[] = [
   {
     id: "lang-1",
@@ -55,7 +53,7 @@ const defaultTasks: LanguageTask[] = [
     duration: "40 mins",
     level: "Intermediate",
   },
-    {
+  {
     id: "lang-4",
     studentName: "Liam O.",
     country: "Canada",
@@ -75,7 +73,7 @@ const defaultTasks: LanguageTask[] = [
     duration: "30 mins",
     level: "Beginner",
   },
-    {
+  {
     id: "lang-6",
     studentName: "Noah L.",
     country: "France",
@@ -84,7 +82,7 @@ const defaultTasks: LanguageTask[] = [
     payout: "80",
     duration: "30 mins",
     level: "Beginner",
-  }
+  },
 ];
 
 export default function LiveLocalLanguage({
@@ -97,9 +95,7 @@ export default function LiveLocalLanguage({
   const [activeIds, setActiveIds] = useState<Set<string>>(new Set());
   const expiryMap = useRef<Map<string, number>>(new Map());
 
-  // Simulate active "booking" activity
   useEffect(() => {
-    // Initially mark a couple as active
     const initialActive = new Set<string>();
     tasks.slice(0, 2).forEach((t) => {
       initialActive.add(t.id);
@@ -111,7 +107,6 @@ export default function LiveLocalLanguage({
       const now = Date.now();
       setActiveIds((prev) => {
         const next = new Set(prev);
-        // Remove expired
         for (const id of next) {
           const exp = expiryMap.current.get(id);
           if (exp && exp <= now) {
@@ -119,7 +114,6 @@ export default function LiveLocalLanguage({
             expiryMap.current.delete(id);
           }
         }
-        // Randomly add a new one
         const available = tasks.filter((t) => !next.has(t.id));
         if (available.length > 0 && Math.random() < 0.3) {
           const pick = available[Math.floor(Math.random() * available.length)];
@@ -141,7 +135,6 @@ export default function LiveLocalLanguage({
 
   return (
     <div className="bg-white rounded-3xl shadow-lg border border-gray-100 p-5">
-      {/* Header */}
       <div className="flex items-center justify-between mb-4 pb-2 border-b border-gray-50">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
@@ -155,7 +148,6 @@ export default function LiveLocalLanguage({
         </span>
       </div>
 
-      {/* Task list */}
       <div className="space-y-3 max-h-[360px] overflow-y-auto pr-1">
         {tasks.map((task) => {
           const isActive = activeIds.has(task.id);
@@ -208,9 +200,7 @@ export default function LiveLocalLanguage({
               </div>
 
               <Link
-                href={VELLOEARN_REGISTER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/dashboard/chatting"
                 className="shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-4 py-2 rounded-full transition-all hover:scale-105 active:scale-95 shadow-sm shadow-amber-200/50"
               >
                 Accept Student
@@ -220,14 +210,11 @@ export default function LiveLocalLanguage({
         })}
       </div>
 
-      {/* Footer */}
       <div className="mt-4 pt-3 border-t border-gray-100">
         <div className="flex items-center justify-between text-xs text-gray-400">
           <span>+{tasks.length * 2} more students waiting</span>
           <Link
-            href={VELLOEARN_REGISTER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/dashboard/chatting"
             className="text-amber-500 font-medium hover:text-amber-600 transition-colors flex items-center gap-1"
           >
             Teach {languageName} →
