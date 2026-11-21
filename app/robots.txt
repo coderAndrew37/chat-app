@@ -14,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // FIXED: Shield checkout and application screens from index spiders completely
-        disallow: ["/api/", "/admin/", "/_next/", "/join"],
+        disallow: ["/api/", "/admin/", "/_next/", "/join", "/dashboard/"],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,

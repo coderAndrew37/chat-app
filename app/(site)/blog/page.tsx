@@ -8,16 +8,16 @@ import {
 import { BLOG_PAGE_SIZE } from "@/lib/blog/constants";
 import Link from "next/link";
 import { Suspense } from "react";
-import { CategorySection } from "../components/blog/BlogCategorySection";
-import { BlogGrid } from "../components/blog/BlogGrid";
-import { FeaturedCard, SidebarPostCard } from "../components/blog/PostCards";
-import SearchBar from "../components/blog/SearchBar";
+import { CategorySection } from "../../components/blog/BlogCategorySection";
+import { BlogGrid } from "../../components/blog/BlogGrid";
+import { FeaturedCard, SidebarPostCard } from "../../components/blog/PostCards";
+import SearchBar from "../../components/blog/SearchBar";
 import {
     CategorySectionSkeleton,
     FeaturedCardSkeleton,
     GridSkeleton,
     SidebarSkeleton,
-} from "../components/blog/Skeleton";
+} from "../../components/blog/Skeleton";
 
 const SECTION_POST_COUNT = 9;
 

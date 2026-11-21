@@ -12,7 +12,7 @@ import { VELLOEARN_REGISTER_URL, whatsappNumber } from "@/lib/constants";
 import { useSearchParams } from "next/navigation";
 
 import { fbq } from "@/app/components/pixels/MetaPixel";
-import TrainingChannelBanner from "../components/TrainingChannelBanner";
+import TrainingChannelBanner from "../../components/TrainingChannelBanner";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 type CountryKey = "kenya" | "uganda" | "ghana";

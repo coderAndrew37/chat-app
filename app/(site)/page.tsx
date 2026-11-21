@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomePageClient } from "./components";
+import { HomePageClient } from "../components";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.velloearn.co.ke";
 

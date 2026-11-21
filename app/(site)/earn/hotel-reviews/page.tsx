@@ -1,7 +1,7 @@
 // app/earn/hotel-reviews/page.tsx
 import { Metadata } from "next";
-import HotelReviewsClient from "@/app/earn/hotel-reviews/page.client";
 import JobSchema from "@/app/components/seo/JobSchema";
+import HotelReviewsClient from "./page.client";
 
 type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;

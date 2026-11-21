@@ -116,7 +116,7 @@ function BalanceHero() {
               : `Need ${money(shortfall)} more`}
         </Link>
         <Link
-          href="/tasks"
+          href="/dashboard/tasks"
           className="rounded-lg border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-bold text-white hover:bg-white/20"
         >
           Earn more

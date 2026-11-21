@@ -1,14 +1,8 @@
 "use client";
 
-import { useState, type ReactNode, useEffect } from "react";
-import { Footer, Navbar, ApplicationModal } from "./components";
-import { toast, Toaster } from "sonner";
-import WhatsAppWidget from "./components/WhatsappWidget";
-import { whatsappNumber } from "@/lib/constants";
-import AntiScrapeShield from "./components/AntiScrapeShield";
-import DevToolsDefender from "./components/DevToolsDefender";
-import InstallPrompt from "./components/InstallPrompt";
-import PWARegister from "./components/PWARegister";
+import { useEffect, useState, type ReactNode } from "react";
+import { toast } from "sonner";
+import { Navbar, Footer, ApplicationModal } from "../components";
 
 interface LayoutClientProps {
   children: ReactNode;
@@ -40,14 +34,7 @@ export default function LayoutClient({ children }: LayoutClientProps) {
       <Navbar />
       <main>{children}</main>
       <Footer />
-      <WhatsAppWidget whatsappNumber={whatsappNumber} />
-      <AntiScrapeShield />
-      <DevToolsDefender />
-      <InstallPrompt />
-      <PWARegister />
-
-      {/* Sonner Toast Container */}
-      <Toaster position="top-center" richColors closeButton />
+    
 
       {isApplyModalOpen && (
         <ApplicationModal
