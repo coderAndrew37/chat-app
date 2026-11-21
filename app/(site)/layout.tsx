@@ -1,10 +1,8 @@
 // app/(site)/layout.tsx
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import Script from "next/script";
-import MetaPixel from "@/app/components/pixels/MetaPixel";
-import TikTokPixel from "@/app/components/pixels/TikTokPixel";
 import { BASE_URL } from "@/lib/config";
+import { SiteChrome } from "./SiteChrome";
 
 // ─── Full SEO — site group only ───────────────────────────────────────────
 
@@ -121,11 +119,6 @@ export default function SiteLayout({
         </>
       )}
 
-      <Suspense fallback={null}>
-        <MetaPixel />
-        <TikTokPixel />
-      </Suspense>
-
       <Script
         src="https://analytics.ahrefs.com/analytics.js"
         data-key="oxt3DkRIHEroFVEUnKGCVQ"
@@ -133,7 +126,7 @@ export default function SiteLayout({
         async
       />
 
-      {children}
+      <SiteChrome>{children}</SiteChrome>
     </>
   );
 }
