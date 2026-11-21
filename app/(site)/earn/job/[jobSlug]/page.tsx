@@ -3,24 +3,35 @@
 
 import { use } from "react";
 import { notFound } from "next/navigation";
-import { 
-  JOB_TYPES, 
+import {
+  JOB_TYPES,
   MARKETS,
-  getJobType, 
-  getMarket 
+  getJobType,
+  getMarket,
 } from "@/lib/seo/keyword-matrix";
-import { 
-  breadcrumbSchema, 
-  faqSchema 
-} from "@/lib/seo/metadata";
+import { breadcrumbSchema, faqSchema } from "@/lib/seo/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
 import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 interface PageProps {
   params: Promise<{ jobSlug: string }>;
+}
+
+// Map SEO job slugs → dashboard track routes.
+// Non-track jobs (academic-writing, forex) fall back to the /dashboard hub,
+// where all available tracks are surfaced.
+const DASHBOARD_TRACK_ROUTES: Record<string, string> = {
+  chatting: "/dashboard/chatting",
+  "ai-training": "/dashboard/ai-training",
+  surveys: "/dashboard/surveys",
+  "hotel-review": "/dashboard/hotels",
+  "hotel-reviews": "/dashboard/hotels",
+};
+
+function dashboardRouteFor(jobSlug: string): string {
+  return DASHBOARD_TRACK_ROUTES[jobSlug.toLowerCase()] ?? "/dashboard";
 }
 
 export function generateStaticParams() {
@@ -32,15 +43,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const resolvedParams = await params;
   const jobType = getJobType(resolvedParams.jobSlug);
-  
+
   if (!jobType) return {};
 
   return {
     title: `Legit ${jobType.title} Jobs: Work From Home (Earn Weekly via Mobile Money)`,
     description: `Looking for ${jobType.title} opportunities? ${jobType.tagline} Discover remote positions, hourly pay structures, entry requirements, and secure payouts via local mobile money. Apply inside.`,
     alternates: {
-      canonical: `/earn/job/${jobType.slug}`,
-    }
+      canonical: `/earn/${jobType.slug}`,
+    },
   };
 }
 
@@ -50,24 +61,24 @@ const DEEP_CONTENT_MATRIX: Record<string, {
   skillsRequired: string[];
   payoutBreakdown: { item: string; rate: string; frequency: string }[];
 }> = {
-  "chatting": {
+  chatting: {
     overview: "Remote Chatting operations involve handling asynchronous client correspondence, live message moderations, and text-based digital support channels. Companies outsource micro-communication tasks to independent operators who can maintain engaging, fluent conversational flows while adhering to community safety guidelines.",
     responsibilities: [
       "Respond to incoming user queries or discussion prompts with high accuracy and clear grammar.",
       "Maintain active session reply rates under 90 seconds during high-volume digital traffic spikes.",
       "Moderate digital message interfaces to weed out flagrant spam or structural violations.",
-      "Adapt conversational tone protocols dynamically based on platform-specific demographic assignments."
+      "Adapt conversational tone protocols dynamically based on platform-specific demographic assignments.",
     ],
     skillsRequired: [
       "Excellent written expression in English, Swahili, or localized regional dialects.",
       "High-speed mobile typing proficiency (minimum 35 words per minute recommended).",
-      "Ability to handle diverse conversational scenarios objectively without personal bias."
+      "Ability to handle diverse conversational scenarios objectively without personal bias.",
     ],
     payoutBreakdown: [
       { item: "Standard Live Interaction Chat", rate: "KES 15 - 45 per text thread", frequency: "Instantly calculated" },
       { item: "High-Priority Queue Escalation", rate: "KES 60 - 120 per ticket", frequency: "Tiered performance bonuses" },
-      { item: "Night Shift Support Premium", rate: "+25% Base payout adjustments", frequency: "10 PM to 6 AM slots" }
-    ]
+      { item: "Night Shift Support Premium", rate: "+25% Base payout adjustments", frequency: "10 PM to 6 AM slots" },
+    ],
   },
   "ai-training": {
     overview: "AI Training specialists serve as human annotators, training large language models (LLMs) and computer vision systems. By supplying contextual feedback, ranking machine outputs, and correcting syntax loops, trainers ensure artificial intelligence frameworks interact with humans accurately without hallucinations.",
@@ -75,37 +86,37 @@ const DEEP_CONTENT_MATRIX: Record<string, {
       "Evaluate algorithmic machine responses and grade them based on real-world logic and helpfulness.",
       "Create high-quality prompt-and-response data strings to teach semantic nuances to AI instances.",
       "Review and rewrite bad computer code strings, text summaries, or translation variations.",
-      "Tag structural components within images or voice transcript snippets for machine visual models."
+      "Tag structural components within images or voice transcript snippets for machine visual models.",
     ],
     skillsRequired: [
       "Strong deductive reasoning skills and ability to strictly follow complex annotation handbooks.",
       "Good foundational literacy with clean reading comprehension capabilities.",
-      "Detail-oriented mindset to catch minor anomalies in large blocks of comparative machine text."
+      "Detail-oriented mindset to catch minor anomalies in large blocks of comparative machine text.",
     ],
     payoutBreakdown: [
       { item: "Text RLHF Output Verification", rate: "KES 200 - 450 per evaluation", frequency: "Approved tasks" },
       { item: "Prompt Generation & Edge-Case Input", rate: "KES 500 - 1,200 per scenario", frequency: "Verified strings" },
-      { item: "Image Tagging & Object Segmentation", rate: "KES 5 - 25 per coordinate marker", frequency: "Bulk processing bundles" }
-    ]
+      { item: "Image Tagging & Object Segmentation", rate: "KES 5 - 25 per coordinate marker", frequency: "Bulk processing bundles" },
+    ],
   },
-  "surveys": {
+  surveys: {
     overview: "Market Research and Data Collection operations capture targeted consumer insights for brands looking to expand product lifecycles globally. Field profiles feed accurate baseline feedback into algorithmic matrices, replacing traditional physical focus groups with rapid smartphone responses.",
     responsibilities: [
       "Complete fully audited digital survey sequences covering consumer behavior, buying habits, and brand interactions.",
       "Provide objective feedback loops regarding newly released app prototypes, ads, and packaging.",
       "Participate in high-integrity dynamic opinion polling across local socio-economic trends.",
-      "Maintain consistent responses matching demographic data to pass automated anti-fraud checks."
+      "Maintain consistent responses matching demographic data to pass automated anti-fraud checks.",
     ],
     skillsRequired: [
       "Honest response submission metrics (automated filters flag conflicting demographic answers).",
       "Consistent daily checking habits to claim short-lived, high-payout survey pools.",
-      "Basic tech comfort navigating multi-page digital analytical forms."
+      "Basic tech comfort navigating multi-page digital analytical forms.",
     ],
     payoutBreakdown: [
       { item: "Brand Feedback Survey Packet", rate: "KES 150 - 600 per complete run", frequency: "Verified submissions" },
       { item: "App Interaction Experience Log", rate: "KES 400 - 1,000 per review task", frequency: "Post-installation audits" },
-      { item: "Daily Core Diagnostic Polls", rate: "KES 30 - 80 per quick response", frequency: "Instant balance credits" }
-    ]
+      { item: "Daily Core Diagnostic Polls", rate: "KES 30 - 80 per quick response", frequency: "Instant balance credits" },
+    ],
   },
   "academic-writing": {
     overview: "Academic Research Writing and Professional Content Creation services support global informational compilation, long-form ghostwriting, and advanced citation formatting tasks. Experts structure multi-layered arguments, clean up source references, and ensure original work delivery.",
@@ -113,38 +124,38 @@ const DEEP_CONTENT_MATRIX: Record<string, {
       "Draft comprehensive essays, research abstracts, and business analytical frameworks from scratch.",
       "Apply uniform citation rules perfectly (APA, MLA, Harvard, Chicago, or specialized guidelines).",
       "Ensure structural formatting contains 0% plagiarism and completely clean vocabulary matrices.",
-      "Execute rapid structural corrections or reference amendments during client review workflows."
+      "Execute rapid structural corrections or reference amendments during client review workflows.",
     ],
     skillsRequired: [
       "Strong scholarly writing proficiency and deep understanding of secondary analytical source structures.",
       "Impeccable time management skills to hit fixed delivery deadlines without exception.",
-      "Expert command over subject material, grammar formatting tools, and semantic structure engines."
+      "Expert command over subject material, grammar formatting tools, and semantic structure engines.",
     ],
     payoutBreakdown: [
       { item: "Standard Research Essay Page", rate: "KES 350 - 800 per 275 words", frequency: "Milestone completion" },
       { item: "Technical Abstract / Case Compilation", rate: "KES 900 - 2,200 per page layout", frequency: "Source verification approval" },
-      { item: "Editing, Proofing & Formatting Runs", rate: "KES 150 - 400 per reviewed section", frequency: "Immediate pipeline payouts" }
-    ]
+      { item: "Editing, Proofing & Formatting Runs", rate: "KES 150 - 400 per reviewed section", frequency: "Immediate pipeline payouts" },
+    ],
   },
-  "forex": {
+  forex: {
     overview: "Foreign Exchange Trading educational tracking monitors global currency pair shifts, risk management parameters, and micro-lot execution dynamics. We focus on training users to monitor macro liquidity triggers and data charts to spot structural setup patterns.",
     responsibilities: [
       "Track dynamic currency trends and execute algorithmic setups within tight pip parameters.",
       "Implement hard stop-loss and take-profit ratios to maintain consistent risk management accounts.",
       "Analyze systemic economic calendar updates, interest adjustments, and global trading volume flows.",
-      "Document daily trade execution logs to audit strategy accuracy across recurring chart loops."
+      "Document daily trade execution logs to audit strategy accuracy across recurring chart loops.",
     ],
     skillsRequired: [
       "Strict logical discipline to execute strategy rules without emotional panic overrides.",
       "Foundational reading of candlestick patterns, liquidity blocks, and pivot trend maps.",
-      "Patience to wait for optimum confluence setups instead of forcing low-probability entries."
+      "Patience to wait for optimum confluence setups instead of forcing low-probability entries.",
     ],
     payoutBreakdown: [
       { item: "Funded Target Account Splits", rate: "70% to 90% of verified payout splits", frequency: "Bi-weekly extractions" },
       { item: "Prop Account Milestones reached", rate: "Performance scaling match credits", frequency: "Level progression triggers" },
-      { item: "Daily Scalp Setup Executions", rate: "Variable depending on market volume", frequency: "Standard balance updates" }
-    ]
-  }
+      { item: "Daily Scalp Setup Executions", rate: "Variable depending on market volume", frequency: "Standard balance updates" },
+    ],
+  },
 };
 
 const HOW_IT_WORKS_STEPS = [
@@ -166,36 +177,37 @@ export default function GlobalJobPage({ params }: PageProps) {
     notFound();
   }
 
-  const contentMatrix = DEEP_CONTENT_MATRIX[jobType.slug.toLowerCase()] ?? DEEP_CONTENT_MATRIX["chatting"];
+  const contentMatrix = DEEP_CONTENT_MATRIX[jobType.slug.toLowerCase()] ?? DEEP_CONTENT_MATRIX.chatting;
 
   const fallbackMarket = getMarket("kenya") || {
     country: "Kenya",
     payment: "M-Pesa",
     currency: "KES",
     topEarning: "KES 45,000",
-    cities: []
+    cities: [],
   };
 
   const { title, icon, tagline, description, badge } = jobType;
   const { payment, topEarning } = fallbackMarket;
+  const ctaHref = dashboardRouteFor(jobType.slug);
 
   const faqs = [
     {
       question: `Is experience or a laptop mandatory for online ${title.toLowerCase()} jobs?`,
-      answer: `No. All remote tasks are structured explicitly to run smoothly inside smartphone mobile browsers. You do not need a computer or prior professional certification. VelloEarn includes comprehensive contextual onboarding instructions delivered directly over WhatsApp to get you up and running within minutes.`
+      answer: `No. All remote tasks are structured explicitly to run smoothly inside smartphone mobile browsers. You do not need a computer or prior professional certification. VelloEarn includes comprehensive contextual onboarding instructions delivered directly over WhatsApp to get you up and running within minutes.`,
     },
     {
       question: `How and when do I get paid for completed ${title.toLowerCase()} work?`,
-      answer: `Payments are tracked instantly in your secure user dashboard as tasks are completed and verified. You can execute direct balance withdrawal requests at any point. Funds are processed out and sent using high-speed mobile money options straight to your registered telephone line.`
+      answer: `Payments are tracked instantly in your secure user dashboard as tasks are completed and verified. You can execute direct balance withdrawal requests at any point. Funds are processed out and sent using high-speed mobile money options straight to your registered telephone line.`,
     },
     {
       question: `Are there hidden fees to start this ${title.toLowerCase()} remote program?`,
-      answer:`We charge one-time registration fees or account creation charges. We disclose everything upfront via WhatsApp.`
+      answer: `A one-time registration fee applies to activate your account. Everything is disclosed upfront via WhatsApp before you pay anything — no hidden charges, no recurring fees, no surprise deductions from your earnings.`,
     },
     {
       question: `Can I do this work part-time while keeping my regular day job?`,
-      answer: `Absolutely. The workflow engine functions 24/7. Operators log on whenever convenient—whether early morning, late night, or over weekends. You retain full control over your operational hours with zero mandatory daily shifts.`
-    }
+      answer: `Absolutely. The workflow engine functions 24/7. Operators log on whenever convenient — whether early morning, late night, or over weekends. You retain full control over your operational hours with zero mandatory daily shifts.`,
+    },
   ];
 
   const schemas = [
@@ -235,7 +247,7 @@ export default function GlobalJobPage({ params }: PageProps) {
         <section className="pt-12 pb-16 bg-gradient-to-br from-rose-50/60 via-white to-pink-50/40 border-b border-gray-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-12 items-center">
-              
+
               {/* Left Column: Offer Messaging */}
               <div className="lg:col-span-7 text-left space-y-6">
                 <div className="inline-flex items-center gap-2 bg-rose-100/80 text-rose-700 text-xs font-bold px-3.5 py-1.5 rounded-full">
@@ -257,7 +269,7 @@ export default function GlobalJobPage({ params }: PageProps) {
                     <span className="text-emerald-500 font-bold">✓</span> No Laptop Required
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-emerald-500 font-bold">✓</span> 0% Registration Fee
+                    <span className="text-emerald-500 font-bold">✓</span> One-Time Registration Fee
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-emerald-500 font-bold">✓</span> Instant Mobile Money Cashout
@@ -266,10 +278,10 @@ export default function GlobalJobPage({ params }: PageProps) {
 
                 <div className="flex flex-col sm:flex-row gap-4 pt-2">
                   <Link
-                    href={VELLOEARN_REGISTER_URL}
+                    href={ctaHref}
                     className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg shadow-rose-200 transition-all text-center hover:-translate-y-0.5"
                   >
-                    Apply for {title} Jobs Now→
+                    Apply for {title} Jobs Now →
                   </Link>
                   <a
                     href="#payout-rates"
@@ -308,14 +320,14 @@ export default function GlobalJobPage({ params }: PageProps) {
                   </div>
 
                   <Link
-                    href={VELLOEARN_REGISTER_URL}
+                    href={ctaHref}
                     className="w-full block text-center bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-sm py-4 rounded-xl shadow-md transition-all uppercase tracking-wide"
                   >
                     Complete 2-Min Application
                   </Link>
 
                   <p className="text-[11px] text-center text-gray-400">
-                    🔒 100% Easy Application. One-time registration fees required.
+                    🔒 100% Easy Application. One-time registration fee required.
                   </p>
                 </div>
               </div>
@@ -332,7 +344,7 @@ export default function GlobalJobPage({ params }: PageProps) {
         <section className="py-16 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-12 gap-10 items-start">
-              
+
               {/* Left Column: Scope & Responsibilities */}
               <div className="lg:col-span-7 space-y-8">
                 <div>
@@ -365,10 +377,10 @@ export default function GlobalJobPage({ params }: PageProps) {
                 <div className="absolute top-0 right-6 -translate-y-1/2 bg-amber-100 text-amber-800 text-[10px] font-extrabold tracking-wider uppercase px-3 py-1 rounded-full border border-amber-200">
                   No Laptop Needed
                 </div>
-                
+
                 <h3 className="font-extrabold text-gray-900 text-lg mb-1">Acceptance Benchmarks</h3>
                 <p className="text-xs text-gray-500 mb-6">Ensure your metrics pass these conditions before starting onboarding.</p>
-                
+
                 <div className="space-y-4">
                   {contentMatrix.skillsRequired.map((skill, idx) => (
                     <div key={idx} className="flex gap-3 items-start bg-white p-3.5 rounded-xl border border-gray-100">
@@ -456,7 +468,7 @@ export default function GlobalJobPage({ params }: PageProps) {
               {MARKETS.map((m) => (
                 <Link
                   key={m.slug}
-                  href={`/earn/job/${jobType.slug}/${m.slug}`}
+                  href={`/earn/${jobType.slug}/${m.slug}`}
                   className="text-xs font-semibold text-gray-700 bg-white border border-gray-200 px-5 py-3 rounded-xl hover:border-rose-400 hover:text-rose-600 shadow-sm transition-all"
                 >
                   📍 {title} in <span className="font-bold">{m.country}</span> ({m.payment} Gate)
@@ -496,7 +508,7 @@ export default function GlobalJobPage({ params }: PageProps) {
               {JOB_TYPES.filter((j) => j.slug !== jobType.slug).map((job) => (
                 <Link
                   key={job.slug}
-                  href={`/earn/job/${job.slug}`}
+                  href={`/earn/${job.slug}`}
                   className="group bg-white hover:bg-rose-50/50 border border-gray-200 hover:border-rose-300 rounded-2xl p-5 transition-all text-center flex flex-col justify-between shadow-sm"
                 >
                   <div>
@@ -523,7 +535,7 @@ export default function GlobalJobPage({ params }: PageProps) {
               Apply now in 2 minutes. Onboarding queues are processed daily. Lock your operational dashboard slots now.
             </p>
             <Link
-              href={VELLOEARN_REGISTER_URL}
+              href={ctaHref}
               className="inline-block bg-white text-rose-600 font-black text-lg px-10 py-4 rounded-xl shadow-2xl hover:scale-105 transition-all uppercase tracking-wide"
             >
               Initialize Application Now

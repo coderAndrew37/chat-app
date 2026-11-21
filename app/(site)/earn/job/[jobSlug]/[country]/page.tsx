@@ -1,7 +1,6 @@
 // app/earn/[jobSlug]/[country]/page.tsx
 // ─── Job type × country page ──────────────────────────────────────────────────
 // Routes: /earn/chatting/kenya  /earn/ai-training/uganda  /earn/surveys/ghana
-// High commercial-intent programmatic SEO & conversion landing page.
 
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -18,8 +17,21 @@ import {
   breadcrumbSchema,
   jobPostingSchema,
 } from "@/lib/seo/metadata";
-import ApplyButton from "@/app/components/ApplyButton";
 import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
+
+// ─── Dashboard track mapping ─────────────────────────────────────────────────
+
+const DASHBOARD_TRACK_ROUTES: Record<string, string> = {
+  chatting: "/dashboard/chatting",
+  "ai-training": "/dashboard/ai-training",
+  surveys: "/dashboard/surveys",
+  "hotel-review": "/dashboard/hotels",
+  "hotel-reviews": "/dashboard/hotels",
+};
+
+function dashboardRouteFor(jobSlug: string): string {
+  return DASHBOARD_TRACK_ROUTES[jobSlug.toLowerCase()] ?? "/dashboard";
+}
 
 // Define the Promise-based params type layout for Next.js 15+
 interface PageProps {
@@ -110,6 +122,7 @@ export default async function JobCountryPage({ params }: PageProps) {
   const { country, payment, currency, topEarning, avgEarning, cities } = market;
   const { title, icon, tagline, description, badge, slug: jobSlug } = jobType;
 
+  const ctaHref = dashboardRouteFor(jobSlug);
   const faqs = buildFAQs(market, jobType);
   const related = JOB_TYPES.filter((j) => j.slug !== jobSlug).slice(0, 3);
 
@@ -117,7 +130,7 @@ export default async function JobCountryPage({ params }: PageProps) {
     breadcrumbSchema([
       { name: "Home", href: "/" },
       { name: `Online Jobs in ${country}`, href: `/earn/country/${market.slug}` },
-      { name: `${title} Jobs in ${country}`, href: `/earn/job/${jobSlug}/${market.slug}` },
+      { name: `${title} Jobs in ${country}`, href: `/earn/${jobSlug}/${market.slug}` },
     ]),
     faqSchema(faqs),
     jobPostingSchema({
@@ -177,13 +190,19 @@ export default async function JobCountryPage({ params }: PageProps) {
 
             <p className="text-lg text-gray-500 max-w-xl mx-auto mb-3">{tagline}</p>
             <p className="text-sm text-gray-400 max-w-lg mx-auto mb-6">
-              {description}{" "}Top earners make{" "}
+              {description}{" "}
+              Top earners make{" "}
               <strong className="text-gray-700">{topEarning}/month</strong>.
               Free to apply — smartphone only.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-              <ApplyButton label={`Apply for ${title} Jobs →`} />
+              <Link
+                href={ctaHref}
+                className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 text-center"
+              >
+                Apply for {title} Jobs →
+              </Link>
               <Link
                 href={`/earn/country/${market.slug}`}
                 className="bg-white text-gray-700 font-semibold text-base px-8 py-4 rounded-full border border-gray-200 shadow-sm transition-all hover:scale-105"
@@ -352,7 +371,12 @@ export default async function JobCountryPage({ params }: PageProps) {
               ))}
             </div>
             <div className="text-center mt-8">
-              <ApplyButton label="Apply Free — Takes 2 Minutes" />
+              <Link
+                href={ctaHref}
+                className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 inline-block"
+              >
+                Apply Free — Takes 2 Minutes
+              </Link>
             </div>
           </div>
         </section>
@@ -407,7 +431,7 @@ export default async function JobCountryPage({ params }: PageProps) {
               {related.map((job) => (
                 <Link
                   key={job.slug}
-                  href={`/earn/job/${job.slug}/${market.slug}`}
+                  href={`/earn/${job.slug}/${market.slug}`}
                   className="group bg-gray-50 hover:bg-rose-50 border border-gray-100 hover:border-rose-200 rounded-2xl p-4 transition-all text-center"
                 >
                   <div className="text-2xl mb-1">{job.icon}</div>
@@ -431,10 +455,12 @@ export default async function JobCountryPage({ params }: PageProps) {
             <p className="text-rose-100 mb-6 text-sm">
               Apply free in 2 minutes. Activation on WhatsApp. Direct payout to {payment}.
             </p>
-            <ApplyButton
-              label={`Apply for ${title} Jobs — ${country}`}
+            <Link
+              href={ctaHref}
               className="inline-block bg-white text-rose-500 font-bold text-base px-10 py-4 rounded-full shadow-xl hover:scale-105 transition-all"
-            />
+            >
+              Apply for {title} Jobs — {country}
+            </Link>
           </div>
         </section>
 
