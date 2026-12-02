@@ -1,3 +1,4 @@
+// app/(dashboard)/dashboard/settings/page.tsx
 "use client";
 
 import { useState } from "react";
@@ -24,7 +25,7 @@ function SettingsForm({ state, save, country, countryKey }: FormProps) {
   const [phone, setPhone] = useState(state.profile.phone);
   const [savingProfile, setSavingProfile] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<CountryKey>(
-    (state.profile.country as CountryKey) || "KE"
+    (state.profile.country as CountryKey) || "KE",
   );
   const [switching, setSwitching] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -60,9 +61,11 @@ function SettingsForm({ state, save, country, countryKey }: FormProps) {
       profile: { ...state.profile, country: selectedCountry },
       minWd: next.min,
       tx: state.tx.map((t) => ({ ...t, amount: cv(t.amount) })),
-      reviews: state.reviews.map((r) => ({
-        ...r,
-        localAmount: cv(r.localAmount),
+      // Convert the source of truth, not the derived `reviews` array —
+      // `reviews` is regenerated from `tasks` on every render.
+      tasks: state.tasks.map((t) => ({
+        ...t,
+        rewardLocal: cv(t.rewardLocal),
       })),
     });
     setSwitching(false);
@@ -72,7 +75,9 @@ function SettingsForm({ state, save, country, countryKey }: FormProps) {
   const resetAll = () => {
     try {
       localStorage.removeItem(KEY);
-    } catch {}
+    } catch {
+      /* ignore */
+    }
     window.location.reload();
   };
 
@@ -200,7 +205,7 @@ function SettingsForm({ state, save, country, countryKey }: FormProps) {
 
             {selectedCountry !== countryKey && (
               <p className="text-[11px] text-[#9a5b00]">
-                Your balance, reviews, and history will be converted at $1 ={" "}
+                Your balance, tasks, and history will be converted at $1 ={" "}
                 {previewCountry.cur} {previewCountry.rate.toLocaleString()}.
               </p>
             )}
@@ -214,7 +219,7 @@ function SettingsForm({ state, save, country, countryKey }: FormProps) {
           Reset my data
         </h3>
         <p className="mt-1 text-xs text-[#667088]">
-          Permanently clears your profile, reviews, drafts, wallet, transactions,
+          Permanently clears your profile, tasks, drafts, wallet, transactions,
           and daily progress from this browser.
         </p>
 

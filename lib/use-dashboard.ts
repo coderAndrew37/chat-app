@@ -1,10 +1,10 @@
 // lib/use-dashboard.ts
 "use client";
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { COUNTRIES, type CountryKey } from "./countries";
 import { formatMoney, formatUsd, localAmount } from "./money";
-import { type DashboardState, type Tx } from "./storage";
+import { type DashboardState } from "./storage";
 import { dashboardStore } from "./store";
 import {
   FREE_LIMIT,
@@ -12,18 +12,9 @@ import {
   type TaskCompletionOf,
   type TaskPayloadByType,
   type TaskType,
-  VERIFY_DELAY_MS,
 } from "./tasks/types";
 
 export const REVIEW_LIMIT = FREE_LIMIT["hotel-review"]; // legacy export
-
-const genRef = (prefix: string) =>
-  prefix +
-  Date.now().toString(36).toUpperCase().slice(-5) +
-  Array.from(
-    { length: 4 },
-    () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)],
-  ).join("");
 
 /**
  * Mirrors TaskCompletion minus the fields the hook fills in.
@@ -55,45 +46,20 @@ export function useDashboard() {
     dashboardStore.getServerSnapshot,
   );
 
-   const mounted = useSyncExternalStore(
-     () => () => {},
-     () => true,
-     () => false,
-   );
-
-  // Rehydrate Verifying tasks left over from a previous session: schedule the
-  // flip for the remaining time, or flip immediately if already past.
-  useEffect(() => {
-    if (!mounted) return;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    for (const t of raw.tasks) {
-      if (t.status !== "Verifying") continue;
-      const remaining = Math.max(
-        0,
-        VERIFY_DELAY_MS - (Date.now() - Date.parse(t.date)),
-      );
-      timers.push(
-        setTimeout(() => {
-          dashboardStore.patchState((s) => ({
-            ...s,
-            tasks: s.tasks.map((task) =>
-              task.id === t.id && task.status === "Verifying"
-                ? { ...task, status: "Verified" as const }
-                : task,
-            ),
-          }));
-        }, remaining),
-      );
-    }
-    return () => timers.forEach(clearTimeout);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted]);
-
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   const countryKey = (raw.profile.country || "KE") as CountryKey;
   const country = COUNTRIES[countryKey];
 
   // ── Wallet ────────────────────────────────────────────────────────────
+  // `earned` counts only reward txs that exist — i.e. Verified tasks.
+  // `pending` is the sum of Verifying tasks (no tx yet, so not in `earned`).
+  // Reward txs are created by the verifier, not by submitTask — this keeps
+  // `earned` honest: nothing enters it until the task is approved.
   let earned = 0;
   let withdrawn = 0;
   let pendingWd = 0;
@@ -110,7 +76,8 @@ export function useDashboard() {
     earned: r2(earned),
     pending: r2(pendingRewards),
     withdrawn: r2(withdrawn),
-    avail: r2(earned - pendingRewards - withdrawn - pendingWd),
+    // `pending` is NOT subtracted here — it's not in `earned` yet.
+    avail: r2(earned - withdrawn - pendingWd),
   };
 
   // ── Daily count ───────────────────────────────────────────────────────
@@ -182,37 +149,23 @@ export function useDashboard() {
   const paywalled = paywalledFor("hotel-review");
 
   // ── Submit ────────────────────────────────────────────────────────────
+  // Creates the Verifying task only. No timer, no tx — the verifier owns
+  // the transition and the reward.
   const submitTask = (t: NewTask) => {
     const now = new Date().toISOString();
-    // Spread preserves the taskType ↔ payload correlation; TS can't prove
-    // it on field-by-field reassignment, so we build it as one object.
     const completion = {
       ...t,
       id: crypto.randomUUID(),
       rewardLocal: localAmount(t.rewardUsd, country.rate, country.dec),
       rate: country.rate,
       date: now,
-     status: "Verifying" as const,
+      status: "Verifying" as const,
       reasons: [] as string[],
     } as TaskCompletion;
-
-    const tx: Tx = {
-      id: crypto.randomUUID(),
-      ref: genRef("HR"),
-      type: "reward",
-      desc: `${labelFor(t.taskType)}: ${t.taskTitle}`,
-      amount: completion.rewardLocal,
-      usd: t.rewardUsd,
-      rate: country.rate,
-      status: "Credited",
-      date: now,
-      taskType: t.taskType,
-    };
 
     dashboardStore.patchState((s) => ({
       ...s,
       tasks: [completion, ...s.tasks],
-      tx: [tx, ...s.tx],
       drafts: Object.fromEntries(
         Object.entries(s.drafts).filter(
           ([k]) => k !== `${t.taskType}:${t.taskSlug}`,
@@ -220,22 +173,8 @@ export function useDashboard() {
       ),
     }));
 
-
-     setTimeout(() => {
-      dashboardStore.patchState((s) => ({
-        ...s,
-        tasks: s.tasks.map((task) =>
-          task.id === completion.id
-            ? { ...task, status: "Verified" as const }
-            : task,
-        ),
-      }));
-    }, VERIFY_DELAY_MS);
-
-    
-
     toast.success(
-      `Task complete! ${formatMoney(completion.rewardLocal, countryKey)} added to your wallet.`,
+      `Task submitted! ${formatMoney(completion.rewardLocal, countryKey)} will be added once verified.`,
     );
   };
 
@@ -273,15 +212,11 @@ export function useDashboard() {
   const usd = formatUsd;
   const toLocal = (u: number) => localAmount(u, country.rate, country.dec);
 
-  // Backward-compat: expose `reviews` on state so legacy pages keep working.
-  const state = useMemo(
-    () => ({ ...raw, reviews }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [raw],
-  );
+  const state = raw;
 
   return {
     state,
+    reviews,
     ready: mounted,
     country,
     countryKey,
@@ -289,14 +224,12 @@ export function useDashboard() {
     wallet,
     dailyCount,
     verifiedCount,
-    // new API
     completedFor,
     freeUsedFor,
     paywalledFor,
     submitTask,
     saveDraft,
     getDraft,
-    // legacy hotel-review API (works as before)
     reviewsFor,
     alreadyReviewed,
     freeUsed,
@@ -323,26 +256,11 @@ export function useDashboard() {
         },
       });
     },
-    // account
     isActivated,
     activateAccount,
-    // formatting
     money,
     usd,
     toLocal,
     limit: REVIEW_LIMIT,
   };
-}
-
-function labelFor(t: TaskType): string {
-  switch (t) {
-    case "hotel-review":
-      return "Review reward";
-    case "survey":
-      return "Survey reward";
-    case "chatting":
-      return "Chat reward";
-    case "ai-training":
-      return "AI task reward";
-  }
 }

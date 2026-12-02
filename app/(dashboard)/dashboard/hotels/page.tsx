@@ -1,4 +1,4 @@
-// app/hotels/page.tsx
+// app/(dashboard)/dashboard/hotels/page.tsx
 "use client";
 
 import Image from "next/image";
@@ -72,7 +72,7 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
   const cta = mine ? (
     mine.status === "Verified" ? (
       <Link
-        href="/dashboard/reviews"
+        href="/dashboard/tasks"
         className="inline-flex items-center gap-1 rounded-lg bg-[#e2f6ee] px-3 py-2 text-xs font-bold text-[#13795b] transition-colors hover:bg-[#d1ecdf]"
       >
         <svg
@@ -91,14 +91,14 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
       </Link>
     ) : mine.status === "Rejected" ? (
       <Link
-        href={`/hotels/${hotel.slug}/rate`}
+        href={`/dashboard/hotels/${hotel.slug}/rate`}
         className="inline-flex items-center gap-1 rounded-lg bg-[#fde8e6] px-3 py-2 text-xs font-bold text-[#b42318] transition-colors hover:bg-[#fbd0cc]"
       >
         Resubmit
       </Link>
     ) : (
       <Link
-        href="/dashboard/reviews"
+        href="/dashboard/tasks"
         className="inline-flex items-center gap-1 rounded-lg bg-[#fff1d6] px-3 py-2 text-xs font-bold text-[#9a5b00] transition-colors hover:bg-[#ffe6b8]"
       >
         Under verification
@@ -257,7 +257,10 @@ export default function HotelsPage() {
 
   if (!ready || !state) return null;
 
-  const inProgress = state.reviews.filter((r) => r.status === "Verifying").length;
+  // Source of truth is `state.tasks`. Filter to hotel-review + verifying.
+  const inProgress = state.tasks.filter(
+    (t) => t.taskType === "hotel-review" && t.status === "Verifying",
+  ).length;
 
   return (
     <div ref={topRef} className="scroll-mt-32 space-y-4">
