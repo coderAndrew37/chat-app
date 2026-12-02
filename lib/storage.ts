@@ -34,6 +34,15 @@ export type Draft = {
   payload: Record<string, unknown>;
 };
 
+export type StreakState = {
+  /** Consecutive days with at least one task, "still alive" semantics */
+  current: number;
+  /** All-time best streak length */
+  longest: number;
+  /** "YYYY-MM-DD" of last day with activity, or "" if never */
+  lastActiveDay: string;
+};
+
 export type DashboardState = {
   profile: {
     name: string;
@@ -48,6 +57,8 @@ export type DashboardState = {
   drafts: Record<string, Draft>;
   tx: Tx[];
   daily: { day: string; count: number };
+  streak: StreakState;
+  milestones: string[];
 };
 
 /** @deprecated Legacy shape — only used by the migration path from
@@ -65,6 +76,8 @@ export function defaults(): DashboardState {
     drafts: {},
     tx: [],
     daily: { day: new Date().toLocaleDateString("en-CA"), count: 0 },
+    streak: { current: 0, longest: 0, lastActiveDay: "" },
+    milestones: [],
   };
 }
 
@@ -81,16 +94,18 @@ export function read(): DashboardState {
     const stored = JSON.parse(raw) as Record<string, unknown> | null;
     if (!stored || typeof stored !== "object") return base;
 
-      const rawTasks = Array.isArray(stored.tasks)
+    const rawTasks = Array.isArray(stored.tasks)
       ? normalizeTasks(stored.tasks)
-    : migrateReviewsToTasks(stored.reviews);
+      : migrateReviewsToTasks(stored.reviews);
 
-     const now = Date.now();
+    // Legacy Verifying tasks whose delay has elapsed flip to Verified on read.
+    const now = Date.now();
     const tasks = rawTasks.map((t) =>
       t.status === "Verifying" && now - Date.parse(t.date) > VERIFY_DELAY_MS
         ? { ...t, status: "Verified" as const }
         : t,
     );
+
     return {
       profile: {
         ...base.profile,
@@ -108,6 +123,12 @@ export function read(): DashboardState {
         ...base.daily,
         ...((stored.daily as DashboardState["daily"]) ?? {}),
       },
+      streak: normalizeStreak(stored.streak),
+      milestones: Array.isArray(stored.milestones)
+        ? (stored.milestones as unknown[]).filter(
+            (x): x is string => typeof x === "string",
+          )
+        : [],
     };
   } catch {
     return base;
@@ -138,6 +159,18 @@ function isTaskType(v: unknown): v is TaskType {
 
 function isTaskStatus(v: unknown): v is TaskCompletionStatus {
   return v === "Verified" || v === "Verifying" || v === "Rejected";
+}
+
+function normalizeStreak(raw: unknown): StreakState {
+  const fallback: StreakState = { current: 0, longest: 0, lastActiveDay: "" };
+  if (!raw || typeof raw !== "object") return fallback;
+  const s = raw as Record<string, unknown>;
+  return {
+    current: typeof s.current === "number" ? s.current : 0,
+    longest: typeof s.longest === "number" ? s.longest : 0,
+    lastActiveDay:
+      typeof s.lastActiveDay === "string" ? s.lastActiveDay : "",
+  };
 }
 
 function normalizeDrafts(raw: unknown): Record<string, Draft> {
@@ -197,7 +230,7 @@ function migrateReviewsToTasks(list: unknown): TaskCompletion[] {
   if (!Array.isArray(list)) return [];
   return list
     .map(migrateReview)
-   .filter(
+    .filter(
       (x): x is TaskCompletionOf<"hotel-review"> => x !== null,
     );
 }

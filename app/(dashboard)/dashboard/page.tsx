@@ -13,6 +13,9 @@ import {
 } from "@/lib/tasks/types";
 import { catalogCount } from "@/lib/tasks";
 import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
+import { Milestones } from "@/app/components/dashboard/Milestones";
+import { StreakTracker } from "@/app/components/dashboard/StreakTracker";
+
 
 const CARD =
   "rounded-xl border border-[#e5e6f1] bg-white shadow-[0_1px_2px_rgba(20,33,61,0.05),0_8px_24px_-16px_rgba(20,33,61,0.25)]";
@@ -41,10 +44,7 @@ function timeAgo(iso: string): string {
 function BalanceHero() {
   const { wallet, country, money, usd, isActivated } = useDashboard();
 
-  const pct = Math.min(
-    100,
-    Math.round((wallet.avail / country.min) * 100),
-  );
+  const pct = Math.min(100, Math.round((wallet.avail / country.min) * 100));
   const shortfall = Math.max(0, country.min - wallet.avail);
   const hasMin = wallet.avail >= country.min;
   const canWithdraw = hasMin && isActivated;
@@ -148,7 +148,9 @@ function MiniStat({
       <p className="text-[10px] font-semibold uppercase tracking-wider text-[#667088]">
         {label}
       </p>
-      <p className={`font-heading mt-0.5 text-base font-extrabold tabular-nums ${color} sm:text-lg`}>
+      <p
+        className={`font-heading mt-0.5 text-base font-extrabold tabular-nums ${color} sm:text-lg`}
+      >
         {value}
       </p>
     </div>
@@ -210,10 +212,7 @@ function TrackCard({ type }: { type: TaskType }) {
             "Not started yet"
           )}
         </span>
-        <span
-          className="text-xs font-bold"
-          style={{ color: accent.text }}
-        >
+        <span className="text-xs font-bold" style={{ color: accent.text }}>
           Open →
         </span>
       </div>
@@ -442,11 +441,11 @@ export default function OverviewPage() {
           value={money(wallet.pending)}
           tone={wallet.pending > 0 ? "warn" : "default"}
         />
-        <MiniStat
-          label="Withdrawn"
-          value={money(wallet.withdrawn)}
-        />
+        <MiniStat label="Withdrawn" value={money(wallet.withdrawn)} />
       </div>
+
+      {/* Streak tracker */}
+      <StreakTracker />
 
       {/* Activation nudge */}
       <ActivationBanner />
@@ -458,10 +457,10 @@ export default function OverviewPage() {
             Pick a track
           </h3>
           <Link
-            href="/tasks"
+            href="/dashboard/tasks"
             className="text-xs font-semibold text-[#5b4bdb] hover:text-[#4637c2]"
           >
-            View all →
+            My Tasks →
           </Link>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -476,6 +475,9 @@ export default function OverviewPage() {
         <EarningsChart rewards={rewards} />
         <RecentActivity tasks={state.tasks} />
       </div>
+
+      {/* Milestones */}
+      <Milestones />
     </div>
   );
 }

@@ -1,25 +1,31 @@
 // lib/use-dashboard.ts
 "use client";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { COUNTRIES, type CountryKey } from "./countries";
 import { formatMoney, formatUsd, localAmount } from "./money";
-import { type DashboardState } from "./storage";
+import { type DashboardState, type Tx } from "./storage";
 import { dashboardStore } from "./store";
+import { findNewlyUnlocked, MILESTONES } from "./milestones";
 import {
   FREE_LIMIT,
   type TaskCompletion,
   type TaskCompletionOf,
   type TaskPayloadByType,
   type TaskType,
+  VERIFY_DELAY_MS,
 } from "./tasks/types";
 
-export const REVIEW_LIMIT = FREE_LIMIT["hotel-review"]; // legacy export
+export const REVIEW_LIMIT = FREE_LIMIT["hotel-review"];
 
-/**
- * Mirrors TaskCompletion minus the fields the hook fills in.
- * Mapped union so `taskType` and `payload` stay correlated at the call site.
- */
+const genRef = (prefix: string) =>
+  prefix +
+  Date.now().toString(36).toUpperCase().slice(-5) +
+  Array.from(
+    { length: 4 },
+    () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)],
+  ).join("");
+
 type NewTask = {
   [T in TaskType]: {
     taskType: T;
@@ -39,6 +45,75 @@ type SubmitReviewInput = {
   usd: number;
 };
 
+// ─── Streak helpers ────────────────────────────────────────────────────
+
+const dayKey = (offset = 0) => {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return d.toLocaleDateString("en-CA");
+};
+
+/**
+ * Called when a task is submitted.
+ * If lastActiveDay was yesterday → increment.
+ * If today → no-op (already counted).
+ * Otherwise → reset to 1.
+ */
+function bumpStreak(s: DashboardState): DashboardState["streak"] {
+  const today = dayKey(0);
+  const yesterday = dayKey(-1);
+  const last = s.streak.lastActiveDay;
+
+  if (last === today) return s.streak; // already counted today
+
+  if (last === yesterday) {
+    const next = s.streak.current + 1;
+    return {
+      current: next,
+      longest: Math.max(s.streak.longest, next),
+      lastActiveDay: today,
+    };
+  }
+
+  return {
+    current: 1,
+    longest: Math.max(s.streak.longest, 1),
+    lastActiveDay: today,
+  };
+}
+
+/**
+ * "Is the streak still alive?" — used by UI to decide whether to show
+ * the current number or a 0/broken state.
+ */
+function effectiveStreak(s: DashboardState): number {
+  const today = dayKey(0);
+  const yesterday = dayKey(-1);
+  const last = s.streak.lastActiveDay;
+  if (last === today || last === yesterday) return s.streak.current;
+  return 0;
+}
+
+// ─── Milestone unlock helper ──────────────────────────────────────────
+
+function unlockMilestones(next: DashboardState) {
+  const fresh = findNewlyUnlocked(next);
+  if (fresh.length === 0) return;
+  const updated: DashboardState = {
+    ...next,
+    milestones: [...next.milestones, ...fresh.map((m) => m.id)],
+  };
+  dashboardStore.setState(updated);
+  fresh.forEach((m) => {
+    toast.success(`🏆 Milestone unlocked: ${m.title}`, {
+      description: m.description,
+      duration: 6000,
+    });
+  });
+}
+
+// ─── Hook ──────────────────────────────────────────────────────────────
+
 export function useDashboard() {
   const raw = useSyncExternalStore(
     dashboardStore.subscribe,
@@ -52,14 +127,40 @@ export function useDashboard() {
     () => false,
   );
 
+  useEffect(() => {
+    if (!mounted) return;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    for (const t of raw.tasks) {
+      if (t.status !== "Verifying") continue;
+      const remaining = Math.max(
+        0,
+        VERIFY_DELAY_MS - (Date.now() - Date.parse(t.date)),
+      );
+      timers.push(
+        setTimeout(() => {
+          dashboardStore.patchState((s) => {
+            const next = {
+              ...s,
+              tasks: s.tasks.map((task) =>
+                task.id === t.id && task.status === "Verifying"
+                  ? { ...task, status: "Verified" as const }
+                  : task,
+              ),
+            };
+            // Fire milestone check after verification
+            setTimeout(() => unlockMilestones(next), 0);
+            return next;
+          });
+        }, remaining),
+      );
+    }
+    return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted]);
+
   const countryKey = (raw.profile.country || "KE") as CountryKey;
   const country = COUNTRIES[countryKey];
 
-  // ── Wallet ────────────────────────────────────────────────────────────
-  // `earned` counts only reward txs that exist — i.e. Verified tasks.
-  // `pending` is the sum of Verifying tasks (no tx yet, so not in `earned`).
-  // Reward txs are created by the verifier, not by submitTask — this keeps
-  // `earned` honest: nothing enters it until the task is approved.
   let earned = 0;
   let withdrawn = 0;
   let pendingWd = 0;
@@ -76,21 +177,16 @@ export function useDashboard() {
     earned: r2(earned),
     pending: r2(pendingRewards),
     withdrawn: r2(withdrawn),
-    // `pending` is NOT subtracted here — it's not in `earned` yet.
-    avail: r2(earned - withdrawn - pendingWd),
+    avail: r2(earned - pendingRewards - withdrawn - pendingWd),
   };
 
-  // ── Daily count ───────────────────────────────────────────────────────
   const today = new Date().toLocaleDateString("en-CA");
   const dailyCount = raw.tasks.filter(
     (t) => t.date.slice(0, 10) === today && t.status !== "Rejected",
   ).length;
 
-  const verifiedCount = raw.tasks.filter(
-    (t) => t.status === "Verified",
-  ).length;
+  const verifiedCount = raw.tasks.filter((t) => t.status === "Verified").length;
 
-  // ── Per-type helpers ──────────────────────────────────────────────────
   const completedFor = (taskType: TaskType, slug: string) =>
     raw.tasks.find((t) => t.taskType === taskType && t.taskSlug === slug);
 
@@ -103,7 +199,6 @@ export function useDashboard() {
   const paywalledFor = (taskType: TaskType) =>
     usedFor(taskType) >= FREE_LIMIT[taskType];
 
-  // ── Backward-compat hotel-review surface ─────────────────────────────
   const reviews = raw.tasks
     .filter(
       (t): t is TaskCompletionOf<"hotel-review"> =>
@@ -148,9 +243,6 @@ export function useDashboard() {
   const freeUsed = freeUsedFor("hotel-review");
   const paywalled = paywalledFor("hotel-review");
 
-  // ── Submit ────────────────────────────────────────────────────────────
-  // Creates the Verifying task only. No timer, no tx — the verifier owns
-  // the transition and the reward.
   const submitTask = (t: NewTask) => {
     const now = new Date().toISOString();
     const completion = {
@@ -163,18 +255,48 @@ export function useDashboard() {
       reasons: [] as string[],
     } as TaskCompletion;
 
+    const tx: Tx = {
+      id: crypto.randomUUID(),
+      ref: genRef("HR"),
+      type: "reward",
+      desc: `${labelFor(t.taskType)}: ${t.taskTitle}`,
+      amount: completion.rewardLocal,
+      usd: t.rewardUsd,
+      rate: country.rate,
+      status: "Credited",
+      date: now,
+      taskType: t.taskType,
+    };
+
     dashboardStore.patchState((s) => ({
       ...s,
       tasks: [completion, ...s.tasks],
+      tx: [tx, ...s.tx],
       drafts: Object.fromEntries(
         Object.entries(s.drafts).filter(
           ([k]) => k !== `${t.taskType}:${t.taskSlug}`,
         ),
       ),
+      streak: bumpStreak(s),
     }));
 
+    // Fire milestone check after state committed
+    setTimeout(() => unlockMilestones(dashboardStore.getSnapshot()), 0);
+
+    setTimeout(() => {
+      dashboardStore.patchState((s) => ({
+        ...s,
+        tasks: s.tasks.map((task) =>
+          task.id === completion.id
+            ? { ...task, status: "Verified" as const }
+            : task,
+        ),
+      }));
+      setTimeout(() => unlockMilestones(dashboardStore.getSnapshot()), 0);
+    }, VERIFY_DELAY_MS);
+
     toast.success(
-      `Task submitted! ${formatMoney(completion.rewardLocal, countryKey)} will be added once verified.`,
+      `Task complete! ${formatMoney(completion.rewardLocal, countryKey)} added to your wallet.`,
     );
   };
 
@@ -195,7 +317,6 @@ export function useDashboard() {
   const getDraft = (taskType: TaskType, taskSlug: string) =>
     raw.drafts[`${taskType}:${taskSlug}`];
 
-  // ── Profile / activation ─────────────────────────────────────────────
   const isActivated = raw.profile.accountActivated === true;
 
   const activateAccount = () => {
@@ -206,13 +327,29 @@ export function useDashboard() {
     toast.success("Account activated. You can now withdraw.");
   };
 
-  const save = (next: DashboardState) => dashboardStore.setState(next);
+  const save = (next: DashboardState) => {
+    dashboardStore.setState(next);
+    setTimeout(() => unlockMilestones(dashboardStore.getSnapshot()), 0);
+  };
 
   const money = (n: number) => formatMoney(n, countryKey);
   const usd = formatUsd;
   const toLocal = (u: number) => localAmount(u, country.rate, country.dec);
 
   const state = raw;
+
+  // Streak computed with "is still alive" semantics
+  const streak = {
+    current: effectiveStreak(raw),
+    longest: raw.streak.longest,
+    lastActiveDay: raw.streak.lastActiveDay,
+    isActiveToday: raw.streak.lastActiveDay === dayKey(0),
+  };
+
+  const milestones = MILESTONES.map((m) => ({
+    ...m,
+    unlocked: raw.milestones.includes(m.id),
+  }));
 
   return {
     state,
@@ -262,5 +399,20 @@ export function useDashboard() {
     usd,
     toLocal,
     limit: REVIEW_LIMIT,
+    streak,
+    milestones,
   };
+}
+
+function labelFor(t: TaskType): string {
+  switch (t) {
+    case "hotel-review":
+      return "Review reward";
+    case "survey":
+      return "Survey reward";
+    case "chatting":
+      return "Chat reward";
+    case "ai-training":
+      return "AI task reward";
+  }
 }
