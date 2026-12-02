@@ -1,11 +1,8 @@
 // app/earn/country/[country]/page.tsx
-// ─── Country landing page ─────────────────────────────────────────────────────
-// Route: /earn/country/[country]
-// SEO targets: "vetted online jobs [country]", "earn via [payment] [country]", etc.
-
 import {
   ALL_COUNTRY_SLUGS,
   JOB_TYPES,
+  LIVE_JOB_TYPES,
   MARKETS,
   Market,
 } from "@/lib/seo/keyword-matrix";
@@ -23,19 +20,13 @@ import Script from "next/script";
 import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
 import LiveForeignersOnline from "@/app/components/LiveForeignersOnline";
 
-// ─── Types ─────────────────────────────────────────────────────────────────────
-
 interface PageProps {
   params: Promise<{ country: string }>;
 }
 
-// ─── Helper: get market data directly from MARKETS ──────────────────────────
-
 function getMarketData(countrySlug: string): Market | null {
   return MARKETS.find((m) => m.slug === countrySlug) || null;
 }
-
-// ─── Static generation ────────────────────────────────────────────────────────
 
 export function generateStaticParams() {
   return ALL_COUNTRY_SLUGS.map((country) => ({ country }));
@@ -51,8 +42,6 @@ export async function generateMetadata({
   return countryPageMetadata(market);
 }
 
-// ─── Per-market FAQ content ──────────────────────────────────────────────────
-
 function getMarketFAQs(market: Market) {
   const {
     country,
@@ -66,11 +55,11 @@ function getMarketFAQs(market: Market) {
   return [
     {
       question: `What are the best ways to earn online in ${country} right now?`,
-      answer: `The two biggest earners on VelloEarn are: 1) Chatting with foreigners — earn money having real conversations with people from USA, UK, Europe who are lonely and looking for connection. 2) AI training — rate AI responses, label data, and help train the world's most advanced AI models. Both pay directly to your ${payment}.`,
+      answer: `The biggest earners on VelloEarn are: 1) Chatting with foreigners, 2) AI training, 3) Paid surveys, and 4) Hotel reviews. Each pays directly to your ${payment}.`,
     },
     {
       question: `How much can I realistically earn from online jobs in ${country}?`,
-      answer: `New members typically earn ${avgEarning}/month within their first 30 days. Top performers consistently earn ${topEarning}/month combining chatting and AI training. The more you chat, the more you earn — it's that simple.`,
+      answer: `New members typically earn ${avgEarning}/month within their first 30 days. Top performers consistently earn ${topEarning}/month combining multiple tracks. The more tasks you complete, the more you earn.`,
     },
     {
       question: `Is VelloEarn free to join?`,
@@ -90,8 +79,6 @@ function getMarketFAQs(market: Market) {
     },
   ];
 }
-
-// ─── Page Component ──────────────────────────────────────────────────────────
 
 export default async function CountryPage({ params }: PageProps) {
   const resolvedParams = await params;
@@ -117,12 +104,11 @@ export default async function CountryPage({ params }: PageProps) {
   } = market;
 
   const faqs = getMarketFAQs(market);
+  const liveTracks = LIVE_JOB_TYPES;
 
-  // Extract numeric values safely for job posting schema
   const avgNumeric = parseInt(avgEarning.replace(/[^0-9]/g, ""), 10) || 0;
   const topNumeric = parseInt(topEarning.replace(/[^0-9]/g, ""), 10) || 0;
 
-  // Structured data
   const schemas = [
     breadcrumbSchema([
       { name: "Home", href: "/" },
@@ -131,7 +117,7 @@ export default async function CountryPage({ params }: PageProps) {
     faqSchema(faqs),
     jobPostingSchema({
       title: `Premium Remote Online Jobs in ${country} | VelloEarn`,
-      description: `Earn ${avgEarning}/mo from chatting with foreigners and AI training. Payouts via ${payment}. One-time registration fee to join.`,
+      description: `Earn ${avgEarning}/mo from chatting with foreigners, AI training, surveys, and hotel reviews. Payouts via ${payment}. One-time registration fee to join.`,
       country,
       payment,
       minSalary: avgNumeric,
@@ -140,13 +126,11 @@ export default async function CountryPage({ params }: PageProps) {
     }),
   ];
 
-  // Chatting and AI training images
   const chatImage = "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&h=600&fit=crop&crop=face&auto=format";
   const aiImage = "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&h=600&fit=crop&auto=format";
 
   return (
     <>
-      {/* Structured data injection */}
       {schemas.map((schema, i) => (
         <Script
           key={i}
@@ -157,7 +141,6 @@ export default async function CountryPage({ params }: PageProps) {
       ))}
 
       <main className="bg-gray-50 min-h-screen">
-        {/* ── Breadcrumb ── */}
         <nav
           aria-label="breadcrumb"
           className="bg-white border-b border-gray-100 px-4 py-2 text-xs text-gray-400"
@@ -169,34 +152,31 @@ export default async function CountryPage({ params }: PageProps) {
           </ol>
         </nav>
 
-        {/* ── HERO ── */}
         <section className="relative pt-12 pb-16 sm:pt-16 sm:pb-20 overflow-hidden bg-gradient-to-br from-rose-50 via-white to-pink-50">
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-rose-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
 
           <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
 
-              {/* Left - Content */}
               <div>
                 <div className="inline-flex items-center gap-2 bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1.5 rounded-full mb-4 uppercase tracking-wider">
                   🔥 #1 Earning Method in {country}
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight mb-4">
-                  Chat with foreigners & <br />
-                  <span className="text-rose-500">get paid instantly.</span>
+                  Get paid online. <br />
+                  <span className="text-rose-500">From your phone.</span>
                 </h1>
 
                 <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-4 max-w-lg">
                   No experience? No problem. Thousands of {demonym} are already earning by
-                  chatting with lonely foreigners and training AI. One-time registration fee to join.
+                  completing remote tasks. One-time registration fee to join.
                   {payment} payouts daily.
                 </p>
 
-                {/* Stats */}
                 <div className="flex flex-wrap gap-6 mb-6">
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">10K+</div>
+                    <div className="text-2xl font-extrabold text-gray-900">61K+</div>
                     <div className="text-xs text-gray-400">Active earners</div>
                   </div>
                   <div>
@@ -231,12 +211,11 @@ export default async function CountryPage({ params }: PageProps) {
                 <div className="flex flex-wrap gap-4 mt-6 text-xs text-gray-400">
                   <span>✅ One-time registration fee</span>
                   <span>💸 No fees ever</span>
-                  <span>📱 Chat from your phone</span>
+                  <span>📱 Phone-only tasks</span>
                   <span>🌍 Direct {payment} payouts</span>
                 </div>
               </div>
 
-              {/* Right - Image collage */}
               <div className="relative grid grid-cols-2 gap-3">
                 <div className="col-span-2 relative rounded-2xl overflow-hidden h-48 sm:h-56 shadow-xl">
                   <Image
@@ -264,7 +243,7 @@ export default async function CountryPage({ params }: PageProps) {
                 </div>
                 <div className="relative rounded-2xl overflow-hidden h-40 bg-rose-500 flex items-center justify-center shadow-xl">
                   <div className="text-center text-white p-4">
-                    <div className="text-3xl font-extrabold">10K+</div>
+                    <div className="text-3xl font-extrabold">61K+</div>
                     <div className="text-sm text-rose-100">Active earners</div>
                     <div className="text-xs text-rose-200 mt-1">Join them today</div>
                   </div>
@@ -276,94 +255,47 @@ export default async function CountryPage({ params }: PageProps) {
         </section>
 
         <LiveForeignersOnline />
-
         <TrainingChannelBanner />
 
-        {/* ── 60/40 Split: Chatting & AI Training ── */}
+        {/* ── DYNAMIC 4-TRACK GRID ── */}
         <section id="how-it-works" className="py-16 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="text-center mb-12">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">Two ways to earn</span>
+              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">Ways to earn</span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
-                The 2 biggest earners in {country}
+                The 4 biggest earners in {country}
               </h2>
               <p className="text-gray-500 max-w-xl mx-auto">
-                60% of our members earn through chatting. 40% through AI training.
-                Most do both.
+                Pick a track. Every shilling lands in the same {payment} wallet.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
-              {/* Chatting Card - 60% */}
-              <div className="bg-gradient-to-br from-rose-50 to-pink-50 rounded-3xl p-8 border border-rose-100 shadow-lg relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-rose-200/20 rounded-full blur-2xl" />
-                <div className="relative">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="text-4xl">💬</span>
-                    <span className="bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full">60% of earners</span>
+            <div className="grid sm:grid-cols-2 gap-6">
+              {liveTracks.map((job) => (
+                <div key={job.slug} className="bg-gray-50 rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                  <div className="relative">
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="text-4xl">{job.icon}</span>
+                      <span className="bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                        {job.badge}
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-extrabold text-gray-900 mb-2">{job.title}</h3>
+                    <p className="text-sm text-gray-600 mb-6">{job.description}</p>
                   </div>
-                  <h3 className="text-2xl font-extrabold text-gray-900 mb-2">Chat with foreigners</h3>
-                  <p className="text-gray-600 mb-4">Real conversations with people from USA, UK, Europe who are lonely and looking for connection. Make friends, share your culture, get paid.</p>
-                  <ul className="space-y-2 mb-6 text-sm">
-                    <li className="flex items-center gap-2 text-gray-600">
-                      <span className="text-emerald-500">✓</span> Earn from every conversation
-                    </li>
-                    <li className="flex items-center gap-2 text-gray-600">
-                      <span className="text-emerald-500">✓</span> No scripts — just be yourself
-                    </li>
-                    <li className="flex items-center gap-2 text-gray-600">
-                      <span className="text-emerald-500">✓</span> 24/7 — chat whenever you want
-                    </li>
-                    <li className="flex items-center gap-2 text-gray-600">
-                      <span className="text-emerald-500">✓</span> Earn ~{avgEarning}/month part-time
-                    </li>
-                  </ul>
+                  
                   <Link
-                    href="/dashboard/chatting"
-                    className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3 rounded-full transition-all hover:scale-105 text-sm"
+                    href={job.dashboardRoute || "/dashboard"}
+                    className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3 rounded-full transition-all hover:scale-105 text-sm w-full text-center"
                   >
-                    Start Chatting →
+                    Start {job.shortTitle} →
                   </Link>
                 </div>
-              </div>
-
-              {/* AI Training Card - 40% */}
-              <div className="bg-gradient-to-br from-violet-50 to-indigo-50 rounded-3xl p-8 border border-violet-100 shadow-lg relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-violet-200/20 rounded-full blur-2xl" />
-                <div className="relative">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="text-4xl">🤖</span>
-                    <span className="bg-violet-500 text-white text-xs font-bold px-3 py-1 rounded-full">40% of earners</span>
-                  </div>
-                  <h3 className="text-2xl font-extrabold text-gray-900 mb-2">Train AI models</h3>
-                  <p className="text-gray-600 mb-4">Rate AI responses, label data, and help train the world&apos;s most advanced AI models. No tech background needed — just your judgment.</p>
-                  <ul className="space-y-2 mb-6 text-sm">
-                    <li className="flex items-center gap-2 text-gray-600">
-                      <span className="text-emerald-500">✓</span> Competitive per-task rates
-                    </li>
-                    <li className="flex items-center gap-2 text-gray-600">
-                      <span className="text-emerald-500">✓</span> Work entirely from your phone
-                    </li>
-                    <li className="flex items-center gap-2 text-gray-600">
-                      <span className="text-emerald-500">✓</span> Paid training included
-                    </li>
-                    <li className="flex items-center gap-2 text-gray-600">
-                      <span className="text-emerald-500">✓</span> Earn ~{avgEarning}/month part-time
-                    </li>
-                  </ul>
-                  <Link
-                    href="/dashboard/ai-training"
-                    className="inline-block bg-violet-500 hover:bg-violet-600 text-white font-bold px-6 py-3 rounded-full transition-all hover:scale-105 text-sm"
-                  >
-                    Start AI Training →
-                  </Link>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* ── How It Works - Simple Steps ── */}
         <section className="py-16 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <div className="text-center mb-12">
@@ -375,21 +307,9 @@ export default async function CountryPage({ params }: PageProps) {
 
             <div className="grid md:grid-cols-3 gap-6">
               {[
-                {
-                  icon: "📝",
-                  title: "Sign up",
-                  description: "Create your account in 2 minutes. No fees, no CV, no interview.",
-                },
-                {
-                  icon: "💬",
-                  title: "Start chatting or training",
-                  description: "Browse live profiles or start rating AI responses. Earn from your first conversation.",
-                },
-                {
-                  icon: "💸",
-                  title: `Withdraw to ${payment}`,
-                  description: `Your earnings accumulate instantly. Withdraw to ${payment} anytime. No minimum.`,
-                },
+                { icon: "📝", title: "Sign up", description: "Create your account in 2 minutes. No fees, no CV, no interview." },
+                { icon: "💬", title: "Start earning", description: "Choose a track, complete tasks, and watch your balance grow." },
+                { icon: "💸", title: `Withdraw to ${payment}`, description: `Your earnings accumulate instantly. Withdraw to ${payment} anytime.` },
               ].map((step, i) => (
                 <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100 text-center shadow-sm hover:shadow-md transition-shadow">
                   <div className="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -404,7 +324,6 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* ── Earning methods grid ── */}
         <section className="py-16 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2 text-center">
@@ -426,7 +345,7 @@ export default async function CountryPage({ params }: PageProps) {
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="font-bold text-gray-900 text-sm">{job.title}</h3>
                         <span className="text-[10px] bg-rose-100 text-rose-600 font-semibold px-2 py-0.5 rounded-full">
-                          {job.badge}
+                          {job.status === "coming-soon" ? "Waitlist" : job.badge}
                         </span>
                       </div>
                       <p className="text-xs text-gray-500 leading-relaxed">{job.tagline}</p>
@@ -441,7 +360,6 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* ── City grid ── */}
         <section className="py-16 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <h2 className="text-2xl font-extrabold text-gray-900 mb-2 text-center">
@@ -464,7 +382,6 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* ── Trust signals ── */}
         <section className="py-16 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <h2 className="text-2xl font-extrabold text-gray-900 mb-8 text-center">
@@ -472,36 +389,12 @@ export default async function CountryPage({ params }: PageProps) {
             </h2>
             <div className="grid sm:grid-cols-3 gap-5">
               {[
-                {
-                  icon: "✅",
-                  title: "Easy to join",
-                  body: "One-time registration fee. No monthly subscriptions. No hidden charges. Ever.",
-                },
-                {
-                  icon: "📱",
-                  title: "Chat from your phone",
-                  body: "Everything is designed for smartphone use. No laptop required — just your phone and an internet connection.",
-                },
-                {
-                  icon: "💸",
-                  title: `Instant ${payment} payouts`,
-                  body: `Earnings go straight to your ${payment} number. Most withdrawals complete in under 30 minutes.`,
-                },
-                {
-                  icon: "🌍",
-                  title: "Chat with real people",
-                  body: "Real conversations with foreigners from USA, UK, Europe who are lonely and looking for connection.",
-                },
-                {
-                  icon: "🤖",
-                  title: "Train AI from home",
-                  body: "Rate AI responses, label data, and help train the world's most advanced AI models.",
-                },
-                {
-                  icon: "🏆",
-                  title: "Thriving Community",
-                  body: `Join a thriving community of ${demonym} earning money online. You're not alone.`,
-                },
+                { icon: "✅", title: "Easy to join", body: "One-time registration fee. No monthly subscriptions. No hidden charges. Ever." },
+                { icon: "📱", title: "Work from your phone", body: "Everything is designed for smartphone use. No laptop required." },
+                { icon: "💸", title: `Instant ${payment} payouts`, body: `Earnings go straight to your ${payment} number. Most withdrawals complete in under 30 minutes.` },
+                { icon: "🌍", title: "Chat with real people", body: "Real conversations with people from USA, UK, Europe who are lonely and looking for connection." },
+                { icon: "🤖", title: "Train AI from home", body: "Rate AI responses, label data, and help train the world's most advanced AI models." },
+                { icon: "🏆", title: "Thriving Community", body: `Join a thriving community of {demonym} earning money online. You're not alone.` },
               ].map((card) => (
                 <div key={card.title} className="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover:border-rose-200 transition-colors">
                   <div className="text-2xl mb-2">{card.icon}</div>
@@ -513,7 +406,6 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* ── FAQ ── */}
         <section className="py-16 bg-gray-50">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <h2 className="text-2xl font-extrabold text-gray-900 mb-8 text-center">
@@ -532,7 +424,6 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* ── FINAL CTA - Irresistible Offer ── */}
         <section className="relative py-20 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-rose-500 to-pink-600" />
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full translate-x-1/3 -translate-y-1/2 pointer-events-none" />
@@ -549,14 +440,14 @@ export default async function CountryPage({ params }: PageProps) {
             </h2>
 
             <p className="text-rose-100 text-lg mb-8 max-w-xl mx-auto">
-              One-time registration fee. Chat with foreigners or train AI. No experience needed.
+              One-time registration fee. No experience needed.
               No ongoing fees. Start earning immediately.
             </p>
 
             <div className="flex flex-wrap justify-center gap-6 mb-8 text-white/80 text-sm">
               <span>✅ One-time registration fee</span>
               <span>💸 No fees ever</span>
-              <span>📱 Chat from your phone</span>
+              <span>📱 Work from your phone</span>
               <span>⚡ Instant {payment} payouts</span>
             </div>
 
@@ -573,7 +464,6 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* ── Cross-links to other markets ── */}
         <section className="py-10 bg-gray-50 border-t border-gray-100">
           <div className="max-w-3xl mx-auto px-4 text-center">
             <p className="text-xs text-gray-400 mb-4 font-medium uppercase tracking-wider">

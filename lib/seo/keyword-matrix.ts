@@ -1,39 +1,35 @@
-// lib/seo/keyword-matrix.ts
-// ─── Master SEO data model ────────────────────────────────────────────────────
-// Every dynamic page in the SEO system is derived from these arrays.
-// Add a new country/city/job-type here and the pages, sitemap, and metadata
-// all update automatically — no other files need touching.
-
 export type Market = {
-  country: string;           // "Kenya"
-  countryCode: string;       // "ke"
-  demonym: string;           // "Kenyans"
-  slug: string;              // "kenya"
-  currency: string;          // "KES"
-  payment: string;           // "M-Pesa"
-  paymentSlug: string;       // "mpesa"
-  mobileOperator: string;    // "Safaricom"
-  activationFee: string;     // "KES 450"
-  topEarning: string;        // "KES 55,000"
-  avgEarning: string;        // "KES 15,000"
-  locale: string;            // "en-KE"
+  country: string;
+  countryCode: string;
+  demonym: string;
+  slug: string;
+  currency: string;
+  payment: string;
+  paymentSlug: string;
+  mobileOperator: string;
+  activationFee: string;
+  topEarning: string;
+  avgEarning: string;
+  locale: string;
   cities: City[];
 };
 
 export type City = {
-  name: string;    // "Nairobi"
-  slug: string;    // "nairobi"
+  name: string;
+  slug: string;
 };
 
 export type JobType = {
-  slug: string;           // "chatting"
-  title: string;          // "Remote Chatting"
-  shortTitle: string;     // "chatting"
-  icon: string;           // "💬"
+  slug: string;
+  title: string;
+  shortTitle: string;
+  icon: string;
   tagline: string;
   description: string;
   badge: string;
   searchVolumeTier: "high" | "medium" | "low";
+  status: "live" | "coming-soon";
+  dashboardRoute?: string;
 };
 
 // ─── Markets ─────────────────────────────────────────────────────────────────
@@ -201,8 +197,7 @@ export const MARKETS: Market[] = [
       { name: "Garoua", slug: "garoua" },
     ],
   },
-  
-    {
+  {
     slug: "saudi-arabia",
     country: "Saudi Arabia",
     countryCode: "sa",
@@ -343,7 +338,6 @@ export const MARKETS: Market[] = [
       { name: "Jounieh", slug: "jounieh" },
     ],
   },
-  
 ];
 
 // ─── Job Types ────────────────────────────────────────────────────────────────
@@ -355,21 +349,11 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "chatting",
     icon: "💬",
     tagline: "Get paid for every conversation you handle.",
-    description:
-      "Real-time text-based communication work for international platforms. Structured shifts, clear rate cards, direct mobile payouts.",
+    description: "Real-time text-based communication work for international platforms.",
     badge: "Most popular",
     searchVolumeTier: "high",
-  },
-  {
-    slug: "chat-moderation",
-    title: "Chat Moderation",
-    shortTitle: "chat moderation",
-    icon: "💬",
-    tagline: "Moderate chats and manage online community messages.",
-    description:
-      "Manage customer tickets, moderate live text chats, and process platform queries 24/7.",
-    badge: "24/7 Shifts",
-    searchVolumeTier: "high",
+    status: "live",
+    dashboardRoute: "/dashboard/chatting",
   },
   {
     slug: "ai-training",
@@ -377,21 +361,11 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "AI training",
     icon: "🤖",
     tagline: "Help teach AI systems to understand humans better.",
-    description:
-      "Rate, review, and improve AI chatbot responses. Flexible tasks done entirely from your phone. No tech background required.",
+    description: "Rate, review, and improve AI chatbot responses.",
     badge: "High demand",
     searchVolumeTier: "high",
-  },
-  {
-    slug: "ai-annotation",
-    title: "AI Data Annotation",
-    shortTitle: "AI annotation",
-    icon: "🏷️",
-    tagline: "Label data, audio, and images to power next-gen AI.",
-    description:
-      "Perform high-speed bounding box, sentiment, and entity tagging for machine learning models.",
-    badge: "Top Pick",
-    searchVolumeTier: "high",
+    status: "live",
+    dashboardRoute: "/dashboard/ai-training",
   },
   {
     slug: "surveys",
@@ -399,10 +373,45 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "surveys",
     icon: "📋",
     tagline: "Your opinions have real value to global brands.",
-    description:
-      "Paid surveys, product testing, and consumer research tasks from global companies. Quick to start, consistent payouts.",
+    description: "Paid surveys, product testing, and consumer research tasks.",
     badge: "Quick start",
     searchVolumeTier: "high",
+    status: "live",
+    dashboardRoute: "/dashboard/surveys",
+  },
+  {
+    slug: "hotel-reviews",
+    title: "Hotel Reviews",
+    shortTitle: "hotel reviews",
+    icon: "🏨",
+    tagline: "Review real hotels and lodges from your phone.",
+    description: "Write honest reviews of real properties and get paid per approved review.",
+    badge: "Fast growing",
+    searchVolumeTier: "high",
+    status: "live",
+    dashboardRoute: "/dashboard/hotels",
+  },
+  {
+    slug: "chat-moderation",
+    title: "Chat Moderation",
+    shortTitle: "chat moderation",
+    icon: "💬",
+    tagline: "Moderate chats and manage online community messages.",
+    description: "Manage customer tickets, moderate live text chats, and process platform queries 24/7.",
+    badge: "24/7 Shifts",
+    searchVolumeTier: "high",
+    status: "coming-soon",
+  },
+  {
+    slug: "ai-annotation",
+    title: "AI Data Annotation",
+    shortTitle: "AI annotation",
+    icon: "🏷️",
+    tagline: "Label data, audio, and images to power next-gen AI.",
+    description: "Perform high-speed bounding box, sentiment, and entity tagging for machine learning models.",
+    badge: "Top Pick",
+    searchVolumeTier: "high",
+    status: "coming-soon",
   },
   {
     slug: "foreigners",
@@ -410,10 +419,10 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "foreigner jobs",
     icon: "🌐",
     tagline: "Location-independent micro-tasks for foreign residents.",
-    description:
-      "Remote task opportunities open to non-citizens, expatriates, and international remote workers.",
+    description: "Remote task opportunities open to non-citizens, expatriates, and international remote workers.",
     badge: "Global Access",
     searchVolumeTier: "medium",
+    status: "coming-soon",
   },
   {
     slug: "swahili-teaching",
@@ -421,10 +430,10 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "Swahili teaching",
     icon: "🌍",
     tagline: "Foreigners pay to learn what you already speak fluently.",
-    description:
-      "One-on-one and group lessons for international learners via video or chat. Your mother tongue is your income.",
+    description: "One-on-one and group lessons for international learners via video or chat.",
     badge: "Unique skill",
     searchVolumeTier: "medium",
+    status: "coming-soon",
   },
   {
     slug: "luganda-teaching",
@@ -432,10 +441,10 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "Luganda teaching",
     icon: "🗣️",
     tagline: "Help foreign expats and tourists practice Luganda online.",
-    description:
-      "Host informal remote conversational lessons and audio translation for international learners. Earn daily payouts directly to MTN MoMo or Airtel Money.",
+    description: "Host informal remote conversational lessons and audio translation for international learners.",
     badge: "Native Language",
     searchVolumeTier: "medium",
+    status: "coming-soon",
   },
   {
     slug: "academic-writing",
@@ -443,10 +452,10 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "academic writing",
     icon: "📚",
     tagline: "Earn top rates writing essays and research papers.",
-    description:
-      "Essay writing, research papers, theses, and coursework for international clients. Competitive rates, flexible deadlines.",
+    description: "Essay writing, research papers, theses, and coursework for international clients.",
     badge: "Expert skill",
     searchVolumeTier: "high",
+    status: "coming-soon",
   },
   {
     slug: "forex",
@@ -454,10 +463,10 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "forex",
     icon: "💱",
     tagline: "Earn from global currency markets with expert guidance.",
-    description:
-      "Learn and participate in forex trading with real-time market insights, mentorship, and team support.",
+    description: "Learn and participate in forex trading with real-time market insights.",
     badge: "High potential",
     searchVolumeTier: "medium",
+    status: "coming-soon",
   },
   {
     slug: "students",
@@ -465,10 +474,10 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "student jobs",
     icon: "🎓",
     tagline: "Flexible remote micro-tasks designed for university students.",
-    description:
-      "Zero capital required. Earn money between classes completing simple phone tasks, data entry, and online research.",
+    description: "Zero capital required. Earn money between classes completing simple phone tasks.",
     badge: "No Capital",
     searchVolumeTier: "high",
+    status: "coming-soon",
   },
   {
     slug: "setswana-teaching",
@@ -476,48 +485,38 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "Setswana teaching",
     icon: "🗣️",
     tagline: "Get paid to help foreign expats and tourists practice Setswana.",
-    description:
-      "Host informal remote conversational lessons for international learners. Earn daily payouts directly to Orange Money, MyZaka, or bank transfer.",
+    description: "Host informal remote conversational lessons for international learners.",
     badge: "Native Language",
     searchVolumeTier: "medium",
+    status: "coming-soon",
   },
 ];
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-/** All country slugs */
-export const ALL_COUNTRY_SLUGS = MARKETS.map((m) => m.slug);
+export const LIVE_JOB_TYPES = JOB_TYPES.filter((j) => j.status === "live");
 
-/** All job type slugs */
+export const ALL_COUNTRY_SLUGS = MARKETS.map((m) => m.slug);
 export const ALL_JOB_SLUGS = JOB_TYPES.map((j) => j.slug);
 
-/** Get market by slug — throws if not found */
 export function getMarket(slug: string): Market {
   const m = MARKETS.find((m) => m.slug === slug);
   if (!m) throw new Error(`Unknown market slug: ${slug}`);
   return m;
 }
 
-/** Get job type by slug — throws if not found */
 export function getJobType(slug: string): JobType {
   const j = JOB_TYPES.find((j) => j.slug === slug);
   if (!j) throw new Error(`Unknown job type slug: ${slug}`);
   return j;
 }
 
-/**
- * All [country, city] pairs — used to generate city-level pages.
- * Returns { market, city } for each city across all markets.
- */
 export function getAllCityParams() {
   return MARKETS.flatMap((market) =>
     market.cities.map((city) => ({ market, city }))
   );
 }
 
-/**
- * All [country, jobType] pairs — used to generate job-type × country pages.
- */
 export function getAllJobCountryParams() {
   return MARKETS.flatMap((market) =>
     JOB_TYPES.map((jobType) => ({ market, jobType }))

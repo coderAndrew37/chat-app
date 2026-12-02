@@ -1,14 +1,16 @@
 // app/components/HomePageClient.tsx
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import DiscoveryGateway from "./DiscoveryGateway";
-import Testimonials from "./Testimonials";
-import TrainingChannelBanner from "./TrainingChannelBanner";
 import { FaqAccordion } from "./FaqAccordion";
+import ProofOfPayout from "./ProofOfPayout";
+import SmartImage from "./SmartImage"; // Ensure this path is correct based on your folder structure
+import Testimonials from "./Testimonials";
 import { TRACKS } from "./tracks";
+import TrainingChannelBanner from "./TrainingChannelBanner";
+import VideoTestimonials from "./VideoTestimonials";
 
 // ─── Static content ─────────────────────────────────────────────────────
 
@@ -50,17 +52,20 @@ const STEPS = [
 
 const DO_IT_FROM = [
   {
-    src: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&h=650&fit=crop&q=80",
+    src: "cafe.jpg",
+    fallback: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&h=650&fit=crop&q=80",
     alt: "Woman earning from her phone during a lunch break",
     caption: "From a café in Westlands",
   },
   {
-    src: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=500&h=650&fit=crop&q=80",
+    src: "matatu.jpg",
+    fallback: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=500&h=650&fit=crop&q=80",
     alt: "Person completing tasks on their phone while commuting",
     caption: "From the matatu on your way home",
   },
   {
-    src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&h=650&fit=crop&q=80",
+    src: "couch.jpg",
+    fallback: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&h=650&fit=crop&q=80",
     alt: "Working from home at your own pace",
     caption: "From your couch after work",
   },
@@ -194,8 +199,9 @@ export default function HomePageClient() {
               {/* Image collage */}
               <div className="hidden lg:block relative h-[480px]">
                 <div className="absolute top-0 right-0 w-[280px] h-[380px] rounded-3xl overflow-hidden shadow-2xl shadow-rose-200/40 rotate-2">
-                  <Image
+                  <SmartImage
                     src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=800&fit=crop&q=80"
+                    fallback="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=800&fit=crop&q=80"
                     alt="Woman using her phone to earn money online"
                     fill
                     className="object-cover"
@@ -206,8 +212,9 @@ export default function HomePageClient() {
                 </div>
 
                 <div className="absolute bottom-0 left-0 w-[240px] h-[280px] rounded-3xl overflow-hidden shadow-2xl shadow-rose-200/40 -rotate-3 border-4 border-white">
-                  <Image
+                  <SmartImage
                     src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&h=600&fit=crop&q=80"
+                    fallback="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&h=600&fit=crop&q=80"
                     alt="Hotel exterior being reviewed"
                     fill
                     className="object-cover"
@@ -302,6 +309,8 @@ export default function HomePageClient() {
           </div>
         </section>
 
+         <ProofOfPayout/>
+
         {/* ── 3. DO IT FROM ANYWHERE ─────────────────────────────────────── */}
         <section className="py-16 sm:py-20 bg-gray-50 border-t border-gray-100">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
@@ -321,22 +330,24 @@ export default function HomePageClient() {
 
             <div className="grid sm:grid-cols-3 gap-4 sm:gap-5">
               {DO_IT_FROM.map((img) => (
-                <div
+                <Link
                   key={img.caption}
-                  className="relative rounded-2xl overflow-hidden shadow-lg aspect-[3/4]"
+                  href="/dashboard"
+                  className="group relative block rounded-2xl overflow-hidden shadow-lg aspect-[3/4] transition-transform hover:scale-[1.02]"
                 >
-                  <Image
+                  <SmartImage
                     src={img.src}
+                    fallback={img.fallback}
                     alt={img.alt}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, 300px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <p className="absolute bottom-4 left-4 right-4 text-white text-sm font-semibold">
+                  <p className="absolute bottom-4 left-4 right-4 text-white text-sm font-semibold group-hover:text-rose-200 transition-colors">
                     {img.caption}
                   </p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
@@ -414,6 +425,7 @@ export default function HomePageClient() {
 
         {/* ── 6. TESTIMONIALS ────────────────────────────────────────────── */}
         <Testimonials />
+        <VideoTestimonials/>
 
         {/* ── 7. FAQ ─────────────────────────────────────────────────────── */}
         <section className="py-16 sm:py-20 bg-gray-50 border-t border-gray-100">
