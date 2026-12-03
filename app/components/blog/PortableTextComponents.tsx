@@ -271,6 +271,7 @@ const components: PortableTextComponents = {
     ),
 
     // ─── High-Converting Call to Action (CTA) ─────────────────────────────────
+       // ─── High-Converting Call to Action (CTA) ─────────────────────────────────
     cta: ({
       value,
     }: {
@@ -291,7 +292,11 @@ const components: PortableTextComponents = {
             </p>
           </div>
           <Link
-            href={VELLOEARN_REGISTER_URL}
+            // 👇 FIX 1: Use the Sanity URL, fallback to external register URL
+            href={value?.url || VELLOEARN_REGISTER_URL}
+            // Open external links in a new tab safely
+            target={value?.url?.startsWith("http") ? "_blank" : undefined}
+            rel={value?.url?.startsWith("http") ? "noopener noreferrer" : undefined}
             className="shrink-0 w-full sm:w-auto text-center px-7 py-3.5 bg-white text-rose-600 rounded-full font-bold text-sm hover:bg-rose-50 transition-all shadow-lg hover:shadow-xl hover:scale-105 active:scale-95"
           >
             {value?.buttonText || "Get Started Now →"}
@@ -394,6 +399,19 @@ const components: PortableTextComponents = {
         <Link
           href={value.href}
           rel={rel}
+          className="text-rose-600 font-semibold underline underline-offset-4 decoration-rose-300 hover:decoration-rose-500 transition-colors"
+        >
+          {children}
+        </Link>
+      );
+    },
+    // 👇 FIX 2B: Add the internalLink mark
+    internalLink: ({ children, value }) => {
+      // value.slug comes from the GROQ query update in Step A
+      const href = value?.slug ? `/blog/${value.slug}` : "#";
+      return (
+        <Link
+          href={href}
           className="text-rose-600 font-semibold underline underline-offset-4 decoration-rose-300 hover:decoration-rose-500 transition-colors"
         >
           {children}

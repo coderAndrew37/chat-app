@@ -37,6 +37,13 @@ export const postFields = groq`
   ${baseFields},
   body[]{
     ...,
+    // 👇 FIX 2A: Expand markDefs to resolve the internalLink reference slug
+    markDefs[]{
+      ...,
+      _type == "internalLink" => {
+        "slug": reference->slug.current
+      }
+    },
     _type == "image" => {
       ...,
       "assetUrl": asset->url,
@@ -55,7 +62,7 @@ export const postFields = groq`
       ...
     }
   }
-`;
+`
 
 interface PostListOptions {
   category?: string;
