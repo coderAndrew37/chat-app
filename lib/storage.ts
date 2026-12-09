@@ -6,8 +6,8 @@ import type {
   TaskCompletionStatus,
   TaskType,
 } from "./tasks/types";
-
 import { VERIFY_DELAY_MS } from "./tasks/types";
+import { uuid } from "./uuid";
 
 export const KEY = "hotelrate.dashboard.v1";
 
@@ -35,11 +35,8 @@ export type Draft = {
 };
 
 export type StreakState = {
-  /** Consecutive days with at least one task, "still alive" semantics */
   current: number;
-  /** All-time best streak length */
   longest: number;
-  /** "YYYY-MM-DD" of last day with activity, or "" if never */
   lastActiveDay: string;
 };
 
@@ -168,8 +165,7 @@ function normalizeStreak(raw: unknown): StreakState {
   return {
     current: typeof s.current === "number" ? s.current : 0,
     longest: typeof s.longest === "number" ? s.longest : 0,
-    lastActiveDay:
-      typeof s.lastActiveDay === "string" ? s.lastActiveDay : "",
+    lastActiveDay: typeof s.lastActiveDay === "string" ? s.lastActiveDay : "",
   };
 }
 
@@ -194,9 +190,7 @@ function normalizeDrafts(raw: unknown): Record<string, Draft> {
 
 function normalizeTasks(list: unknown): TaskCompletion[] {
   if (!Array.isArray(list)) return [];
-  return list
-    .map(normalizeTask)
-    .filter((x): x is TaskCompletion => x !== null);
+  return list.map(normalizeTask).filter((x): x is TaskCompletion => x !== null);
 }
 
 function normalizeTask(t: unknown): TaskCompletion | null {
@@ -206,14 +200,13 @@ function normalizeTask(t: unknown): TaskCompletion | null {
   if (!any.payload || typeof any.payload !== "object") return null;
 
   return {
-    id: String(any.id ?? crypto.randomUUID()),
+    id: String(any.id ?? uuid()),
     taskType: any.taskType,
     taskSlug: String(any.taskSlug ?? ""),
     taskTitle: String(any.taskTitle ?? ""),
     rewardUsd: typeof any.rewardUsd === "number" ? any.rewardUsd : 0,
     rewardLocal: typeof any.rewardLocal === "number" ? any.rewardLocal : 0,
-    rate:
-      typeof any.rate === "number" ? any.rate : DEFAULT_RATES.KES ?? 130,
+    rate: typeof any.rate === "number" ? any.rate : (DEFAULT_RATES.KES ?? 130),
     date: String(any.date ?? new Date().toISOString()),
     status: isTaskStatus(any.status) ? any.status : "Verified",
     reasons: Array.isArray(any.reasons) ? (any.reasons as string[]) : [],
@@ -222,17 +215,12 @@ function normalizeTask(t: unknown): TaskCompletion | null {
 }
 
 // ─── Legacy migration ───────────────────────────────────────────────────────
-// Pre-multi-track dashboards stored hotel reviews at `reviews[]` with
-// `hotel`/`kes` instead of `hotelName`/`localAmount`. Convert to the
-// current `tasks[]` shape.
 
 function migrateReviewsToTasks(list: unknown): TaskCompletion[] {
   if (!Array.isArray(list)) return [];
   return list
     .map(migrateReview)
-    .filter(
-      (x): x is TaskCompletionOf<"hotel-review"> => x !== null,
-    );
+    .filter((x): x is TaskCompletionOf<"hotel-review"> => x !== null);
 }
 
 function migrateReview(r: unknown): TaskCompletionOf<"hotel-review"> | null {
@@ -258,14 +246,13 @@ function migrateReview(r: unknown): TaskCompletionOf<"hotel-review"> | null {
     : "Verified";
 
   return {
-    id: String(any.id ?? crypto.randomUUID()),
+    id: String(any.id ?? uuid()),
     taskType: "hotel-review",
     taskSlug: hotelSlug,
     taskTitle: hotelName,
     rewardUsd: typeof any.usd === "number" ? any.usd : 0,
     rewardLocal,
-    rate:
-      typeof any.rate === "number" ? any.rate : DEFAULT_RATES.KES ?? 130,
+    rate: typeof any.rate === "number" ? any.rate : (DEFAULT_RATES.KES ?? 130),
     date: String(any.date ?? new Date().toISOString()),
     status,
     reasons: Array.isArray(any.reasons) ? (any.reasons as string[]) : [],
@@ -294,7 +281,7 @@ function normalizeTx(list: unknown): Tx[] {
       const any = t as Record<string, unknown>;
       const type = any.type === "withdrawal" ? "withdrawal" : "reward";
       return {
-        id: String(any.id ?? crypto.randomUUID()),
+        id: String(any.id ?? uuid()),
         ref: String(any.ref ?? any.id ?? ""),
         type,
         desc: String(any.desc ?? ""),

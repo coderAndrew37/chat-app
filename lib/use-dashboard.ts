@@ -7,6 +7,7 @@ import { formatMoney, formatUsd, localAmount } from "./money";
 import { type DashboardState, type Tx } from "./storage";
 import { dashboardStore } from "./store";
 import { findNewlyUnlocked, MILESTONES } from "./milestones";
+import { uuid } from "./uuid";
 import {
   FREE_LIMIT,
   type TaskCompletion,
@@ -53,18 +54,12 @@ const dayKey = (offset = 0) => {
   return d.toLocaleDateString("en-CA");
 };
 
-/**
- * Called when a task is submitted.
- * If lastActiveDay was yesterday → increment.
- * If today → no-op (already counted).
- * Otherwise → reset to 1.
- */
 function bumpStreak(s: DashboardState): DashboardState["streak"] {
   const today = dayKey(0);
   const yesterday = dayKey(-1);
   const last = s.streak.lastActiveDay;
 
-  if (last === today) return s.streak; // already counted today
+  if (last === today) return s.streak;
 
   if (last === yesterday) {
     const next = s.streak.current + 1;
@@ -82,10 +77,6 @@ function bumpStreak(s: DashboardState): DashboardState["streak"] {
   };
 }
 
-/**
- * "Is the streak still alive?" — used by UI to decide whether to show
- * the current number or a 0/broken state.
- */
 function effectiveStreak(s: DashboardState): number {
   const today = dayKey(0);
   const yesterday = dayKey(-1);
@@ -94,22 +85,35 @@ function effectiveStreak(s: DashboardState): number {
   return 0;
 }
 
-// ─── Milestone unlock helper ──────────────────────────────────────────
+// ─── Milestone unlock helper (batched, defensive) ─────────────────────
 
 function unlockMilestones(next: DashboardState) {
-  const fresh = findNewlyUnlocked(next);
-  if (fresh.length === 0) return;
-  const updated: DashboardState = {
-    ...next,
-    milestones: [...next.milestones, ...fresh.map((m) => m.id)],
-  };
-  dashboardStore.setState(updated);
-  fresh.forEach((m) => {
-    toast.success(`🏆 Milestone unlocked: ${m.title}`, {
-      description: m.description,
-      duration: 6000,
-    });
-  });
+  try {
+    const fresh = findNewlyUnlocked(next);
+    if (fresh.length === 0) return;
+
+    const updated: DashboardState = {
+      ...next,
+      milestones: [...next.milestones, ...fresh.map((m) => m.id)],
+    };
+    dashboardStore.setState(updated);
+
+    // Batch: one toast for all new unlocks, not N concurrent toasts
+    if (fresh.length === 1) {
+      toast.success(`🏆 ${fresh[0].title} unlocked!`, {
+        description: fresh[0].description,
+        duration: 5000,
+      });
+    } else {
+      toast.success(`🏆 ${fresh.length} milestones unlocked!`, {
+        description: fresh.map((m) => m.title).join(" · "),
+        duration: 5500,
+      });
+    }
+  } catch (err) {
+    // Milestone checking must never crash the app
+    console.error("[unlockMilestones] Failed:", err);
+  }
 }
 
 // ─── Hook ──────────────────────────────────────────────────────────────
@@ -138,19 +142,22 @@ export function useDashboard() {
       );
       timers.push(
         setTimeout(() => {
-          dashboardStore.patchState((s) => {
-            const next = {
-              ...s,
-              tasks: s.tasks.map((task) =>
-                task.id === t.id && task.status === "Verifying"
-                  ? { ...task, status: "Verified" as const }
-                  : task,
-              ),
-            };
-            // Fire milestone check after verification
-            setTimeout(() => unlockMilestones(next), 0);
-            return next;
-          });
+          try {
+            dashboardStore.patchState((s) => {
+              const next = {
+                ...s,
+                tasks: s.tasks.map((task) =>
+                  task.id === t.id && task.status === "Verifying"
+                    ? { ...task, status: "Verified" as const }
+                    : task,
+                ),
+              };
+              setTimeout(() => unlockMilestones(next), 0);
+              return next;
+            });
+          } catch (err) {
+            console.error("[verify] Failed:", err);
+          }
         }, remaining),
       );
     }
@@ -158,7 +165,10 @@ export function useDashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted]);
 
-  const countryKey = (raw.profile.country || "KE") as CountryKey;
+  // Defensive: country must exist in COUNTRIES, else fall back to KE
+  const rawCountry = raw.profile.country;
+  const countryKey: CountryKey =
+    rawCountry && rawCountry in COUNTRIES ? (rawCountry as CountryKey) : "KE";
   const country = COUNTRIES[countryKey];
 
   let earned = 0;
@@ -191,9 +201,8 @@ export function useDashboard() {
     raw.tasks.find((t) => t.taskType === taskType && t.taskSlug === slug);
 
   const usedFor = (taskType: TaskType) =>
-    raw.tasks.filter(
-      (t) => t.taskType === taskType && t.status !== "Rejected",
-    ).length;
+    raw.tasks.filter((t) => t.taskType === taskType && t.status !== "Rejected")
+      .length;
 
   const freeUsedFor = (taskType: TaskType) => usedFor(taskType);
   const paywalledFor = (taskType: TaskType) =>
@@ -244,60 +253,72 @@ export function useDashboard() {
   const paywalled = paywalledFor("hotel-review");
 
   const submitTask = (t: NewTask) => {
-    const now = new Date().toISOString();
-    const completion = {
-      ...t,
-      id: crypto.randomUUID(),
-      rewardLocal: localAmount(t.rewardUsd, country.rate, country.dec),
-      rate: country.rate,
-      date: now,
-      status: "Verifying" as const,
-      reasons: [] as string[],
-    } as TaskCompletion;
+    try {
+      const now = new Date().toISOString();
+      const completion = {
+        ...t,
+        id: uuid(),
+        rewardLocal: localAmount(t.rewardUsd, country.rate, country.dec),
+        rate: country.rate,
+        date: now,
+        status: "Verifying" as const,
+        reasons: [] as string[],
+      } as TaskCompletion;
 
-    const tx: Tx = {
-      id: crypto.randomUUID(),
-      ref: genRef("HR"),
-      type: "reward",
-      desc: `${labelFor(t.taskType)}: ${t.taskTitle}`,
-      amount: completion.rewardLocal,
-      usd: t.rewardUsd,
-      rate: country.rate,
-      status: "Credited",
-      date: now,
-      taskType: t.taskType,
-    };
+      const tx: Tx = {
+        id: uuid(),
+        ref: genRef("HR"),
+        type: "reward",
+        desc: `${labelFor(t.taskType)}: ${t.taskTitle}`,
+        amount: completion.rewardLocal,
+        usd: t.rewardUsd,
+        rate: country.rate,
+        status: "Credited",
+        date: now,
+        taskType: t.taskType,
+      };
 
-    dashboardStore.patchState((s) => ({
-      ...s,
-      tasks: [completion, ...s.tasks],
-      tx: [tx, ...s.tx],
-      drafts: Object.fromEntries(
-        Object.entries(s.drafts).filter(
-          ([k]) => k !== `${t.taskType}:${t.taskSlug}`,
-        ),
-      ),
-      streak: bumpStreak(s),
-    }));
-
-    // Fire milestone check after state committed
-    setTimeout(() => unlockMilestones(dashboardStore.getSnapshot()), 0);
-
-    setTimeout(() => {
       dashboardStore.patchState((s) => ({
         ...s,
-        tasks: s.tasks.map((task) =>
-          task.id === completion.id
-            ? { ...task, status: "Verified" as const }
-            : task,
+        tasks: [completion, ...s.tasks],
+        tx: [tx, ...s.tx],
+        drafts: Object.fromEntries(
+          Object.entries(s.drafts).filter(
+            ([k]) => k !== `${t.taskType}:${t.taskSlug}`,
+          ),
         ),
+        streak: bumpStreak(s),
       }));
-      setTimeout(() => unlockMilestones(dashboardStore.getSnapshot()), 0);
-    }, VERIFY_DELAY_MS);
 
-    toast.success(
-      `Task complete! ${formatMoney(completion.rewardLocal, countryKey)} added to your wallet.`,
-    );
+      // Defer milestone check so the state commit settles first
+      setTimeout(() => unlockMilestones(dashboardStore.getSnapshot()), 0);
+
+      // Schedule the verification flip
+      setTimeout(() => {
+        try {
+          dashboardStore.patchState((s) => ({
+            ...s,
+            tasks: s.tasks.map((task) =>
+              task.id === completion.id
+                ? { ...task, status: "Verified" as const }
+                : task,
+            ),
+          }));
+          setTimeout(() => unlockMilestones(dashboardStore.getSnapshot()), 0);
+        } catch (err) {
+          console.error("[verify submitTask] Failed:", err);
+        }
+      }, VERIFY_DELAY_MS);
+
+      toast.success(
+        `Task complete! ${formatMoney(completion.rewardLocal, countryKey)} added to your wallet.`,
+      );
+    } catch (err) {
+      console.error("[submitTask] Failed:", err);
+      toast.error("Could not submit task. Please try again.");
+      // Re-throw so the caller's onSubmitted does NOT fire on failure
+      throw err;
+    }
   };
 
   const saveDraft = (
@@ -338,7 +359,6 @@ export function useDashboard() {
 
   const state = raw;
 
-  // Streak computed with "is still alive" semantics
   const streak = {
     current: effectiveStreak(raw),
     longest: raw.streak.longest,

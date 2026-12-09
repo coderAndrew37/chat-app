@@ -7,17 +7,19 @@ type Listener = () => void;
 
 const listeners = new Set<Listener>();
 
-// Snapshot the SSR render and the first client render see.
-// Must be identical server/client so hydration matches. `read()` is
-// client-only, so we return defaults() here and hydrate after mount.
 let serverSnapshot: DashboardState = defaults();
-
-// Cache so getSnapshot() returns a stable reference between writes —
-// required by useSyncExternalStore to avoid infinite loops.
 let cache: DashboardState | null = null;
 
 function getSnapshot(): DashboardState {
-  if (cache === null) cache = read();
+  if (cache === null) {
+    try {
+      cache = read();
+    } catch (err) {
+      // read() should never throw, but if it does, don't brick the app
+      console.error("[store.getSnapshot] read() failed:", err);
+      cache = defaults();
+    }
+  }
   return cache;
 }
 
