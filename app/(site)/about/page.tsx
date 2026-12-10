@@ -1,4 +1,5 @@
 import { BASE_URL } from "@/lib/config";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -68,7 +69,6 @@ const STATS: StatItem[] = [
   { value: "< 30 min", label: "Avg. payout time", sub: "M-Pesa instant" },
   { value: "50K+", label: "Foreigners online", sub: "Looking to chat" },
   { value: "24/7", label: "Chat availability", sub: "Chat anytime" },
-
 ];
 
 interface ProblemSolutionItem {
@@ -84,8 +84,7 @@ const PROBLEM_SOLUTION: ProblemSolutionItem[] = [
     side: "problem",
     eyebrow: "The loneliness epidemic",
     headline: "Millions of foreigners are lonely and looking for conversation.",
-    body:
-      "In today's digital world, loneliness has become a global crisis. Millions of people, especially in Western countries, crave genuine human connection. They turn to chat platforms to find someone to talk to, share their day with, and feel heard.",
+    body: "In today's digital world, loneliness has become a global crisis. Millions of people, especially in Western countries, crave genuine human connection. They turn to chat platforms to find someone to talk to, share their day with, and feel heard.",
     points: [
       "Over 60% of adults report feeling lonely regularly",
       "Traditional social connections have declined dramatically",
@@ -96,9 +95,9 @@ const PROBLEM_SOLUTION: ProblemSolutionItem[] = [
   {
     side: "solution",
     eyebrow: "The VelloEarn model",
-    headline: "We connect Kenyan chatters with lonely foreigners. Everyone benefits.",
-    body:
-      "VelloEarn acts as the bridge between Kenyans looking to earn extra income and foreigners seeking genuine conversation. Our platform handles the matching, ensures quality interactions, and routes earnings directly to your M-Pesa.",
+    headline:
+      "We connect Kenyan chatters with lonely foreigners. Everyone benefits.",
+    body: "VelloEarn acts as the bridge between Kenyans looking to earn extra income and foreigners seeking genuine conversation. Our platform handles the matching, ensures quality interactions, and routes earnings directly to your M-Pesa.",
     points: [
       "One-time registration fee, no hidden charges",
       "Chat with foreigners from USA, UK, Europe & more",
@@ -234,10 +233,8 @@ export default function AboutPage() {
       />
 
       <main className="bg-white min-h-screen">
-
         {/* ── HERO ─────────────────────────────────────────────────────────── */}
         <section className="relative pt-28 pb-24 overflow-hidden bg-gradient-to-br from-rose-50 via-white to-pink-50">
-
           {/* Ambient glows */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-rose-200/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute top-20 left-0 w-64 h-64 bg-rose-100/30 rounded-full blur-3xl pointer-events-none" />
@@ -245,7 +242,6 @@ export default function AboutPage() {
 
           <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
-
               {/* Left: editorial headline */}
               <div>
                 <div className="inline-flex items-center gap-2 bg-white border border-gray-100 shadow-sm rounded-full px-4 py-2 mb-8 text-sm text-gray-600">
@@ -255,18 +251,24 @@ export default function AboutPage() {
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-gray-900 mb-6">
                   Chat with{" "}
-                  <span className="text-rose-500">lonely foreigners</span>
-                  {" "}and earn M-Pesa instantly.
+                  <span className="text-rose-500">lonely foreigners</span> and
+                  earn M-Pesa instantly.
                 </h1>
 
                 <p className="text-lg text-gray-500 leading-relaxed mb-8 max-w-lg">
-                  VelloEarn connects Kenyans with lonely foreigners looking for conversation.
-                  No experience needed. No registration fees. Start chatting immediately and
-                  earn money from every conversation.
+                  VelloEarn connects Kenyans with lonely foreigners looking for
+                  conversation. No experience needed. No registration fees.
+                  Start chatting immediately and earn money from every
+                  conversation.
                 </p>
 
                 <div className="flex flex-wrap gap-3">
-                  {["One-time registration fee", "M-Pesa payouts", "24/7 chat", "No experience needed"].map((tag) => (
+                  {[
+                    "One-time registration fee",
+                    "M-Pesa payouts",
+                    "24/7 chat",
+                    "No experience needed",
+                  ].map((tag) => (
                     <span
                       key={tag}
                       className="bg-white border border-gray-200 text-gray-600 text-sm px-4 py-1.5 rounded-full"
@@ -290,7 +292,9 @@ export default function AboutPage() {
                     <p className="font-mono text-2xl font-bold text-rose-500 mb-1 tabular-nums">
                       {stat.value}
                     </p>
-                    <p className="text-sm font-medium text-gray-800 mb-0.5">{stat.label}</p>
+                    <p className="text-sm font-medium text-gray-800 mb-0.5">
+                      {stat.label}
+                    </p>
                     <p className="text-xs text-gray-400">{stat.sub}</p>
                   </div>
                 ))}
@@ -305,13 +309,24 @@ export default function AboutPage() {
             <div className="bg-gray-50 border border-gray-100 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <p className="text-sm text-gray-600">
-                  <span className="text-rose-500 font-semibold">One-time registration fee</span> ·
-                  <span className="text-emerald-600 font-semibold"> Instant</span> M-Pesa payouts
+                  <span className="text-rose-500 font-semibold">
+                    One-time registration fee
+                  </span>{" "}
+                  ·
+                  <span className="text-emerald-600 font-semibold">
+                    {" "}
+                    Instant
+                  </span>{" "}
+                  M-Pesa payouts
                 </p>
-                <p className="text-xs text-gray-400">No ongoing fees · Start chatting today · 61,000+ active chatters</p>
+                <p className="text-xs text-gray-400">
+                  No ongoing fees · Start chatting today · 61,000+ active
+                  chatters
+                </p>
               </div>
               <Link
-                href="/dashboard/chatting"
+                href={VELLOEARN_REGISTER_URL}
+                target="_blank"
                 className="shrink-0 bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm px-8 py-3 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-200"
               >
                 Start Chatting Now →
@@ -323,7 +338,6 @@ export default function AboutPage() {
         {/* ── PROBLEM & SOLUTION ───────────────────────────────────────────── */}
         <section className="py-20 bg-gray-50 border-t border-gray-100">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
             <div className="text-center mb-14">
               <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">
                 The opportunity we unlock
@@ -358,19 +372,28 @@ export default function AboutPage() {
                     </p>
                     <h3
                       className={`text-xl font-bold leading-snug mb-4 ${
-                        item.side === "problem" ? "text-gray-700" : "text-gray-900"
+                        item.side === "problem"
+                          ? "text-gray-700"
+                          : "text-gray-900"
                       }`}
                     >
                       {item.headline}
                     </h3>
-                    <p className={`text-sm leading-relaxed mb-6 ${
-                      item.side === "problem" ? "text-gray-500" : "text-gray-600"
-                    }`}>
+                    <p
+                      className={`text-sm leading-relaxed mb-6 ${
+                        item.side === "problem"
+                          ? "text-gray-500"
+                          : "text-gray-600"
+                      }`}
+                    >
                       {item.body}
                     </p>
                     <ul className="space-y-2.5">
                       {item.points.map((point) => (
-                        <li key={point} className="flex items-start gap-2.5 text-sm">
+                        <li
+                          key={point}
+                          className="flex items-start gap-2.5 text-sm"
+                        >
                           <span
                             className={`mt-1 w-4 h-4 rounded-full flex items-center justify-center shrink-0 text-xs ${
                               item.side === "problem"
@@ -402,9 +425,7 @@ export default function AboutPage() {
         {/* ── PAYMENT TRUST FLOW ───────────────────────────────────────────── */}
         <section className="py-20 bg-white border-t border-gray-100">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
             <div className="grid lg:grid-cols-2 gap-16 items-start">
-
               {/* Left: copy */}
               <div className="lg:sticky lg:top-24">
                 <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-4">
@@ -415,9 +436,10 @@ export default function AboutPage() {
                   <span className="text-rose-500">M-Pesa</span> in 4 steps.
                 </h2>
                 <p className="text-gray-500 leading-relaxed mb-8">
-                  The most common question we receive is: &ldquo;How does this actually work?&rdquo;
-                  The answer is straightforward — and we believe transparency is more important
-                  than any marketing claim.
+                  The most common question we receive is: &ldquo;How does this
+                  actually work?&rdquo; The answer is straightforward — and we
+                  believe transparency is more important than any marketing
+                  claim.
                 </p>
 
                 {/* Promise card */}
@@ -427,16 +449,26 @@ export default function AboutPage() {
                   </p>
                   <div className="space-y-3">
                     {[
-                    
-                      { icon: "✓", text: "No hidden charges, no monthly subscriptions" },
+                      {
+                        icon: "✓",
+                        text: "No hidden charges, no monthly subscriptions",
+                      },
                       { icon: "✓", text: "Every chat earns you money" },
-                      { icon: "✓", text: "Instant M-Pesa payouts with no minimum" },
+                      {
+                        icon: "✓",
+                        text: "Instant M-Pesa payouts with no minimum",
+                      },
                     ].map((item) => (
-                      <div key={item.text} className="flex items-start gap-3 text-sm">
+                      <div
+                        key={item.text}
+                        className="flex items-start gap-3 text-sm"
+                      >
                         <span className="w-5 h-5 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center shrink-0 mt-0.5 text-xs">
                           {item.icon}
                         </span>
-                        <span className="text-gray-600 leading-relaxed">{item.text}</span>
+                        <span className="text-gray-600 leading-relaxed">
+                          {item.text}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -463,7 +495,9 @@ export default function AboutPage() {
                         <p className="font-semibold text-gray-900 text-base mb-1.5">
                           {step.title}
                         </p>
-                        <p className="text-sm text-gray-500 leading-relaxed">{step.body}</p>
+                        <p className="text-sm text-gray-500 leading-relaxed">
+                          {step.body}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -483,7 +517,9 @@ export default function AboutPage() {
                     </p>
                   </div>
                   <div className="ml-auto text-right shrink-0">
-                    <p className="font-mono text-emerald-600 font-bold text-lg">+KES 2,400</p>
+                    <p className="font-mono text-emerald-600 font-bold text-lg">
+                      +KES 2,400
+                    </p>
                     <p className="text-gray-400 text-xs">example earnings</p>
                   </div>
                 </div>
@@ -496,14 +532,19 @@ export default function AboutPage() {
         <section className="py-12 bg-gray-50 border-t border-gray-100">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
-              <p className="text-gray-500 text-sm mb-2">Ready to start chatting?</p>
+              <p className="text-gray-500 text-sm mb-2">
+                Ready to start chatting?
+              </p>
               <Link
-                href="/dashboard/chatting"
+                href={VELLOEARN_REGISTER_URL}
                 className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-10 py-4 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-200"
+                target="_blank"
               >
                 Start Chatting Now →
               </Link>
-              <p className="text-gray-400 text-xs mt-3">No registration fees · Instant M-Pesa payouts</p>
+              <p className="text-gray-400 text-xs mt-3">
+                No registration fees · Instant M-Pesa payouts
+              </p>
             </div>
           </div>
         </section>
@@ -511,7 +552,6 @@ export default function AboutPage() {
         {/* ── EARNING VERTICALS ─────────────────────────────────────────────── */}
         <section className="py-20 bg-white border-t border-gray-100">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
             <div className="text-center mb-14">
               <p className="text-xs font-mono text-gray-400 uppercase tracking-widest mb-3">
                 Ways to earn
@@ -520,8 +560,8 @@ export default function AboutPage() {
                 Six ways to chat and earn.
               </h2>
               <p className="text-gray-500 max-w-xl mx-auto">
-                All earning methods are accessible from one account. Most members start with
-                one and add more as they build their routine.
+                All earning methods are accessible from one account. Most
+                members start with one and add more as they build their routine.
               </p>
             </div>
 
@@ -540,7 +580,9 @@ export default function AboutPage() {
                   <h3 className="font-semibold text-gray-900 text-base mb-2 group-hover:text-rose-500 transition-colors">
                     {v.title}
                   </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{v.description}</p>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    {v.description}
+                  </p>
                 </div>
               ))}
             </div>
@@ -550,7 +592,6 @@ export default function AboutPage() {
         {/* ── E-E-A-T TRUST SIGNALS ─────────────────────────────────────────── */}
         <section className="py-20 bg-gray-50 border-t border-gray-100">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
             <div className="bg-white border border-gray-100 rounded-3xl p-8 sm:p-12">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 <div>
@@ -561,14 +602,16 @@ export default function AboutPage() {
                     Built for Kenyan chatters, by Kenyans.
                   </h2>
                   <p className="text-gray-500 leading-relaxed mb-5">
-                    VelloEarn was designed specifically for the Kenyan context — mobile-first workers,
-                    M-Pesa as the dominant financial infrastructure, and the genuine global demand
-                    for Kenyan voices in conversation.
+                    VelloEarn was designed specifically for the Kenyan context —
+                    mobile-first workers, M-Pesa as the dominant financial
+                    infrastructure, and the genuine global demand for Kenyan
+                    voices in conversation.
                   </p>
                   <p className="text-gray-500 leading-relaxed">
-                    We are not a generic chat platform with an Africa toggle. The chat types, payment
-                    rails, and rate structures are built specifically for this context — because that
-                    specificity is what produces quality that chatters actually get paid for.
+                    We are not a generic chat platform with an Africa toggle.
+                    The chat types, payment rails, and rate structures are built
+                    specifically for this context — because that specificity is
+                    what produces quality that chatters actually get paid for.
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -578,7 +621,7 @@ export default function AboutPage() {
                       title: "Built for Kenyans",
                       body: "M-Pesa integration is not an afterthought — it is the architecture.",
                     },
-                  
+
                     {
                       icon: "🎯",
                       title: "Quality conversations",
@@ -595,8 +638,12 @@ export default function AboutPage() {
                       className="bg-gray-50 border border-gray-100 rounded-2xl p-5 shadow-sm"
                     >
                       <span className="text-2xl mb-3 block">{card.icon}</span>
-                      <p className="font-semibold text-gray-900 text-sm mb-1.5">{card.title}</p>
-                      <p className="text-xs text-gray-500 leading-relaxed">{card.body}</p>
+                      <p className="font-semibold text-gray-900 text-sm mb-1.5">
+                        {card.title}
+                      </p>
+                      <p className="text-xs text-gray-500 leading-relaxed">
+                        {card.body}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -615,7 +662,9 @@ export default function AboutPage() {
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
                 Everything you need to know
               </h2>
-              <p className="text-gray-500 mt-2">Transparent answers to the questions we hear most</p>
+              <p className="text-gray-500 mt-2">
+                Transparent answers to the questions we hear most
+              </p>
             </div>
 
             <div className="space-y-3">
@@ -635,12 +684,19 @@ export default function AboutPage() {
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2.5}
+                          d="M12 4v16m8-8H4"
+                        />
                       </svg>
                     </span>
                   </summary>
                   <div className="px-6 pb-6">
-                    <p className="text-gray-600 text-sm leading-relaxed">{faq.a}</p>
+                    <p className="text-gray-600 text-sm leading-relaxed">
+                      {faq.a}
+                    </p>
                   </div>
                 </details>
               ))}
@@ -648,14 +704,20 @@ export default function AboutPage() {
 
             {/* FAQ CTA — external WhatsApp channel, stays as-is */}
             <div className="mt-10 text-center">
-              <p className="text-gray-500 text-sm mb-4">Still have questions?</p>
+              <p className="text-gray-500 text-sm mb-4">
+                Still have questions?
+              </p>
               <a
                 href="https://wa.me/2547107445114?text=Hi%2C%20I%20want%20to%20start%20chatting%20with%20foreigners.%20How%20do%20I%20get%20started%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 font-semibold text-sm px-6 py-3 rounded-full transition-all shadow-sm"
               >
-                <svg className="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
+                <svg
+                  className="w-4 h-4 text-[#25D366]"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                 </svg>
                 Ask us on WhatsApp
@@ -667,7 +729,6 @@ export default function AboutPage() {
         {/* ── FINAL CONVERSION CTA ──────────────────────────────────────────── */}
         <section className="py-20 bg-gray-50 border-t border-gray-100">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-
             <div className="bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-100 rounded-3xl p-10 sm:p-16 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-80 h-80 bg-rose-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
               <div className="absolute bottom-0 left-0 w-80 h-80 bg-pink-200/20 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3 pointer-events-none" />
@@ -679,7 +740,9 @@ export default function AboutPage() {
                 <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-5">
                   Your phone is already capable of this.
                   <br />
-                  <span className="text-rose-500">Start chatting and earning today.</span>
+                  <span className="text-rose-500">
+                    Start chatting and earning today.
+                  </span>
                 </h2>
                 <p className="text-gray-600 max-w-xl mx-auto mb-8 leading-relaxed">
                   Join today. No experience needed. Chat with lonely foreigners.
@@ -688,8 +751,9 @@ export default function AboutPage() {
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
                   <Link
-                    href="/dashboard/chatting"
+                    href={VELLOEARN_REGISTER_URL}
                     className="inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-10 py-4 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-200"
+                    target="_blank"
                   >
                     Start Chatting Now →
                   </Link>
@@ -714,14 +778,33 @@ export default function AboutPage() {
         {/* ── NAV LINKS ─────────────────────────────────────────────────────── */}
         <div className="border-t border-gray-100 py-6 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-center gap-5 text-xs text-gray-400">
-            <Link href="/" className="hover:text-gray-600 transition-colors">← Home</Link>
-            <Link href="/chatting" className="hover:text-gray-600 transition-colors">Chatting track</Link>
-            <Link href="/how-it-works" className="hover:text-gray-600 transition-colors">How it works</Link>
-            <Link href="/faq" className="hover:text-gray-600 transition-colors">FAQ</Link>
-            <Link href="/dashboard/chatting" className="hover:text-gray-600 transition-colors">Start chatting</Link>
+            <Link href="/" className="hover:text-gray-600 transition-colors">
+              ← Home
+            </Link>
+            <Link
+              href="/chatting"
+              className="hover:text-gray-600 transition-colors"
+            >
+              Chatting track
+            </Link>
+            <Link
+              href="/how-it-works"
+              className="hover:text-gray-600 transition-colors"
+            >
+              How it works
+            </Link>
+            <Link href="/faq" className="hover:text-gray-600 transition-colors">
+              FAQ
+            </Link>
+            <Link
+              href={VELLOEARN_REGISTER_URL}
+              className="hover:text-gray-600 transition-colors"
+              target="_blank"
+            >
+              Start chatting
+            </Link>
           </div>
         </div>
-
       </main>
     </>
   );

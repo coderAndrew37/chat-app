@@ -1,9 +1,9 @@
 // app/blog/page.tsx (updated)
 import {
-    getCategories,
-    getFeaturedPost,
-    getPostsCount,
-    getPostsPaginated,
+  getCategories,
+  getFeaturedPost,
+  getPostsCount,
+  getPostsPaginated,
 } from "@/lib/api";
 import { BLOG_PAGE_SIZE } from "@/lib/blog/constants";
 import Link from "next/link";
@@ -13,31 +13,35 @@ import { BlogGrid } from "../../components/blog/BlogGrid";
 import { FeaturedCard, SidebarPostCard } from "../../components/blog/PostCards";
 import SearchBar from "../../components/blog/SearchBar";
 import {
-    CategorySectionSkeleton,
-    FeaturedCardSkeleton,
-    GridSkeleton,
-    SidebarSkeleton,
+  CategorySectionSkeleton,
+  FeaturedCardSkeleton,
+  GridSkeleton,
+  SidebarSkeleton,
 } from "../../components/blog/Skeleton";
 
 const SECTION_POST_COUNT = 9;
 
 import { Metadata } from "next";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://www.velloearn.co.ke";
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL || "https://www.velloearn.co.ke";
 
 // Define the precise type matching Next.js App Router metadata conventions
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
   const { category } = await searchParams;
-  
-  const title = category 
+
+  const title = category
     ? `${category} Tips & Strategies | VelloEarn Blog`
     : "VelloEarn Blog | Online Earning Strategies, Guides & Tips in Kenya";
-    
+
   const description = category
     ? `Discover the best working strategies, expert guides, and tips for ${category} online. Start optimization setups with VelloEarn.`
     : "Master online tasks, AI training, surveys, and remote digital opportunities. Explore free expert guides curated to optimize your digital side hustles in Kenya.";
 
-  const canonicalUrl = category 
+  const canonicalUrl = category
     ? `${BASE_URL}/blog?category=${encodeURIComponent(category)}`
     : `${BASE_URL}/blog`;
 
@@ -75,7 +79,13 @@ interface Props {
   searchParams: Promise<{ category?: string }>;
 }
 
-function CategoryFilter({ categories, active }: { categories: string[]; active: string }) {
+function CategoryFilter({
+  categories,
+  active,
+}: {
+  categories: string[];
+  active: string;
+}) {
   return (
     <div className="flex flex-wrap gap-2">
       <Link
@@ -118,10 +128,19 @@ async function CategorySectionLoader({ category }: { category: string }) {
 
 async function MainGridSection({ category }: { category: string }) {
   const [posts, totalCount] = await Promise.all([
-    getPostsPaginated(0, BLOG_PAGE_SIZE, { category, excludeFeatured: !category }),
+    getPostsPaginated(0, BLOG_PAGE_SIZE, {
+      category,
+      excludeFeatured: !category,
+    }),
     getPostsCount({ category, excludeFeatured: !category }),
   ]);
-  return <BlogGrid initialPosts={posts} totalCount={totalCount} category={category} />;
+  return (
+    <BlogGrid
+      initialPosts={posts}
+      totalCount={totalCount}
+      category={category}
+    />
+  );
 }
 
 async function SidebarSection() {
@@ -159,7 +178,9 @@ function NewsletterCTA() {
           </p>
         </div>
         <Link
-          href="/dashboard"
+          href={VELLOEARN_REGISTER_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="shrink-0 text-center bg-white text-rose-500 font-bold text-sm px-6 py-3 rounded-full shadow-md hover:bg-rose-50 transition-colors"
         >
           Apply — It&apos;s Easy
@@ -192,13 +213,13 @@ export default async function BlogPage({ searchParams }: Props) {
                 survey tricks, straight from the VelloEarn team.
               </p>
             </div>
-            
+
             {/* Search Bar */}
             <div className="w-full md:w-auto md:shrink-0">
               <SearchBar />
             </div>
           </div>
-          
+
           {categories.length > 0 && (
             <div className="mt-8">
               <CategoryFilter categories={categories} active={activeCategory} />

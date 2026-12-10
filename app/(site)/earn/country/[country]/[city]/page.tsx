@@ -16,6 +16,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Script from "next/script";
 import LiveForeignersOnline from "@/app/components/LiveForeignersOnline";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 interface PageProps {
   params: Promise<{ country: string; city: string }>;
@@ -54,7 +55,8 @@ export default async function CityPage({ params }: PageProps) {
   const city = market.cities.find((c) => c.slug === resolvedParams.city);
   if (!city) notFound();
 
-  const { country, payment, currency, mobileOperator, topEarning, avgEarning } = market;
+  const { country, payment, currency, mobileOperator, topEarning, avgEarning } =
+    market;
   const liveTracks = LIVE_JOB_TYPES;
 
   const faqs = [
@@ -83,14 +85,22 @@ export default async function CityPage({ params }: PageProps) {
   const schemas = [
     breadcrumbSchema([
       { name: "Home", href: "/" },
-      { name: `Online Jobs in ${country}`, href: `/earn/country/${market.slug}` },
-      { name: `Online Jobs in ${city.name}`, href: `/earn/country/${market.slug}/${city.slug}` },
+      {
+        name: `Online Jobs in ${country}`,
+        href: `/earn/country/${market.slug}`,
+      },
+      {
+        name: `Online Jobs in ${city.name}`,
+        href: `/earn/country/${market.slug}/${city.slug}`,
+      },
     ]),
     faqSchema(faqs),
   ];
 
-  const chatImage = "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&h=600&fit=crop&crop=face&auto=format";
-  const aiImage = "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&h=600&fit=crop&auto=format";
+  const chatImage =
+    "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&h=600&fit=crop&crop=face&auto=format";
+  const aiImage =
+    "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&h=600&fit=crop&auto=format";
 
   return (
     <>
@@ -109,9 +119,20 @@ export default async function CityPage({ params }: PageProps) {
           className="bg-white border-b border-gray-100 px-4 py-2 text-xs text-gray-400"
         >
           <ol className="flex items-center gap-1 max-w-6xl mx-auto flex-wrap">
-            <li><Link href="/" className="hover:text-rose-500">Home</Link></li>
+            <li>
+              <Link href="/" className="hover:text-rose-500">
+                Home
+              </Link>
+            </li>
             <li>/</li>
-            <li><Link href={`/earn/country/${market.slug}`} className="hover:text-rose-500">Online Jobs in {country}</Link></li>
+            <li>
+              <Link
+                href={`/earn/country/${market.slug}`}
+                className="hover:text-rose-500"
+              >
+                Online Jobs in {country}
+              </Link>
+            </li>
             <li>/</li>
             <li className="text-gray-600">Online Jobs in {city.name}</li>
           </ol>
@@ -133,33 +154,43 @@ export default async function CityPage({ params }: PageProps) {
                 </h1>
 
                 <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-4 max-w-lg">
-                  Work from home in {city.name}. Complete remote tasks.
-                  No experience needed. One-time registration fee to join. {payment} payouts
-                  daily.
+                  Work from home in {city.name}. Complete remote tasks. No
+                  experience needed. One-time registration fee to join.{" "}
+                  {payment} payouts daily.
                 </p>
 
                 <div className="flex flex-wrap gap-6 mb-6">
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">61K+</div>
+                    <div className="text-2xl font-extrabold text-gray-900">
+                      61K+
+                    </div>
                     <div className="text-xs text-gray-400">Active earners</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">{topEarning}</div>
+                    <div className="text-2xl font-extrabold text-gray-900">
+                      {topEarning}
+                    </div>
                     <div className="text-xs text-gray-400">Top earner</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">One-time fee</div>
+                    <div className="text-2xl font-extrabold text-gray-900">
+                      One-time fee
+                    </div>
                     <div className="text-xs text-gray-400">To join</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">30 min</div>
-                    <div className="text-xs text-gray-400">{payment} payout</div>
+                    <div className="text-2xl font-extrabold text-gray-900">
+                      30 min
+                    </div>
+                    <div className="text-xs text-gray-400">
+                      {payment} payout
+                    </div>
                   </div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link
-                    href="/dashboard"
+                    href={VELLOEARN_REGISTER_URL}
                     className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
                   >
                     Start Earning Now →
@@ -189,8 +220,12 @@ export default async function CityPage({ params }: PageProps) {
                     className="object-cover"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                    <p className="text-white font-bold text-sm">💬 Chat with foreigners</p>
-                    <p className="text-white/70 text-xs">Earn from every conversation</p>
+                    <p className="text-white font-bold text-sm">
+                      💬 Chat with foreigners
+                    </p>
+                    <p className="text-white/70 text-xs">
+                      Earn from every conversation
+                    </p>
                   </div>
                 </div>
                 <div className="relative rounded-2xl overflow-hidden h-40 shadow-xl">
@@ -209,7 +244,9 @@ export default async function CityPage({ params }: PageProps) {
                   <div className="text-center text-white p-4">
                     <div className="text-3xl font-extrabold">61K+</div>
                     <div className="text-sm text-rose-100">Active earners</div>
-                    <div className="text-xs text-rose-200 mt-1">Join them today</div>
+                    <div className="text-xs text-rose-200 mt-1">
+                      Join them today
+                    </div>
                   </div>
                 </div>
               </div>
@@ -220,7 +257,9 @@ export default async function CityPage({ params }: PageProps) {
         <section className="py-16 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="text-center mb-10">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">Live right now</span>
+              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+                Live right now
+              </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
                 Real people waiting to chat with you
               </h2>
@@ -237,7 +276,9 @@ export default async function CityPage({ params }: PageProps) {
         <section id="how-it-works" className="py-16 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="text-center mb-12">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">Ways to earn</span>
+              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+                Ways to earn
+              </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
                 The 4 biggest earners in {city.name}
               </h2>
@@ -248,7 +289,10 @@ export default async function CityPage({ params }: PageProps) {
 
             <div className="grid sm:grid-cols-2 gap-6">
               {liveTracks.map((job) => (
-                <div key={job.slug} className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                <div
+                  key={job.slug}
+                  className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm relative overflow-hidden flex flex-col justify-between"
+                >
                   <div className="relative">
                     <div className="flex items-center gap-3 mb-4">
                       <span className="text-4xl">{job.icon}</span>
@@ -256,12 +300,16 @@ export default async function CityPage({ params }: PageProps) {
                         {job.badge}
                       </span>
                     </div>
-                    <h3 className="text-xl font-extrabold text-gray-900 mb-2">{job.title}</h3>
-                    <p className="text-sm text-gray-600 mb-6">{job.description}</p>
+                    <h3 className="text-xl font-extrabold text-gray-900 mb-2">
+                      {job.title}
+                    </h3>
+                    <p className="text-sm text-gray-600 mb-6">
+                      {job.description}
+                    </p>
                   </div>
-                  
+
                   <Link
-                    href={job.dashboardRoute || "/dashboard"}
+                    href={job.dashboardRoute || VELLOEARN_REGISTER_URL}
                     className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3 rounded-full transition-all hover:scale-105 text-sm w-full text-center"
                   >
                     Start {job.shortTitle} →
@@ -292,12 +340,18 @@ export default async function CityPage({ params }: PageProps) {
                     <span className="text-2xl shrink-0">{job.icon}</span>
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-bold text-gray-900 text-sm">{job.title}</h3>
+                        <h3 className="font-bold text-gray-900 text-sm">
+                          {job.title}
+                        </h3>
                         <span className="text-[10px] bg-rose-100 text-rose-600 font-semibold px-2 py-0.5 rounded-full">
-                          {job.status === "coming-soon" ? "Waitlist" : job.badge}
+                          {job.status === "coming-soon"
+                            ? "Waitlist"
+                            : job.badge}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-500 leading-relaxed">{job.tagline}</p>
+                      <p className="text-xs text-gray-500 leading-relaxed">
+                        {job.tagline}
+                      </p>
                       <p className="text-xs text-rose-500 font-medium mt-2 group-hover:underline">
                         View {job.shortTitle} jobs →
                       </p>
@@ -319,12 +373,21 @@ export default async function CityPage({ params }: PageProps) {
             </p>
             <div className="grid sm:grid-cols-2 gap-3 text-left">
               {[
-                { icon: "📱", text: `A smartphone (any ${mobileOperator}-compatible phone)` },
+                {
+                  icon: "📱",
+                  text: `A smartphone (any ${mobileOperator}-compatible phone)`,
+                },
                 { icon: "💬", text: "Good communication skills in English" },
-                { icon: "📶", text: `Stable internet in ${city.name} — Wi-Fi or data` },
+                {
+                  icon: "📶",
+                  text: `Stable internet in ${city.name} — Wi-Fi or data`,
+                },
                 { icon: "🎯", text: "Willingness to complete tasks and earn" },
               ].map((req) => (
-                <div key={req.text} className="flex items-center gap-3 bg-white rounded-xl p-4 border border-gray-100 shadow-sm hover:border-rose-200 transition-colors">
+                <div
+                  key={req.text}
+                  className="flex items-center gap-3 bg-white rounded-xl p-4 border border-gray-100 shadow-sm hover:border-rose-200 transition-colors"
+                >
                   <span className="text-xl shrink-0">{req.icon}</span>
                   <span className="text-sm text-gray-700">{req.text}</span>
                 </div>
@@ -340,7 +403,10 @@ export default async function CityPage({ params }: PageProps) {
             </h2>
             <div className="space-y-4">
               {faqs.map((faq, i) => (
-                <div key={i} className="bg-gray-50 rounded-2xl border border-gray-100 p-5 hover:shadow-md transition-shadow">
+                <div
+                  key={i}
+                  className="bg-gray-50 rounded-2xl border border-gray-100 p-5 hover:shadow-md transition-shadow"
+                >
                   <h3 className="font-semibold text-gray-900 text-sm sm:text-base mb-2">
                     {faq.question}
                   </h3>
@@ -369,8 +435,9 @@ export default async function CityPage({ params }: PageProps) {
             </h2>
 
             <p className="text-rose-100 text-lg mb-8 max-w-xl mx-auto">
-              One-time registration fee to join. Complete remote tasks. No experience
-              needed. No ongoing fees. Start earning immediately from {city.name}.
+              One-time registration fee to join. Complete remote tasks. No
+              experience needed. No ongoing fees. Start earning immediately from{" "}
+              {city.name}.
             </p>
 
             <div className="flex flex-wrap justify-center gap-6 mb-8 text-white/80 text-sm">
@@ -381,7 +448,7 @@ export default async function CityPage({ params }: PageProps) {
             </div>
 
             <Link
-              href="/dashboard"
+              href={VELLOEARN_REGISTER_URL}
               className="inline-block bg-white text-rose-500 hover:bg-rose-50 font-extrabold text-xl px-12 py-5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all"
             >
               Start Earning Now →

@@ -5,6 +5,7 @@ import DeepDiveAccordion from "./DeepDiveAccordion";
 import Requirements from "./Requirements";
 import SmartImage from "./SmartImage";
 import TestimonialSlider from "./TestimonialSlider";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -70,7 +71,7 @@ const EARNING_METHODS = [
     tagline: "Earn KES 250–800 per approved review.",
     detail:
       "Real hotels, lodges, and resorts need honest reviews from real people. Pick a task, complete the review, get paid instantly.",
-    href: "/dashboard/hotels",
+    href: VELLOEARN_REGISTER_URL,
     badge: "🔥 New",
     image: "/earn/hotel-reviews.jpg",
     unsplashFallback:
@@ -82,7 +83,7 @@ const EARNING_METHODS = [
     tagline: "Train models. Get paid per task.",
     detail:
       "Rate AI responses, label data, rewrite unnatural outputs. Small tasks, fast payouts, no tech background needed.",
-    href: "/dashboard/ai-training",
+    href: VELLOEARN_REGISTER_URL,
     badge: "📈 High demand",
     image: "/earn/ai-training.jpg",
     unsplashFallback:
@@ -94,7 +95,7 @@ const EARNING_METHODS = [
     tagline: "Customer support & moderation tasks.",
     detail:
       "Handle real chats for global brands. Approved playbooks, structured shifts, consistent pay.",
-    href: "/dashboard/chatting",
+    href: VELLOEARN_REGISTER_URL,
     badge: "⚡ Popular",
     image: "/earn/chatting.jpg",
     unsplashFallback:
@@ -118,7 +119,7 @@ const EARNING_METHODS = [
     tagline: "Your opinions have real value.",
     detail:
       "Paid surveys, product testing, and consumer research tasks. Quick tasks, consistent payouts to M-Pesa.",
-    href: "/dashboard/surveys",
+    href: VELLOEARN_REGISTER_URL,
     badge: "⚡ Quick start",
     image: "/earn/surveys.jpg",
     unsplashFallback:
@@ -166,8 +167,8 @@ export default function LandingInteractive() {
               </h1>
 
               <p className="text-lg sm:text-xl text-gray-500 leading-relaxed mb-4 max-w-xl mx-auto lg:mx-0">
-                Review hotels, train AI models, or handle chat tasks for real clients. Pick
-                a task, complete it, get paid to M-Pesa.
+                Review hotels, train AI models, or handle chat tasks for real
+                clients. Pick a task, complete it, get paid to M-Pesa.
               </p>
 
               <p className="text-base text-gray-400 mb-10 max-w-lg mx-auto lg:mx-0">
@@ -176,7 +177,9 @@ export default function LandingInteractive() {
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
                 <Link
-                  href="/dashboard"
+                  href={VELLOEARN_REGISTER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
                 >
                   Browse Open Tasks →
@@ -347,8 +350,8 @@ export default function LandingInteractive() {
               Six tracks. One account.
             </h2>
             <p className="text-gray-500 max-w-xl mx-auto">
-              Pick what fits your schedule and skills — or stack them. Every track pays to
-              M-Pesa.
+              Pick what fits your schedule and skills — or stack them. Every
+              track pays to M-Pesa.
             </p>
           </div>
 
@@ -421,9 +424,9 @@ export default function LandingInteractive() {
                 Real tasks from real clients. Nothing made up.
               </h2>
               <p className="text-gray-600 leading-relaxed mb-5">
-                VelloEarn is the onramp to real remote work. Hotels need verified reviews.
-                AI companies need human feedback. Brands need chat support. You complete the
-                task, we clear the payout.
+                VelloEarn is the onramp to real remote work. Hotels need
+                verified reviews. AI companies need human feedback. Brands need
+                chat support. You complete the task, we clear the payout.
               </p>
               <ul className="space-y-3 text-sm text-gray-600">
                 {[
@@ -469,7 +472,10 @@ export default function LandingInteractive() {
                   </div>
                   <div className="text-xl font-extrabold text-gray-900">
                     KES 15,000
-                    <span className="text-xs font-normal text-gray-500"> /month</span>
+                    <span className="text-xs font-normal text-gray-500">
+                      {" "}
+                      /month
+                    </span>
                   </div>
                   <div className="text-[11px] text-gray-400 mt-0.5">
                     combining hotel + AI tasks
@@ -495,8 +501,8 @@ export default function LandingInteractive() {
               Explore the other tracks.
             </h2>
             <p className="text-gray-500 text-sm mt-2 max-w-lg mx-auto">
-              Each track has its own task queue, payout structure, and schedule. Mix them or
-              stick to one.
+              Each track has its own task queue, payout structure, and schedule.
+              Mix them or stick to one.
             </p>
           </div>
 
@@ -506,25 +512,25 @@ export default function LandingInteractive() {
                 icon: "🏨",
                 label: "Hotel reviews",
                 sub: "KES 250–800 / review",
-                href: "/dashboard/hotels",
+                href: VELLOEARN_REGISTER_URL,
               },
               {
                 icon: "🤖",
                 label: "AI training",
                 sub: "KES 90–200 / task",
-                href: "/dashboard/ai-training",
+                href: VELLOEARN_REGISTER_URL,
               },
               {
                 icon: "💬",
                 label: "Chat work",
                 sub: "Per completed shift",
-                href: "/dashboard/chatting",
+                href: VELLOEARN_REGISTER_URL,
               },
               {
                 icon: "🌍",
                 label: "Swahili teaching",
                 sub: "Set your own rate",
-                href: "/earn/swahili-teaching",
+                href: VELLOEARN_REGISTER_URL,
               },
             ].map((track) => (
               <Link
@@ -536,7 +542,9 @@ export default function LandingInteractive() {
                 <div className="text-sm font-bold text-gray-900 group-hover:text-rose-600 transition-colors">
                   {track.label}
                 </div>
-                <div className="text-[11px] text-gray-400 mt-1">{track.sub}</div>
+                <div className="text-[11px] text-gray-400 mt-1">
+                  {track.sub}
+                </div>
               </Link>
             ))}
           </div>
@@ -544,7 +552,7 @@ export default function LandingInteractive() {
           <p className="text-center text-xs text-gray-400 mt-6">
             Also on VelloEarn:{" "}
             <Link
-              href="/dashboard/surveys"
+              href={VELLOEARN_REGISTER_URL}
               className="text-rose-500 hover:underline font-medium"
             >
               surveys
@@ -623,8 +631,8 @@ export default function LandingInteractive() {
           </h2>
 
           <p className="text-rose-100 text-lg mb-8 max-w-xl mx-auto">
-            Free to join. No experience needed. Every task shows its payout upfront — the
-            money hits your M-Pesa as soon as it&apos;s approved.
+            Free to join. No experience needed. Every task shows its payout
+            upfront — the money hits your M-Pesa as soon as it&apos;s approved.
           </p>
 
           <div className="flex flex-wrap justify-center gap-6 mb-8 text-white/80 text-sm">
@@ -635,7 +643,9 @@ export default function LandingInteractive() {
           </div>
 
           <Link
-            href="/dashboard"
+            href={VELLOEARN_REGISTER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block bg-white text-rose-500 hover:bg-rose-50 font-extrabold text-lg sm:text-xl px-10 sm:px-12 py-4 sm:py-5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all"
           >
             Browse Open Tasks →
@@ -656,7 +666,10 @@ export default function LandingInteractive() {
           <div className="flex flex-wrap justify-center gap-3">
             {[
               { label: "Hotel reviews explained", href: "/earn/hotel-reviews" },
-              { label: "Training AI from your phone", href: "/earn/ai-training" },
+              {
+                label: "Training AI from your phone",
+                href: "/earn/ai-training",
+              },
               { label: "Remote chat work", href: "/earn/chatting" },
               { label: "How paid surveys work", href: "/earn/surveys" },
             ].map((link) => (

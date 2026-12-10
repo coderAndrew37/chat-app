@@ -1,3 +1,5 @@
+import { VELLOEARN_REGISTER_URL } from "../constants";
+
 export type Market = {
   country: string;
   countryCode: string;
@@ -349,11 +351,12 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "chatting",
     icon: "💬",
     tagline: "Get paid for every conversation you handle.",
-    description: "Real-time text-based communication work for international platforms.",
+    description:
+      "Real-time text-based communication work for international platforms.",
     badge: "Most popular",
     searchVolumeTier: "high",
     status: "live",
-    dashboardRoute: "/dashboard/chatting",
+    dashboardRoute: VELLOEARN_REGISTER_URL,
   },
   {
     slug: "ai-training",
@@ -365,7 +368,7 @@ export const JOB_TYPES: JobType[] = [
     badge: "High demand",
     searchVolumeTier: "high",
     status: "live",
-    dashboardRoute: "/dashboard/ai-training",
+    dashboardRoute: VELLOEARN_REGISTER_URL,
   },
   {
     slug: "surveys",
@@ -377,7 +380,7 @@ export const JOB_TYPES: JobType[] = [
     badge: "Quick start",
     searchVolumeTier: "high",
     status: "live",
-    dashboardRoute: "/dashboard/surveys",
+    dashboardRoute: VELLOEARN_REGISTER_URL,
   },
   {
     slug: "hotel-reviews",
@@ -385,11 +388,12 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "hotel reviews",
     icon: "🏨",
     tagline: "Review real hotels and lodges from your phone.",
-    description: "Write honest reviews of real properties and get paid per approved review.",
+    description:
+      "Write honest reviews of real properties and get paid per approved review.",
     badge: "Fast growing",
     searchVolumeTier: "high",
     status: "live",
-    dashboardRoute: "/dashboard/hotels",
+    dashboardRoute: VELLOEARN_REGISTER_URL,
   },
   {
     slug: "chat-moderation",
@@ -397,7 +401,8 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "chat moderation",
     icon: "💬",
     tagline: "Moderate chats and manage online community messages.",
-    description: "Manage customer tickets, moderate live text chats, and process platform queries 24/7.",
+    description:
+      "Manage customer tickets, moderate live text chats, and process platform queries 24/7.",
     badge: "24/7 Shifts",
     searchVolumeTier: "high",
     status: "coming-soon",
@@ -408,7 +413,8 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "AI annotation",
     icon: "🏷️",
     tagline: "Label data, audio, and images to power next-gen AI.",
-    description: "Perform high-speed bounding box, sentiment, and entity tagging for machine learning models.",
+    description:
+      "Perform high-speed bounding box, sentiment, and entity tagging for machine learning models.",
     badge: "Top Pick",
     searchVolumeTier: "high",
     status: "coming-soon",
@@ -419,7 +425,8 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "foreigner jobs",
     icon: "🌐",
     tagline: "Location-independent micro-tasks for foreign residents.",
-    description: "Remote task opportunities open to non-citizens, expatriates, and international remote workers.",
+    description:
+      "Remote task opportunities open to non-citizens, expatriates, and international remote workers.",
     badge: "Global Access",
     searchVolumeTier: "medium",
     status: "coming-soon",
@@ -430,7 +437,8 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "Swahili teaching",
     icon: "🌍",
     tagline: "Foreigners pay to learn what you already speak fluently.",
-    description: "One-on-one and group lessons for international learners via video or chat.",
+    description:
+      "One-on-one and group lessons for international learners via video or chat.",
     badge: "Unique skill",
     searchVolumeTier: "medium",
     status: "coming-soon",
@@ -441,7 +449,8 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "Luganda teaching",
     icon: "🗣️",
     tagline: "Help foreign expats and tourists practice Luganda online.",
-    description: "Host informal remote conversational lessons and audio translation for international learners.",
+    description:
+      "Host informal remote conversational lessons and audio translation for international learners.",
     badge: "Native Language",
     searchVolumeTier: "medium",
     status: "coming-soon",
@@ -452,7 +461,8 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "academic writing",
     icon: "📚",
     tagline: "Earn top rates writing essays and research papers.",
-    description: "Essay writing, research papers, theses, and coursework for international clients.",
+    description:
+      "Essay writing, research papers, theses, and coursework for international clients.",
     badge: "Expert skill",
     searchVolumeTier: "high",
     status: "coming-soon",
@@ -463,7 +473,8 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "forex",
     icon: "💱",
     tagline: "Earn from global currency markets with expert guidance.",
-    description: "Learn and participate in forex trading with real-time market insights.",
+    description:
+      "Learn and participate in forex trading with real-time market insights.",
     badge: "High potential",
     searchVolumeTier: "medium",
     status: "coming-soon",
@@ -474,7 +485,8 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "student jobs",
     icon: "🎓",
     tagline: "Flexible remote micro-tasks designed for university students.",
-    description: "Zero capital required. Earn money between classes completing simple phone tasks.",
+    description:
+      "Zero capital required. Earn money between classes completing simple phone tasks.",
     badge: "No Capital",
     searchVolumeTier: "high",
     status: "coming-soon",
@@ -485,7 +497,8 @@ export const JOB_TYPES: JobType[] = [
     shortTitle: "Setswana teaching",
     icon: "🗣️",
     tagline: "Get paid to help foreign expats and tourists practice Setswana.",
-    description: "Host informal remote conversational lessons for international learners.",
+    description:
+      "Host informal remote conversational lessons for international learners.",
     badge: "Native Language",
     searchVolumeTier: "medium",
     status: "coming-soon",
@@ -513,12 +526,12 @@ export function getJobType(slug: string): JobType {
 
 export function getAllCityParams() {
   return MARKETS.flatMap((market) =>
-    market.cities.map((city) => ({ market, city }))
+    market.cities.map((city) => ({ market, city })),
   );
 }
 
 export function getAllJobCountryParams() {
   return MARKETS.flatMap((market) =>
-    JOB_TYPES.map((jobType) => ({ market, jobType }))
+    JOB_TYPES.map((jobType) => ({ market, jobType })),
   );
 }

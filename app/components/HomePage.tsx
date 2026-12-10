@@ -11,6 +11,7 @@ import Testimonials from "./Testimonials";
 import { TRACKS } from "./tracks";
 import TrainingChannelBanner from "./TrainingChannelBanner";
 import VideoTestimonials from "./VideoTestimonials";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 // ─── Static content ─────────────────────────────────────────────────────
 
@@ -53,19 +54,22 @@ const STEPS = [
 const DO_IT_FROM = [
   {
     src: "cafe.jpg",
-    fallback: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&h=650&fit=crop&q=80",
+    fallback:
+      "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&h=650&fit=crop&q=80",
     alt: "Woman earning from her phone during a lunch break",
     caption: "From a café in Westlands",
   },
   {
     src: "matatu.jpg",
-    fallback: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=500&h=650&fit=crop&q=80",
+    fallback:
+      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=500&h=650&fit=crop&q=80",
     alt: "Person completing tasks on their phone while commuting",
     caption: "From the matatu on your way home",
   },
   {
     src: "couch.jpg",
-    fallback: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&h=650&fit=crop&q=80",
+    fallback:
+      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&h=650&fit=crop&q=80",
     alt: "Working from home at your own pace",
     caption: "From your couch after work",
   },
@@ -309,7 +313,7 @@ export default function HomePageClient() {
           </div>
         </section>
 
-         <ProofOfPayout/>
+        <ProofOfPayout />
 
         {/* ── 3. DO IT FROM ANYWHERE ─────────────────────────────────────── */}
         <section className="py-16 sm:py-20 bg-gray-50 border-t border-gray-100">
@@ -322,9 +326,9 @@ export default function HomePageClient() {
                 Work from wherever you are
               </h2>
               <p className="text-gray-500 max-w-xl mx-auto">
-                All four tracks run in your phone&apos;s browser. Between classes,
-                during your commute, after the kids sleep — whenever you have a
-                few minutes.
+                All four tracks run in your phone&apos;s browser. Between
+                classes, during your commute, after the kids sleep — whenever
+                you have a few minutes.
               </p>
             </div>
 
@@ -332,7 +336,9 @@ export default function HomePageClient() {
               {DO_IT_FROM.map((img) => (
                 <Link
                   key={img.caption}
-                  href="/dashboard"
+                  href={VELLOEARN_REGISTER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group relative block rounded-2xl overflow-hidden shadow-lg aspect-[3/4] transition-transform hover:scale-[1.02]"
                 >
                   <SmartImage
@@ -425,7 +431,7 @@ export default function HomePageClient() {
 
         {/* ── 6. TESTIMONIALS ────────────────────────────────────────────── */}
         <Testimonials />
-        <VideoTestimonials/>
+        <VideoTestimonials />
 
         {/* ── 7. FAQ ─────────────────────────────────────────────────────── */}
         <section className="py-16 sm:py-20 bg-gray-50 border-t border-gray-100">
@@ -468,7 +474,8 @@ export default function HomePageClient() {
 
             <p className="text-rose-100 text-lg mb-8 max-w-xl mx-auto">
               Free to join. No experience needed. Every task shows its payout
-              upfront — the money hits your M-Pesa as soon as it&apos;s approved.
+              upfront — the money hits your M-Pesa as soon as it&apos;s
+              approved.
             </p>
 
             <div className="flex flex-wrap justify-center gap-6 mb-8 text-white/80 text-sm">

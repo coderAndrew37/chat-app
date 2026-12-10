@@ -1,6 +1,7 @@
 // app/components/LiveAITraining.tsx
 "use client";
 
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import { TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -16,16 +17,96 @@ type AITask = {
 };
 
 const AI_TASKS: AITask[] = [
-  { id: "1", title: "Rate AI Response - Accuracy", company: "OpenAI", rate: "KES 1200/task", type: "Rating", urgency: "High", logo: "🤖" },
-  { id: "2", title: "Data Labeling - Images", company: "Google AI", rate: "KES 1500/task", type: "Labeling", urgency: "High", logo: "📷" },
-  { id: "3", title: "Chatbot Conversation Training", company: "Meta AI", rate: "KES 1000/task", type: "Chat", urgency: "Medium", logo: "💬" },
-  { id: "4", title: "Text Rewriting - Natural Language", company: "Anthropic", rate: "KES 1800/task", type: "Writing", urgency: "High", logo: "✍️" },
-  { id: "5", title: "Content Moderation - AI Training", company: "TikTok", rate: "KES 900/task", type: "Moderation", urgency: "Medium", logo: "🛡️" },
-  { id: "6", title: "Swahili Text Verification", company: "Google AI", rate: "KES 2000/task", type: "Language", urgency: "Premium", logo: "🌍" },
-  { id: "7", title: "AI Response Ranking", company: "Microsoft", rate: "KES 1300/task", type: "Rating", urgency: "High", logo: "📊" },
-  { id: "8", title: "Video Description Labeling", company: "YouTube", rate: "KES 1600/task", type: "Labeling", urgency: "Medium", logo: "🎥" },
-  { id: "9", title: "Academic Text Verification", company: "EdTech", rate: "KES 1800/task", type: "Verification", urgency: "Skilled", logo: "📚" },
-  { id: "10", title: "Voice Recording - AI Training", company: "Amazon", rate: "KES 1400/task", type: "Voice", urgency: "High", logo: "🎙️" },
+  {
+    id: "1",
+    title: "Rate AI Response - Accuracy",
+    company: "OpenAI",
+    rate: "KES 1200/task",
+    type: "Rating",
+    urgency: "High",
+    logo: "🤖",
+  },
+  {
+    id: "2",
+    title: "Data Labeling - Images",
+    company: "Google AI",
+    rate: "KES 1500/task",
+    type: "Labeling",
+    urgency: "High",
+    logo: "📷",
+  },
+  {
+    id: "3",
+    title: "Chatbot Conversation Training",
+    company: "Meta AI",
+    rate: "KES 1000/task",
+    type: "Chat",
+    urgency: "Medium",
+    logo: "💬",
+  },
+  {
+    id: "4",
+    title: "Text Rewriting - Natural Language",
+    company: "Anthropic",
+    rate: "KES 1800/task",
+    type: "Writing",
+    urgency: "High",
+    logo: "✍️",
+  },
+  {
+    id: "5",
+    title: "Content Moderation - AI Training",
+    company: "TikTok",
+    rate: "KES 900/task",
+    type: "Moderation",
+    urgency: "Medium",
+    logo: "🛡️",
+  },
+  {
+    id: "6",
+    title: "Swahili Text Verification",
+    company: "Google AI",
+    rate: "KES 2000/task",
+    type: "Language",
+    urgency: "Premium",
+    logo: "🌍",
+  },
+  {
+    id: "7",
+    title: "AI Response Ranking",
+    company: "Microsoft",
+    rate: "KES 1300/task",
+    type: "Rating",
+    urgency: "High",
+    logo: "📊",
+  },
+  {
+    id: "8",
+    title: "Video Description Labeling",
+    company: "YouTube",
+    rate: "KES 1600/task",
+    type: "Labeling",
+    urgency: "Medium",
+    logo: "🎥",
+  },
+  {
+    id: "9",
+    title: "Academic Text Verification",
+    company: "EdTech",
+    rate: "KES 1800/task",
+    type: "Verification",
+    urgency: "Skilled",
+    logo: "📚",
+  },
+  {
+    id: "10",
+    title: "Voice Recording - AI Training",
+    company: "Amazon",
+    rate: "KES 1400/task",
+    type: "Voice",
+    urgency: "High",
+    logo: "🎙️",
+  },
 ];
 
 const MAX_CONCURRENT_TASKS = 4;
@@ -38,20 +119,27 @@ function LiveAITraining() {
   const expiryMap = useRef<Map<string, number>>(new Map());
 
   useEffect(() => {
-    const initialActive = new Set<string>();
-    const numInitial = Math.floor(Math.random() * 2) + 2;
-    const shuffled = [...AI_TASKS].sort(() => Math.random() - 0.5);
-    for (let i = 0; i < Math.min(numInitial, shuffled.length); i++) {
-      initialActive.add(shuffled[i].id);
-      expiryMap.current.set(
-        shuffled[i].id,
-        Date.now() + MIN_TASK_DURATION_MS + Math.random() * (MAX_TASK_DURATION_MS - MIN_TASK_DURATION_MS)
-      );
-    }
-    setActiveIds(initialActive);
-
+    let initialized = false;
     const interval = setInterval(() => {
       const now = Date.now();
+
+      if (!initialized) {
+        initialized = true;
+        const initialActive = new Set<string>();
+        const numInitial = Math.floor(Math.random() * 2) + 2;
+        const shuffled = [...AI_TASKS].sort(() => Math.random() - 0.5);
+        for (let i = 0; i < Math.min(numInitial, shuffled.length); i++) {
+          initialActive.add(shuffled[i].id);
+          expiryMap.current.set(
+            shuffled[i].id,
+            now +
+              MIN_TASK_DURATION_MS +
+              Math.random() * (MAX_TASK_DURATION_MS - MIN_TASK_DURATION_MS),
+          );
+        }
+        setActiveIds(initialActive);
+        return;
+      }
 
       setActiveIds((prev) => {
         const next = new Set(prev);
@@ -71,7 +159,7 @@ function LiveAITraining() {
           const toAdd = Math.min(
             Math.floor(Math.random() * 2) + 1,
             slotsAvailable,
-            available.length
+            available.length,
           );
 
           const shuffled = [...available].sort(() => Math.random() - 0.5);
@@ -79,7 +167,9 @@ function LiveAITraining() {
             const pick = shuffled[i];
             if (pick) {
               next.add(pick.id);
-              const duration = MIN_TASK_DURATION_MS + Math.random() * (MAX_TASK_DURATION_MS - MIN_TASK_DURATION_MS);
+              const duration =
+                MIN_TASK_DURATION_MS +
+                Math.random() * (MAX_TASK_DURATION_MS - MIN_TASK_DURATION_MS);
               expiryMap.current.set(pick.id, now + duration);
             }
           }
@@ -104,8 +194,12 @@ function LiveAITraining() {
       <div className="flex items-center justify-between mb-4 sticky top-0 bg-white z-10 pb-2 border-b border-gray-50">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 bg-violet-400 rounded-full animate-pulse" />
-          <span className="text-sm font-semibold text-gray-900">Live AI Training Tasks</span>
-          <span className="text-xs text-gray-400">· {AI_TASKS.length} available</span>
+          <span className="text-sm font-semibold text-gray-900">
+            Live AI Training Tasks
+          </span>
+          <span className="text-xs text-gray-400">
+            · {AI_TASKS.length} available
+          </span>
         </div>
         <span className="text-xs text-violet-500 font-medium animate-pulse flex items-center gap-1">
           <TrendingUp className="w-3 h-3" />
@@ -117,7 +211,7 @@ function LiveAITraining() {
         {AI_TASKS.map((task) => (
           <Link
             key={task.id}
-            href="/dashboard/ai-training"
+            href={VELLOEARN_REGISTER_URL}
             className="flex items-center gap-3 p-2 rounded-xl hover:bg-violet-50 transition-all group"
           >
             <div className="relative shrink-0 w-10 h-10 bg-violet-100 rounded-xl flex items-center justify-center text-xl">
@@ -154,7 +248,9 @@ function LiveAITraining() {
                     processing...
                   </span>
                 ) : (
-                  <span className="text-xs font-bold text-emerald-600 ml-auto">{task.rate}</span>
+                  <span className="text-xs font-bold text-emerald-600 ml-auto">
+                    {task.rate}
+                  </span>
                 )}
               </div>
             </div>
@@ -168,9 +264,11 @@ function LiveAITraining() {
 
       <div className="mt-4 pt-3 border-t border-gray-100 sticky bottom-0 bg-white">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-gray-400">+{AI_TASKS.length * 2} more tasks available</span>
+          <span className="text-gray-400">
+            +{AI_TASKS.length * 2} more tasks available
+          </span>
           <Link
-            href="/dashboard/ai-training"
+            href={VELLOEARN_REGISTER_URL}
             className="text-violet-500 font-medium hover:text-violet-600 transition-colors flex items-center gap-1"
           >
             Start training →

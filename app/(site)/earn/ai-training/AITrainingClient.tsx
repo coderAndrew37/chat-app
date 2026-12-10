@@ -15,14 +15,28 @@ function ObjAccordion({ q, a }: { q: string; a: string }) {
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between px-5 py-4 text-left transition-colors hover:bg-gray-50"
       >
-        <span className="font-semibold text-gray-900 text-sm sm:text-base pr-4">{q}</span>
+        <span className="font-semibold text-gray-900 text-sm sm:text-base pr-4">
+          {q}
+        </span>
         <span
           className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 ${
-            open ? "bg-violet-500 text-white rotate-45" : "bg-gray-100 text-gray-500"
+            open
+              ? "bg-violet-500 text-white rotate-45"
+              : "bg-gray-100 text-gray-500"
           }`}
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 4v16m8-8H4"
+            />
           </svg>
         </span>
       </button>
@@ -67,7 +81,8 @@ interface LocalizationConfig {
 
 const THUMBS = {
   rate: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=250&fit=crop&q=80",
-  label: "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=400&h=250&fit=crop&q=80",
+  label:
+    "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=400&h=250&fit=crop&q=80",
   chat: "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=400&h=250&fit=crop&q=80",
   lang: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=400&h=250&fit=crop&q=80",
   mod: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=250&fit=crop&q=80",
@@ -220,9 +235,21 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       },
     ],
     earningsTiers: [
-      { label: "Casual (5–10 tasks/day)", range: "KES 4,000 – 9,000", note: "/ month" },
-      { label: "Active (20–30 tasks/day)", range: "KES 14,000 – 22,000", note: "/ month" },
-      { label: "Active + team commissions", range: "KES 28,000 – 50,000+", note: "/ month" },
+      {
+        label: "Casual (5–10 tasks/day)",
+        range: "KES 4,000 – 9,000",
+        note: "/ month",
+      },
+      {
+        label: "Active (20–30 tasks/day)",
+        range: "KES 14,000 – 22,000",
+        note: "/ month",
+      },
+      {
+        label: "Active + team commissions",
+        range: "KES 28,000 – 50,000+",
+        note: "/ month",
+      },
     ],
     objections: [
       {
@@ -256,7 +283,8 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     currency: "UGX",
     wallet: "MTN MoMo & Airtel Money",
     fxFromKES: 28,
-    heroSubText: "Easy to join · Instant Mobile Money payouts · No experience needed",
+    heroSubText:
+      "Easy to join · Instant Mobile Money payouts · No experience needed",
     dialectNote: "Your local phrasing, your context, your clarity.",
     tasksSectionNote:
       "Your real responses help train models to understand localized phrases used across Uganda.",
@@ -287,9 +315,21 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       },
     ],
     earningsTiers: [
-      { label: "Casual (5–10 tasks/day)", range: "UGX 120,000 – 270,000", note: "/ month" },
-      { label: "Active (20–30 tasks/day)", range: "UGX 420,000 – 660,000", note: "/ month" },
-      { label: "Active + team commissions", range: "UGX 840,000 – 1,500,000+", note: "/ month" },
+      {
+        label: "Casual (5–10 tasks/day)",
+        range: "UGX 120,000 – 270,000",
+        note: "/ month",
+      },
+      {
+        label: "Active (20–30 tasks/day)",
+        range: "UGX 420,000 – 660,000",
+        note: "/ month",
+      },
+      {
+        label: "Active + team commissions",
+        range: "UGX 840,000 – 1,500,000+",
+        note: "/ month",
+      },
     ],
     objections: [
       {
@@ -323,7 +363,8 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     currency: "GHS",
     wallet: "MTN MoMo & Telecel Cash",
     fxFromKES: 0.11,
-    heroSubText: "Easy to join · Instant Mobile Money payouts · No experience needed",
+    heroSubText:
+      "Easy to join · Instant Mobile Money payouts · No experience needed",
     dialectNote: "Your local expressions, your context, your clarity.",
     tasksSectionNote:
       "Your inputs train AI to accurately process West African English and localized terms.",
@@ -354,9 +395,21 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       },
     ],
     earningsTiers: [
-      { label: "Casual (5–10 tasks/day)", range: "GHS 500 – 1,100", note: "/ month" },
-      { label: "Active (20–30 tasks/day)", range: "GHS 1,800 – 2,800", note: "/ month" },
-      { label: "Active + team commissions", range: "GHS 3,500 – 6,000+", note: "/ month" },
+      {
+        label: "Casual (5–10 tasks/day)",
+        range: "GHS 500 – 1,100",
+        note: "/ month",
+      },
+      {
+        label: "Active (20–30 tasks/day)",
+        range: "GHS 1,800 – 2,800",
+        note: "/ month",
+      },
+      {
+        label: "Active + team commissions",
+        range: "GHS 3,500 – 6,000+",
+        note: "/ month",
+      },
     ],
     objections: [
       {
@@ -392,7 +445,8 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
 function formatPayout(kes: number, geo: LocalizationConfig): string {
   const local = kes * geo.fxFromKES;
   if (geo.currency === "KES") return `KES ${Math.round(local)}`;
-  if (geo.currency === "UGX") return `UGX ${Math.round(local).toLocaleString()}`;
+  if (geo.currency === "UGX")
+    return `UGX ${Math.round(local).toLocaleString()}`;
   return `GHS ${Math.round(local)}`;
 }
 
@@ -445,7 +499,9 @@ function TaskCard({ task, geo }: { task: AITask; geo: LocalizationConfig }) {
 
         {/* Payout badge pinned bottom-left of image */}
         <div className="absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-sm rounded-md px-2 py-1 shadow-sm">
-          <div className="text-[9px] font-medium text-gray-500 leading-none">Payout</div>
+          <div className="text-[9px] font-medium text-gray-500 leading-none">
+            Payout
+          </div>
           <div className="text-sm font-extrabold text-emerald-600 leading-tight">
             {formatPayout(task.payPerTask, geo)}
             <span className="text-[9px] font-normal text-gray-400"> /task</span>
@@ -467,7 +523,12 @@ function TaskCard({ task, geo }: { task: AITask; geo: LocalizationConfig }) {
         {/* Meta row */}
         <div className="flex items-center justify-between text-[11px] mb-3 pt-3 border-t border-gray-100">
           <span className="text-gray-400 inline-flex items-center gap-1">
-            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              className="w-3 h-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -477,13 +538,15 @@ function TaskCard({ task, geo }: { task: AITask; geo: LocalizationConfig }) {
             </svg>
             ~{task.estMinutes} min
           </span>
-          <span className={`font-semibold ${DIFFICULTY_STYLES[task.difficulty]}`}>
+          <span
+            className={`font-semibold ${DIFFICULTY_STYLES[task.difficulty]}`}
+          >
             {task.difficulty}
           </span>
         </div>
 
         <Link
-          href="/dashboard/ai-training"
+          href={VELLOEARN_REGISTER_URL}
           className="block text-center bg-gray-900 hover:bg-violet-500 text-white text-xs font-bold py-2.5 rounded-lg transition-colors"
         >
           Apply for this task
@@ -535,11 +598,13 @@ interface AITrainingClientProps {
   countryTarget: "kenya" | "uganda" | "ghana";
 }
 
-export default function AITrainingClient({ countryTarget }: AITrainingClientProps) {
+export default function AITrainingClient({
+  countryTarget,
+}: AITrainingClientProps) {
   const geo = GEO_CONTENT[countryTarget];
 
   const tasks: AITask[] = BASE_TASKS.map((t) =>
-    t.id === "swahili-rewrite" ? { ...t, ...LANGUAGE_TASK[countryTarget] } : t
+    t.id === "swahili-rewrite" ? { ...t, ...LANGUAGE_TASK[countryTarget] } : t,
   );
 
   return (
@@ -558,7 +623,12 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
                 href="/"
                 className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-600 mb-6 transition"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -579,8 +649,8 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
               </h1>
 
               <p className="text-base sm:text-lg text-gray-500 leading-relaxed mb-3">
-                AI systems learn from human feedback. Your judgment is the raw material.
-                Pick a task, complete it, get paid.
+                AI systems learn from human feedback. Your judgment is the raw
+                material. Pick a task, complete it, get paid.
               </p>
 
               <p className="text-sm text-gray-400 mb-8">
@@ -589,7 +659,7 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
 
               <div className="flex flex-col sm:flex-row gap-3 mb-8">
                 <Link
-                  href="/dashboard/ai-training"
+                  href={VELLOEARN_REGISTER_URL}
                   className="bg-violet-500 hover:bg-violet-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-violet-200 transition-all hover:scale-105 active:scale-95 text-center"
                 >
                   Browse Open Tasks →
@@ -652,7 +722,10 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
       </section>
 
       {/* ── 2. TASK CARDS ────────────────────────────────────────────────── */}
-      <section id="tasks" className="py-16 sm:py-20 bg-white border-t border-gray-100">
+      <section
+        id="tasks"
+        className="py-16 sm:py-20 bg-white border-t border-gray-100"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
@@ -663,12 +736,15 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
                 Open AI tasks
               </h2>
               <p className="text-gray-500 text-sm mt-2 max-w-xl">
-                Each listing shows the exact client, payout, and time commitment. Pick one
-                that fits your style and apply.
+                Each listing shows the exact client, payout, and time
+                commitment. Pick one that fits your style and apply.
               </p>
             </div>
             <div className="text-sm text-gray-500 shrink-0">
-              <span className="font-semibold text-gray-900">{tasks.length}</span> open roles
+              <span className="font-semibold text-gray-900">
+                {tasks.length}
+              </span>{" "}
+              open roles
             </div>
           </div>
 
@@ -679,9 +755,11 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
-            <p>Payouts shown are per completed task. Quality approval required.</p>
+            <p>
+              Payouts shown are per completed task. Quality approval required.
+            </p>
             <Link
-              href="/dashboard/ai-training"
+              href={VELLOEARN_REGISTER_URL}
               className="font-semibold text-violet-500 hover:text-violet-600 transition-colors"
             >
               See all open tasks →
@@ -711,15 +789,19 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
                   {i + 1}
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 text-base mb-1">{step.title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{step.body}</p>
+                  <h3 className="font-bold text-gray-900 text-base mb-1">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    {step.body}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
           <div className="mt-10 text-center">
             <Link
-              href="/dashboard/ai-training"
+              href={VELLOEARN_REGISTER_URL}
               className="inline-block bg-violet-500 hover:bg-violet-600 text-white font-bold text-base px-10 py-4 rounded-full shadow-lg shadow-violet-200 transition-all hover:scale-105 active:scale-95"
             >
               Browse Open Tasks →
@@ -734,18 +816,24 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
           <div className="grid md:grid-cols-2 gap-10 items-center">
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-5">
-                Why global AI companies hire remote contributors in {geo.countryName}
+                Why global AI companies hire remote contributors in{" "}
+                {geo.countryName}
               </h2>
               <p className="text-gray-600 leading-relaxed mb-4">
-                AI models like ChatGPT, Claude, and specialized regional engines don&apos;t
-                inherently understand local context, dialects, or cultural nuance. To make
-                these systems useful for regional users, tech companies rely on a process
-                called <strong>RLHF (Reinforcement Learning from Human Feedback)</strong>.
+                AI models like ChatGPT, Claude, and specialized regional engines
+                don&apos;t inherently understand local context, dialects, or
+                cultural nuance. To make these systems useful for regional
+                users, tech companies rely on a process called{" "}
+                <strong>
+                  RLHF (Reinforcement Learning from Human Feedback)
+                </strong>
+                .
               </p>
               <p className="text-gray-600 leading-relaxed mb-6">
-                By joining VelloEarn&apos;s AI task community, you become an essential link
-                in that loop — verifying generated content, correcting broken logic, and
-                tagging colloquial data strings drawn from everyday {geo.countryName} usage.
+                By joining VelloEarn&apos;s AI task community, you become an
+                essential link in that loop — verifying generated content,
+                correcting broken logic, and tagging colloquial data strings
+                drawn from everyday {geo.countryName} usage.
               </p>
 
               <h3 className="text-base font-bold text-gray-900 mb-2">
@@ -756,7 +844,12 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
               </p>
 
               <div className="flex items-center gap-2 text-xs text-violet-600 font-semibold">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -785,7 +878,10 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
                   </div>
                   <div className="text-xl font-extrabold text-gray-900">
                     {formatPayout(340, geo)}
-                    <span className="text-xs font-normal text-gray-500"> /day</span>
+                    <span className="text-xs font-normal text-gray-500">
+                      {" "}
+                      /day
+                    </span>
                   </div>
                   <div className="text-[11px] text-gray-400 mt-0.5">
                     at 20–30 tasks/day
@@ -808,8 +904,8 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
               Real numbers. No fluff.
             </h2>
             <p className="text-gray-500 text-sm mt-2 max-w-xl">
-              Based on actual contributor output in {geo.currency}. What you make depends on
-              how many tasks you complete.
+              Based on actual contributor output in {geo.currency}. What you
+              make depends on how many tasks you complete.
             </p>
           </div>
           <div className="grid sm:grid-cols-3 gap-4">
@@ -836,7 +932,9 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
                 >
                   {tier.range}
                 </p>
-                <p className={`text-xs ${i === 2 ? "text-violet-200" : "text-gray-400"}`}>
+                <p
+                  className={`text-xs ${i === 2 ? "text-violet-200" : "text-gray-400"}`}
+                >
                   {tier.note}
                 </p>
               </div>
@@ -918,7 +1016,9 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
                 <h3 className="font-bold text-gray-900 text-sm mb-1 group-hover:text-violet-600 transition-colors">
                   {m.title}
                 </h3>
-                <p className="text-xs text-gray-500 leading-relaxed">{m.desc}</p>
+                <p className="text-xs text-gray-500 leading-relaxed">
+                  {m.desc}
+                </p>
               </Link>
             ))}
           </div>
@@ -944,17 +1044,17 @@ export default function AITrainingClient({ countryTarget }: AITrainingClientProp
             Pick a task. Start earning this week.
           </h2>
           <p className="text-violet-100 mb-8 leading-relaxed">
-            Easy to join. No experience needed. Your first completed task could be your
-            first payout.
+            Easy to join. No experience needed. Your first completed task could
+            be your first payout.
           </p>
           <Link
-            href="/dashboard/ai-training"
+            href={VELLOEARN_REGISTER_URL}
             className="inline-block bg-white text-violet-600 font-bold text-base px-10 py-4 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all"
           >
             Browse Open Tasks →
           </Link>
           <p className="text-violet-200 text-xs mt-4">
-             Instant {geo.wallet} payouts · No experience needed
+            Instant {geo.wallet} payouts · No experience needed
           </p>
         </div>
       </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import { Briefcase, CheckCircle2, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -23,7 +24,7 @@ const unsplash = (photoId: string) =>
   `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=200&h=200&q=80`;
 
 // Every profile links into the chatting task grid; the grid holds the live queue.
-const TASK_ROUTE = "/dashboard/chatting";
+const TASK_ROUTE = VELLOEARN_REGISTER_URL;
 
 const PROFILES: Profile[] = [
   {
@@ -36,9 +37,14 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "Daily life & travel chatting",
     rateUsd: "$0.12 / msg",
-    fullDescription: "Margaret is looking for a friendly conversational partner to talk about daily life routines, travel experiences across East Africa, and family stories.",
+    fullDescription:
+      "Margaret is looking for a friendly conversational partner to talk about daily life routines, travel experiences across East Africa, and family stories.",
     topics: ["Travel & Culture", "Daily Routines", "Gardening & Pets"],
-    requirements: ["Friendly tone", "Basic English fluency", "Respond within 5 minutes"],
+    requirements: [
+      "Friendly tone",
+      "Basic English fluency",
+      "Respond within 5 minutes",
+    ],
   },
   {
     id: "2",
@@ -50,7 +56,8 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "Language practice & story sharing",
     rateUsd: "$0.15 / msg",
-    fullDescription: "Robert enjoys deep conversations about history, classic literature, and sharing life stories from the UK while practicing conversational flow.",
+    fullDescription:
+      "Robert enjoys deep conversations about history, classic literature, and sharing life stories from the UK while practicing conversational flow.",
     topics: ["World History", "Classic Books", "Life Experiences"],
     requirements: ["Good grammar", "Engaging questions", "Prompt replies"],
   },
@@ -64,9 +71,14 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "English conversation assistant",
     rateUsd: "$14.00 / hr",
-    fullDescription: "Helga wants hourly text chat sessions to practice her English conversational skills. Help her improve fluency through casual discussions.",
+    fullDescription:
+      "Helga wants hourly text chat sessions to practice her English conversational skills. Help her improve fluency through casual discussions.",
     topics: ["English Practice", "European Culture", "Hobbies"],
-    requirements: ["Patient communication", "Correct subtle grammar mistakes", "Available for 30-60 min blocks"],
+    requirements: [
+      "Patient communication",
+      "Correct subtle grammar mistakes",
+      "Available for 30-60 min blocks",
+    ],
   },
   {
     id: "4",
@@ -78,7 +90,8 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "Evening casual companion chat",
     rateUsd: "$0.10 / msg",
-    fullDescription: "James seeks lighthearted evening chats discussing nature, Canadian outdoors, sports, and current technology trends.",
+    fullDescription:
+      "James seeks lighthearted evening chats discussing nature, Canadian outdoors, sports, and current technology trends.",
     topics: ["Outdoors & Nature", "Sports", "Technology"],
     requirements: ["Casual & polite demeanor", "Active in evening hours"],
   },
@@ -92,7 +105,8 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "Friendly advice & chat companion",
     rateUsd: "$0.14 / msg",
-    fullDescription: "Karen loves chatting with friendly people around the world about healthy lifestyle habits, cooking recipes, and local everyday life.",
+    fullDescription:
+      "Karen loves chatting with friendly people around the world about healthy lifestyle habits, cooking recipes, and local everyday life.",
     topics: ["Healthy Living", "Recipes & Cooking", "Local Culture"],
     requirements: ["Positive attitude", "Clear typing"],
   },
@@ -106,7 +120,8 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "Culture exchange & news discussions",
     rateUsd: "$16.00 / hr",
-    fullDescription: "Lars is interested in discussing global news, economic trends, and cultural differences between Europe and Africa in structured hourly sessions.",
+    fullDescription:
+      "Lars is interested in discussing global news, economic trends, and cultural differences between Europe and Africa in structured hourly sessions.",
     topics: ["Global News", "Economy & Trade", "Cultural Exchange"],
     requirements: ["Informed perspective", "Professional English"],
   },
@@ -120,7 +135,8 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "Voice note & text messaging",
     rateUsd: "$0.18 / msg",
-    fullDescription: "Ingrid prefers short voice clips and text messages sharing daily photos, weather updates, and music recommendations.",
+    fullDescription:
+      "Ingrid prefers short voice clips and text messages sharing daily photos, weather updates, and music recommendations.",
     topics: ["Music & Arts", "Daily Photography", "Travel"],
     requirements: ["Smartphone microphone support", "Expressive voice/text"],
   },
@@ -134,7 +150,8 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "French & English practice chat",
     rateUsd: "$0.13 / msg",
-    fullDescription: "Pierre enjoys language exchange chats blending basic French phrases with conversational English.",
+    fullDescription:
+      "Pierre enjoys language exchange chats blending basic French phrases with conversational English.",
     topics: ["Language Exchange", "Food & Wine", "Architecture"],
     requirements: ["Enthusiastic chatter", "Basic English"],
   },
@@ -148,7 +165,8 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "Lifestyle & recipe chat partner",
     rateUsd: "$0.11 / msg",
-    fullDescription: "Sofia is looking for someone to exchange family cooking recipes, traditional fashion trends, and local neighborhood stories.",
+    fullDescription:
+      "Sofia is looking for someone to exchange family cooking recipes, traditional fashion trends, and local neighborhood stories.",
     topics: ["Cooking", "Fashion", "Home & Design"],
     requirements: ["Friendly interaction", "Fast responses"],
   },
@@ -162,7 +180,8 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "Direct message responding",
     rateUsd: "$12.50 / hr",
-    fullDescription: "Anouk hires chat assistants to keep her company during work breaks with casual, engaging conversations.",
+    fullDescription:
+      "Anouk hires chat assistants to keep her company during work breaks with casual, engaging conversations.",
     topics: ["Work Life", "Coffee & Tea Breaks", "Casual Fun"],
     requirements: ["Fast typist", "Consistent availability"],
   },
@@ -176,7 +195,8 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "Sports & history discussions",
     rateUsd: "$0.15 / msg",
-    fullDescription: "William is a sports and history enthusiast who loves sharing historical trivia and discussing international football and basketball matches.",
+    fullDescription:
+      "William is a sports and history enthusiast who loves sharing historical trivia and discussing international football and basketball matches.",
     topics: ["Football & Basketball", "Military History", "Vintage Cars"],
     requirements: ["Knowledgeable or curious", "Friendly conversation"],
   },
@@ -190,7 +210,8 @@ const PROFILES: Profile[] = [
     link: TASK_ROUTE,
     jobBrief: "Daily friendly catchup text",
     rateUsd: "$0.12 / msg",
-    fullDescription: "Diane is looking for regular daily check-ins to chat about daily motivation, morning tea routines, and good book recommendations.",
+    fullDescription:
+      "Diane is looking for regular daily check-ins to chat about daily motivation, morning tea routines, and good book recommendations.",
     topics: ["Daily Motivation", "Reading & Podcasts", "Wellness"],
     requirements: ["Warm attitude", "Reliable daily check-ins"],
   },
@@ -212,7 +233,8 @@ export default function LiveForeignersOnline() {
     return initial;
   });
 
-  const [selectedTaskProfile, setSelectedTaskProfile] = useState<Profile | null>(null);
+  const [selectedTaskProfile, setSelectedTaskProfile] =
+    useState<Profile | null>(null);
   const expiryMap = useRef<Map<string, number>>(new Map());
 
   useEffect(() => {
@@ -220,7 +242,9 @@ export default function LiveForeignersOnline() {
     typingIds.forEach((id) => {
       expiryMap.current.set(
         id,
-        now + MIN_TYPE_DURATION_MS + Math.random() * (MAX_TYPE_DURATION_MS - MIN_TYPE_DURATION_MS)
+        now +
+          MIN_TYPE_DURATION_MS +
+          Math.random() * (MAX_TYPE_DURATION_MS - MIN_TYPE_DURATION_MS),
       );
     });
 
@@ -245,7 +269,7 @@ export default function LiveForeignersOnline() {
           const toAdd = Math.min(
             Math.random() < 0.5 ? 1 : 2,
             slotsAvailable,
-            available.length
+            available.length,
           );
 
           const shuffled = [...available].sort(() => Math.random() - 0.5);
@@ -253,7 +277,9 @@ export default function LiveForeignersOnline() {
             const pick = shuffled[i];
             if (pick) {
               next.add(pick.id);
-              const duration = MIN_TYPE_DURATION_MS + Math.random() * (MAX_TYPE_DURATION_MS - MIN_TYPE_DURATION_MS);
+              const duration =
+                MIN_TYPE_DURATION_MS +
+                Math.random() * (MAX_TYPE_DURATION_MS - MIN_TYPE_DURATION_MS);
               expiryMap.current.set(pick.id, currentTime + duration);
             }
           }
@@ -270,10 +296,17 @@ export default function LiveForeignersOnline() {
     <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-1 flex items-center gap-2">
-          <MessageCircle className="h-6 w-6 fill-slate-800 text-slate-50" strokeWidth={1.5} />
-          <h1 className="text-2xl font-bold text-slate-900">Live Foreigners Online</h1>
+          <MessageCircle
+            className="h-6 w-6 fill-slate-800 text-slate-50"
+            strokeWidth={1.5}
+          />
+          <h1 className="text-2xl font-bold text-slate-900">
+            Live Foreigners Online
+          </h1>
         </div>
-        <p className="mb-6 text-sm text-slate-500">Tap any profile or task to start earning now.</p>
+        <p className="mb-6 text-sm text-slate-500">
+          Tap any profile or task to start earning now.
+        </p>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {PROFILES.map((profile) => (
@@ -337,7 +370,9 @@ function ProfileCard({
                 <span className="text-[10px] font-semibold tracking-wide text-slate-400">
                   {profile.flag}
                 </span>
-                <span className="font-semibold text-slate-900">{profile.name}</span>
+                <span className="font-semibold text-slate-900">
+                  {profile.name}
+                </span>
                 <span className="text-sm text-slate-400">· {profile.age}</span>
               </div>
 
@@ -419,7 +454,9 @@ function TaskModal({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-lg font-bold text-slate-900">{profile.name}</h3>
+              <h3 className="text-lg font-bold text-slate-900">
+                {profile.name}
+              </h3>
               <span className="text-xs font-medium text-slate-500">
                 ({profile.age} y/o · {profile.country} {profile.flag})
               </span>
@@ -428,7 +465,9 @@ function TaskModal({
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200">
                 {profile.rateUsd}
               </span>
-              <span className="text-xs text-slate-400">Instant M-Pesa Cashout</span>
+              <span className="text-xs text-slate-400">
+                Instant M-Pesa Cashout
+              </span>
             </div>
           </div>
         </div>

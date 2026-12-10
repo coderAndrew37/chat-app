@@ -1,3 +1,4 @@
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,10 +15,16 @@ export default function Hero({ choice }: { choice: Choice }) {
     ? "Chat with lonely foreigners looking for conversation. Make friends, share your culture, and earn money instantly. No experience needed."
     : "Real properties need real reviews. Pick a hotel, complete the review task, earn KES 250–800 per approved submission. Paid straight to M-Pesa.";
 
-  const badgeText = isChatting ? "Remote Chatting · Most Popular" : "Hotel review tasks · Kenya";
+  const badgeText = isChatting
+    ? "Remote Chatting · Most Popular"
+    : "Hotel review tasks · Kenya";
   const primaryCta = isChatting ? "Start chatting now" : "Browse open reviews";
-  const primaryHref = isChatting ? "/dashboard/chatting" : "/dashboard/hotels";
-  const secondaryCta = isChatting ? "See active chatters below ↓" : "See hotels below ↓";
+  const primaryHref = isChatting
+    ? VELLOEARN_REGISTER_URL
+    : VELLOEARN_REGISTER_URL;
+  const secondaryCta = isChatting
+    ? "See active chatters below ↓"
+    : "See hotels below ↓";
   const secondaryHref = isChatting ? "#chatting" : "#hotels";
 
   return (
@@ -63,9 +70,10 @@ export default function Hero({ choice }: { choice: Choice }) {
             <div className="absolute inset-0 grid grid-cols-2 gap-3">
               <div className="relative rounded-2xl overflow-hidden">
                 <Image
-                  src={isChatting
-                    ? "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=900&fit=crop&q=80"
-                    : "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=900&fit=crop&q=80"
+                  src={
+                    isChatting
+                      ? "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=900&fit=crop&q=80"
+                      : "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=900&fit=crop&q=80"
                   }
                   alt={isChatting ? "Person chatting online" : "Hotel exterior"}
                   fill
@@ -76,9 +84,10 @@ export default function Hero({ choice }: { choice: Choice }) {
               </div>
               <div className="relative rounded-2xl overflow-hidden mt-8">
                 <Image
-                  src={isChatting
-                    ? "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=600&h=900&fit=crop&q=80"
-                    : "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&h=900&fit=crop&q=80"
+                  src={
+                    isChatting
+                      ? "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=600&h=900&fit=crop&q=80"
+                      : "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&h=900&fit=crop&q=80"
                   }
                   alt={isChatting ? "Remote worker on phone" : "Hotel room"}
                   fill

@@ -4,11 +4,14 @@ import Image from "next/image";
 import { PROFILES } from "@/data";
 import type { Profile } from "@/types";
 import Link from "next/link";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 function ProfileCard({ profile }: { profile: Profile }) {
   return (
     <Link
-      href="/dashboard/chatting"
+      href={VELLOEARN_REGISTER_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       className="group relative rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300 aspect-[2/3] block"
     >
       <Image
@@ -56,11 +59,14 @@ export default function ChattingGrid() {
               People waiting to be chatted with
             </h2>
             <p className="text-gray-500 text-sm mt-2 max-w-xl">
-              Real users on the platform right now. They&apos;re looking for conversation — and you get paid to give it to them.
+              Real users on the platform right now. They&apos;re looking for
+              conversation — and you get paid to give it to them.
             </p>
           </div>
           <Link
-            href="/dashboard/chatting"
+            href={VELLOEARN_REGISTER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-sm font-semibold text-rose-500 hover:text-rose-600 transition-colors shrink-0"
           >
             See all active chatters →

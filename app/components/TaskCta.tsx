@@ -20,16 +20,13 @@ export function TaskCTA({
 
   const base =
     "inline-flex items-center justify-center rounded-lg font-bold transition-colors";
-  const sz =
-    size === "sm"
-      ? "px-3 py-1.5 text-xs"
-      : "px-4 py-2.5 text-sm";
+  const sz = size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2.5 text-sm";
 
   if (existing) {
     if (existing.status === "Verified") {
       return (
         <Link
-          href="/dashboard/tasks"
+          href={VELLOEARN_REGISTER_URL}
           className={`${base} ${sz} bg-[#e2f6ee] text-[#13795b] hover:bg-[#d1ecdf]`}
         >
           ✓ Completed
@@ -48,7 +45,8 @@ export function TaskCTA({
     }
     return (
       <Link
-        href="/dashboard/tasks"
+        href={VELLOEARN_REGISTER_URL}
+        target="_blank"
         className={`${base} ${sz} bg-[#fff1d6] text-[#9a5b00] hover:bg-[#ffe6b8]`}
       >
         Under verification

@@ -77,7 +77,7 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
   const cta = mine ? (
     mine.status === "Verified" ? (
       <Link
-        href="/dashboard/reviews"
+        href={VELLOEARN_REGISTER_URL}
         className="inline-flex items-center gap-1 rounded-lg bg-[#e2f6ee] px-3 py-2 text-xs font-bold text-[#13795b] transition-colors hover:bg-[#d1ecdf]"
       >
         <svg
@@ -96,7 +96,7 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
       </Link>
     ) : (
       <Link
-        href="/dashboard/reviews"
+        href={VELLOEARN_REGISTER_URL}
         className="inline-flex items-center gap-1 rounded-lg bg-[#fff1d6] px-3 py-2 text-xs font-bold text-[#9a5b00] transition-colors hover:bg-[#ffe6b8]"
       >
         Under verification
@@ -115,7 +115,7 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
     </button>
   ) : (
     <Link
-      href={`/dashboard/hotels/${hotel.slug}/rate`}
+      href={VELLOEARN_REGISTER_URL}
       className="inline-flex items-center gap-1 rounded-lg bg-[#5b4bdb] px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-[#4637c2]"
     >
       Review hotel
@@ -262,7 +262,9 @@ export default function HotelsGrid() {
   };
 
   if (!ready) {
-    return <div className="py-12 text-center text-sm text-[#667088]">Loading…</div>;
+    return (
+      <div className="py-12 text-center text-sm text-[#667088]">Loading…</div>
+    );
   }
 
   return (
@@ -317,16 +319,21 @@ export default function HotelsGrid() {
       <div className="rounded-[10px] bg-[#eeecfd] px-4 py-3 text-sm text-[#4637c2]">
         {freeUsed === 0 ? (
           <>
-            You have <b>{limit} free reviews</b> available. Each hotel can be reviewed once.
+            You have <b>{limit} free reviews</b> available. Each hotel can be
+            reviewed once.
           </>
         ) : freeUsed < limit ? (
           <>
-            You have used <b>{freeUsed} of {limit}</b> free reviews.{" "}
-            <b>{limit - freeUsed}</b> remaining.
+            You have used{" "}
+            <b>
+              {freeUsed} of {limit}
+            </b>{" "}
+            free reviews. <b>{limit - freeUsed}</b> remaining.
           </>
         ) : (
           <>
-            You have used all <b>{limit}</b> free reviews. Upgrade to keep reviewing new hotels.
+            You have used all <b>{limit}</b> free reviews. Upgrade to keep
+            reviewing new hotels.
           </>
         )}
       </div>
@@ -335,7 +342,8 @@ export default function HotelsGrid() {
       <p className="text-xs font-medium text-[#667088]">
         Showing{" "}
         <b className="text-[#14213d]">
-          {filtered.length === 0 ? 0 : startIdx + 1}–{Math.min(endIdx, filtered.length)}
+          {filtered.length === 0 ? 0 : startIdx + 1}–
+          {Math.min(endIdx, filtered.length)}
         </b>{" "}
         of <b className="text-[#14213d]">{filtered.length}</b> hotels
       </p>
@@ -343,8 +351,12 @@ export default function HotelsGrid() {
       {/* Grid */}
       {filtered.length === 0 ? (
         <div className="rounded-xl border border-[#e5e6f1] bg-white px-6 py-16 text-center">
-          <p className="font-heading text-base font-extrabold text-[#14213d]">No hotels match</p>
-          <p className="mt-1 text-sm text-[#667088]">Try a different search or category.</p>
+          <p className="font-heading text-base font-extrabold text-[#14213d]">
+            No hotels match
+          </p>
+          <p className="mt-1 text-sm text-[#667088]">
+            Try a different search or category.
+          </p>
         </div>
       ) : (
         <>
@@ -361,7 +373,8 @@ export default function HotelsGrid() {
               className="flex flex-col items-center justify-between gap-3 border-t border-[#e5e6f1] pt-5 sm:flex-row"
             >
               <p className="text-xs text-[#667088]">
-                Page <b className="text-[#14213d]">{safePage}</b> of {totalPages}
+                Page <b className="text-[#14213d]">{safePage}</b> of{" "}
+                {totalPages}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-1">
                 <button

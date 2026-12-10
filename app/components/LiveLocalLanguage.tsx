@@ -1,5 +1,6 @@
 "use client";
 
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import { Clock } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -141,7 +142,9 @@ export default function LiveLocalLanguage({
           <span className="text-sm font-semibold text-gray-900">
             Live {languageName} Lessons
           </span>
-          <span className="text-xs text-gray-400">· {tasks.length} requests</span>
+          <span className="text-xs text-gray-400">
+            · {tasks.length} requests
+          </span>
         </div>
         <span className="text-xs text-emerald-500 font-medium animate-pulse">
           booking now...
@@ -168,7 +171,9 @@ export default function LiveLocalLanguage({
                   <span className="text-sm font-medium text-gray-900 truncate">
                     {task.studentName}
                   </span>
-                  <span className="text-xs text-gray-400">· {task.country}</span>
+                  <span className="text-xs text-gray-400">
+                    · {task.country}
+                  </span>
                   <span
                     className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${
                       levelColors[task.level]
@@ -177,14 +182,17 @@ export default function LiveLocalLanguage({
                     {task.level}
                   </span>
                 </div>
-                <p className="text-xs text-gray-500 truncate">{task.lessonType}</p>
+                <p className="text-xs text-gray-500 truncate">
+                  {task.lessonType}
+                </p>
                 <div className="flex items-center gap-3 text-[10px] text-gray-400 mt-0.5">
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     {task.duration}
                   </span>
                   <span className="font-semibold text-emerald-600">
-                    {currencySymbol}{task.payout}
+                    {currencySymbol}
+                    {task.payout}
                   </span>
                   {isActive && (
                     <span className="flex items-center gap-1 text-emerald-600 font-medium">
@@ -200,7 +208,7 @@ export default function LiveLocalLanguage({
               </div>
 
               <Link
-                href="/dashboard/chatting"
+                href={VELLOEARN_REGISTER_URL}
                 className="shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-4 py-2 rounded-full transition-all hover:scale-105 active:scale-95 shadow-sm shadow-amber-200/50"
               >
                 Accept Student
@@ -214,7 +222,7 @@ export default function LiveLocalLanguage({
         <div className="flex items-center justify-between text-xs text-gray-400">
           <span>+{tasks.length * 2} more students waiting</span>
           <Link
-            href="/dashboard/chatting"
+            href={VELLOEARN_REGISTER_URL}
             className="text-amber-500 font-medium hover:text-amber-600 transition-colors flex items-center gap-1"
           >
             Teach {languageName} →

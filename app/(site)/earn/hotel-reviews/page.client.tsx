@@ -26,14 +26,28 @@ function ObjAccordion({ q, a }: { q: string; a: string }) {
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between px-5 py-4 text-left transition-colors hover:bg-gray-50"
       >
-        <span className="font-semibold text-gray-900 text-sm sm:text-base pr-4">{q}</span>
+        <span className="font-semibold text-gray-900 text-sm sm:text-base pr-4">
+          {q}
+        </span>
         <span
           className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 ${
-            open ? "bg-rose-500 text-white rotate-45" : "bg-gray-100 text-gray-500"
+            open
+              ? "bg-rose-500 text-white rotate-45"
+              : "bg-gray-100 text-gray-500"
           }`}
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 4v16m8-8H4"
+            />
           </svg>
         </span>
       </button>
@@ -48,7 +62,10 @@ function ObjAccordion({ q, a }: { q: string; a: string }) {
 
 function StarRating({ count }: { count: number }) {
   return (
-    <span className="text-amber-400 text-xs tracking-tight" aria-label={`${count} stars`}>
+    <span
+      className="text-amber-400 text-xs tracking-tight"
+      aria-label={`${count} stars`}
+    >
       {"★".repeat(count)}
     </span>
   );
@@ -57,7 +74,7 @@ function StarRating({ count }: { count: number }) {
 function HotelCard({ hotel }: { hotel: Hotel }) {
   return (
     <Link
-      href={`/dashboard/hotels/${hotel.slug}/rate`}
+      href={VELLOEARN_REGISTER_URL}
       className="group relative block rounded-xl overflow-hidden bg-gray-100 aspect-[3/4] shadow-sm hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2"
     >
       <Image
@@ -70,8 +87,12 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
       <div className="absolute top-2.5 right-2.5 bg-white text-gray-900 rounded-md px-2 py-1 shadow-sm">
-        <div className="text-[10px] font-medium text-gray-500 leading-none">Earn</div>
-        <div className="text-sm font-bold leading-tight">${hotel.pay.toFixed(2)}</div>
+        <div className="text-[10px] font-medium text-gray-500 leading-none">
+          Earn
+        </div>
+        <div className="text-sm font-bold leading-tight">
+          ${hotel.pay.toFixed(2)}
+        </div>
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 p-3">
@@ -121,7 +142,8 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     payoutMethods: "M-Pesa",
     rateRange: "KES 250–800",
     heroSubText: "Free to join · Instant M-Pesa payouts · No experience needed",
-    hotWaterNote: "Whether you're reviewing a Nairobi boutique hotel or a Diani beach resort.",
+    hotWaterNote:
+      "Whether you're reviewing a Nairobi boutique hotel or a Diani beach resort.",
     payoutRailsDetail:
       "M-Pesa alongside standard bank transfers, converting cleanly into KES with minimal transaction friction",
     legitimacyNote:
@@ -149,9 +171,21 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       },
     ],
     earningsTiers: [
-      { label: "Casual (2–3 reviews/wk)", range: "KES 3,000 – 6,000", note: "/ month" },
-      { label: "Active (8–12 reviews/wk)", range: "KES 9,000 – 18,000", note: "/ month" },
-      { label: "Active + regional travel", range: "KES 20,000 – 40,000+", note: "/ month" },
+      {
+        label: "Casual (2–3 reviews/wk)",
+        range: "KES 3,000 – 6,000",
+        note: "/ month",
+      },
+      {
+        label: "Active (8–12 reviews/wk)",
+        range: "KES 9,000 – 18,000",
+        note: "/ month",
+      },
+      {
+        label: "Active + regional travel",
+        range: "KES 20,000 – 40,000+",
+        note: "/ month",
+      },
     ],
     taskTypes: [
       {
@@ -203,7 +237,8 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     currency: "UGX",
     payoutMethods: "MTN MoMo & Airtel Money",
     rateRange: "UGX 8,000–28,000",
-    heroSubText: "Free to join · Instant Mobile Money payouts · No experience needed",
+    heroSubText:
+      "Free to join · Instant Mobile Money payouts · No experience needed",
     hotWaterNote:
       "From Kampala business hotels to Lake Victoria lodges and safari camps in Murchison Falls.",
     payoutRailsDetail:
@@ -233,9 +268,21 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       },
     ],
     earningsTiers: [
-      { label: "Casual (2–3 reviews/wk)", range: "UGX 100,000 – 200,000", note: "/ month" },
-      { label: "Active (8–12 reviews/wk)", range: "UGX 300,000 – 600,000", note: "/ month" },
-      { label: "Active + regional travel", range: "UGX 700,000 – 1,400,000+", note: "/ month" },
+      {
+        label: "Casual (2–3 reviews/wk)",
+        range: "UGX 100,000 – 200,000",
+        note: "/ month",
+      },
+      {
+        label: "Active (8–12 reviews/wk)",
+        range: "UGX 300,000 – 600,000",
+        note: "/ month",
+      },
+      {
+        label: "Active + regional travel",
+        range: "UGX 700,000 – 1,400,000+",
+        note: "/ month",
+      },
     ],
     taskTypes: [
       {
@@ -287,8 +334,10 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     currency: "GHS",
     payoutMethods: "MTN MoMo & Telecel Cash",
     rateRange: "GHS 30–100",
-    heroSubText: "Free to join · Instant Mobile Money payouts · No experience needed",
-    hotWaterNote: "From Accra boutique hotels to Cape Coast resorts and northern safari camps.",
+    heroSubText:
+      "Free to join · Instant Mobile Money payouts · No experience needed",
+    hotWaterNote:
+      "From Accra boutique hotels to Cape Coast resorts and northern safari camps.",
     payoutRailsDetail:
       "MTN Mobile Money (MoMo) and Telecel Cash (formerly Vodafone Cash) alongside direct local bank routing, translating cleanly into Ghana Cedis (GHS)",
     legitimacyNote:
@@ -316,9 +365,21 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       },
     ],
     earningsTiers: [
-      { label: "Casual (2–3 reviews/wk)", range: "GHS 400 – 800", note: "/ month" },
-      { label: "Active (8–12 reviews/wk)", range: "GHS 1,200 – 2,400", note: "/ month" },
-      { label: "Active + regional travel", range: "GHS 2,800 – 5,500+", note: "/ month" },
+      {
+        label: "Casual (2–3 reviews/wk)",
+        range: "GHS 400 – 800",
+        note: "/ month",
+      },
+      {
+        label: "Active (8–12 reviews/wk)",
+        range: "GHS 1,200 – 2,400",
+        note: "/ month",
+      },
+      {
+        label: "Active + regional travel",
+        range: "GHS 2,800 – 5,500+",
+        note: "/ month",
+      },
     ],
     taskTypes: [
       {
@@ -372,7 +433,9 @@ interface HotelReviewsClientProps {
   countryTarget: "kenya" | "uganda" | "ghana";
 }
 
-export default function HotelReviewsClient({ countryTarget }: HotelReviewsClientProps) {
+export default function HotelReviewsClient({
+  countryTarget,
+}: HotelReviewsClientProps) {
   const geo = GEO_CONTENT[countryTarget];
 
   return (
@@ -387,8 +450,18 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
                 href="/"
                 className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-600 mb-6 sm:mb-8 transition"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 19l-7-7 7-7"
+                  />
                 </svg>
                 Back to VelloEarn
               </Link>
@@ -404,9 +477,9 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
               </h1>
 
               <p className="text-base sm:text-lg text-gray-500 leading-relaxed mb-3 max-w-lg">
-                Real hotels, lodges, and resorts need honest reviews from real people.
-                Pick a task, complete the review, earn {geo.rateRange} per approved
-                submission.
+                Real hotels, lodges, and resorts need honest reviews from real
+                people. Pick a task, complete the review, earn {geo.rateRange}{" "}
+                per approved submission.
               </p>
               <p className="text-sm sm:text-base text-gray-400 mb-8 max-w-lg">
                 {geo.heroSubText} · {geo.payoutMethods}
@@ -414,7 +487,7 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
 
               <div className="flex flex-col sm:flex-row gap-3 mb-10">
                 <Link
-                  href="/dashboard/hotels"
+                  href={VELLOEARN_REGISTER_URL}
                   className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
                 >
                   Browse Open Reviews →
@@ -434,7 +507,9 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
                   { v: "Easy", l: "To join" },
                 ].map((s) => (
                   <div key={s.l}>
-                    <div className="text-lg font-extrabold text-gray-900">{s.v}</div>
+                    <div className="text-lg font-extrabold text-gray-900">
+                      {s.v}
+                    </div>
                     <div className="text-xs text-gray-400 mt-0.5">{s.l}</div>
                   </div>
                 ))}
@@ -447,17 +522,23 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                    <span className="text-sm font-semibold text-gray-900">Open review tasks</span>
-                    <span className="text-xs text-gray-400">· {HOTELS.length} available</span>
+                    <span className="text-sm font-semibold text-gray-900">
+                      Open review tasks
+                    </span>
+                    <span className="text-xs text-gray-400">
+                      · {HOTELS.length} available
+                    </span>
                   </div>
-                  <span className="text-xs text-rose-500 font-medium">New daily</span>
+                  <span className="text-xs text-rose-500 font-medium">
+                    New daily
+                  </span>
                 </div>
 
                 <div className="space-y-2.5 max-h-[420px] overflow-y-auto pr-2">
                   {HOTELS.slice(0, 5).map((hotel) => (
                     <Link
                       key={hotel.slug}
-                      href={`/dashboard/hotels/${hotel.slug}/rate`}
+                      href={VELLOEARN_REGISTER_URL}
                       className="flex items-center gap-3 bg-gray-50 hover:bg-rose-50 border border-gray-100 hover:border-rose-200 rounded-xl p-3 transition-all group"
                     >
                       <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-gray-200">
@@ -486,16 +567,20 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
                         <div className="text-sm font-bold text-emerald-600">
                           ${hotel.pay.toFixed(2)}
                         </div>
-                        <div className="text-[10px] text-gray-400">per review</div>
+                        <div className="text-[10px] text-gray-400">
+                          per review
+                        </div>
                       </div>
                     </Link>
                   ))}
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                  <span className="text-gray-400">+{HOTELS.length - 5} more tasks</span>
+                  <span className="text-gray-400">
+                    +{HOTELS.length - 5} more tasks
+                  </span>
                   <Link
-                    href="/dashboard/hotels"
+                    href={VELLOEARN_REGISTER_URL}
                     className="text-rose-500 font-medium hover:text-rose-600 transition-colors"
                   >
                     See all →
@@ -518,8 +603,8 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
               Three types of review tasks. One entry point.
             </h2>
             <p className="text-gray-500 max-w-lg mx-auto">
-              Pick the review format that fits your time and travel. All three pay, just at
-              different rates.
+              Pick the review format that fits your time and travel. All three
+              pay, just at different rates.
             </p>
           </div>
 
@@ -530,8 +615,12 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
                 className="bg-gray-50 rounded-2xl p-6 border border-gray-100 transition-transform hover:-translate-y-1"
               >
                 <div className="text-2xl mb-3">{t.icon}</div>
-                <h3 className="font-bold text-gray-900 text-base mb-2">{t.title}</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">{t.body}</p>
+                <h3 className="font-bold text-gray-900 text-base mb-2">
+                  {t.title}
+                </h3>
+                <p className="text-sm text-gray-500 leading-relaxed">
+                  {t.body}
+                </p>
               </div>
             ))}
           </div>
@@ -539,11 +628,13 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
           <div className="bg-rose-50 border border-rose-100 rounded-2xl p-6 flex gap-4 items-start">
             <span className="text-2xl shrink-0">📍</span>
             <div>
-              <p className="font-bold text-gray-900 mb-1">You don&apos;t need a laptop or office</p>
+              <p className="font-bold text-gray-900 mb-1">
+                You don&apos;t need a laptop or office
+              </p>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Everything runs on your phone. {geo.hotWaterNote} Whether you do a text-only
-                task from home or a photo review during travel, it all works from a mobile
-                browser.
+                Everything runs on your phone. {geo.hotWaterNote} Whether you do
+                a text-only task from home or a photo review during travel, it
+                all works from a mobile browser.
               </p>
             </div>
           </div>
@@ -551,7 +642,10 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
       </section>
 
       {/* ── 3. OPEN HOTELS GRID ─────────────────────────────────────────── */}
-      <section id="hotels" className="py-16 sm:py-20 bg-white border-t border-gray-100">
+      <section
+        id="hotels"
+        className="py-16 sm:py-20 bg-white border-t border-gray-100"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
@@ -562,12 +656,15 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
                 Hotels waiting to be reviewed
               </h2>
               <p className="text-gray-500 text-sm mt-2 max-w-xl">
-                Each property needs a real review from a real reviewer. Pick one, submit your
-                findings, get paid to {geo.payoutMethods}.
+                Each property needs a real review from a real reviewer. Pick
+                one, submit your findings, get paid to {geo.payoutMethods}.
               </p>
             </div>
             <div className="text-sm text-gray-500 shrink-0">
-              <span className="font-semibold text-gray-900">{HOTELS.length}</span> open tasks
+              <span className="font-semibold text-gray-900">
+                {HOTELS.length}
+              </span>{" "}
+              open tasks
             </div>
           </div>
 
@@ -580,7 +677,7 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
             <p>Payouts are per completed review. Tasks refresh daily.</p>
             <Link
-              href="/dashboard/hotels"
+              href={VELLOEARN_REGISTER_URL}
               className="font-semibold text-rose-500 hover:text-rose-600 transition-colors"
             >
               See all open tasks →
@@ -602,15 +699,22 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
           </div>
           <div className="space-y-4">
             {geo.howItWorks.map((step) => (
-              <div key={step.title} className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-                <h3 className="font-bold text-gray-900 text-base mb-2">{step.title}</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">{step.body}</p>
+              <div
+                key={step.title}
+                className="bg-gray-50 rounded-2xl p-6 border border-gray-100"
+              >
+                <h3 className="font-bold text-gray-900 text-base mb-2">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-gray-500 leading-relaxed">
+                  {step.body}
+                </p>
               </div>
             ))}
           </div>
           <div className="mt-10 text-center">
             <Link
-              href="/dashboard/hotels"
+              href={VELLOEARN_REGISTER_URL}
               className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-10 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95"
             >
               Start Reviewing →
@@ -623,35 +727,41 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
       <section className="py-16 bg-white border-t border-gray-100">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-left">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-6">
-            Why Global Travel Platforms Hire Remote Hotel Reviewers in {geo.countryName}
+            Why Global Travel Platforms Hire Remote Hotel Reviewers in{" "}
+            {geo.countryName}
           </h2>
           <p className="text-gray-600 leading-relaxed mb-4">
-            Travel research and hospitality intelligence companies — the platforms that feed
-            data into booking sites, review aggregators, and tourism boards — can&apos;t verify
-            thousands of properties on their own. They rely on local reviewers who can visit
-            a property, take real photos, describe what they actually saw, and submit a
+            Travel research and hospitality intelligence companies — the
+            platforms that feed data into booking sites, review aggregators, and
+            tourism boards — can&apos;t verify thousands of properties on their
+            own. They rely on local reviewers who can visit a property, take
+            real photos, describe what they actually saw, and submit a
             structured review that gets scored against quality guidelines.
           </p>
           <p className="text-gray-600 leading-relaxed mb-8">
-            VelloEarn is the onramp to those tasks. Instead of applying to a dozen global
-            review platforms individually, you browse one queue of open hotel tasks with clear
-            payouts and submit through one interface. Approved reviews trigger payment
-            directly to your local wallet.
+            VelloEarn is the onramp to those tasks. Instead of applying to a
+            dozen global review platforms individually, you browse one queue of
+            open hotel tasks with clear payouts and submit through one
+            interface. Approved reviews trigger payment directly to your local
+            wallet.
           </p>
 
           <h3 className="text-xl font-bold text-gray-900 mb-3">
             Does Hotel Review Work in {geo.countryName}?
           </h3>
-          <p className="text-gray-600 leading-relaxed mb-8">{geo.legitimacyNote}</p>
+          <p className="text-gray-600 leading-relaxed mb-8">
+            {geo.legitimacyNote}
+          </p>
 
           <h3 className="text-xl font-bold text-gray-900 mb-3">
             How Payouts Actually Work
           </h3>
           <p className="text-gray-600 leading-relaxed">
-            Every review is scored against a quality checklist before it&apos;s approved. Approved
-            tasks hit your balance instantly, and withdrawals route through{" "}
-            {geo.payoutRailsDetail}. There&apos;s no monthly payroll cycle and no minimum
-            withdrawal threshold — the money is yours the moment the task clears.
+            Every review is scored against a quality checklist before it&apos;s
+            approved. Approved tasks hit your balance instantly, and withdrawals
+            route through {geo.payoutRailsDetail}. There&apos;s no monthly
+            payroll cycle and no minimum withdrawal threshold — the money is
+            yours the moment the task clears.
           </p>
         </div>
       </section>
@@ -663,8 +773,8 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
             Monthly earnings overview ({geo.currency})
           </h2>
           <p className="text-gray-500 mb-8 max-w-xl mx-auto">
-            Based on actual reviewer output. What you make depends on how many reviews you
-            claim and complete each week.
+            Based on actual reviewer output. What you make depends on how many
+            reviews you claim and complete each week.
           </p>
           <div className="grid sm:grid-cols-3 gap-4">
             {geo.earningsTiers.map((tier, i) => (
@@ -684,7 +794,9 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
                   {tier.label}
                 </p>
                 <p className="text-2xl font-extrabold mb-1">{tier.range}</p>
-                <p className={`text-xs ${i === 2 ? "text-rose-200" : "text-gray-400"}`}>
+                <p
+                  className={`text-xs ${i === 2 ? "text-rose-200" : "text-gray-400"}`}
+                >
                   {tier.note}
                 </p>
               </div>
@@ -766,7 +878,9 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
                 <h3 className="font-bold text-gray-900 text-sm mb-1 group-hover:text-rose-600 transition-colors">
                   {m.title}
                 </h3>
-                <p className="text-xs text-gray-500 leading-relaxed">{m.desc}</p>
+                <p className="text-xs text-gray-500 leading-relaxed">
+                  {m.desc}
+                </p>
               </Link>
             ))}
           </div>
@@ -780,10 +894,11 @@ export default function HotelReviewsClient({ countryTarget }: HotelReviewsClient
             Start your first review this week.
           </h2>
           <p className="text-rose-100 text-sm mb-6">
-            Free to join · Instant {geo.payoutMethods} payouts · No experience needed
+            Free to join · Instant {geo.payoutMethods} payouts · No experience
+            needed
           </p>
           <Link
-            href="/dashboard/hotels"
+            href={VELLOEARN_REGISTER_URL}
             className="inline-block bg-white text-rose-600 font-bold px-10 py-4 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all duration-150"
           >
             Start Reviewing →

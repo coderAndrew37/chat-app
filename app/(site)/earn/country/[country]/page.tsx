@@ -19,6 +19,7 @@ import { notFound } from "next/navigation";
 import Script from "next/script";
 import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
 import LiveForeignersOnline from "@/app/components/LiveForeignersOnline";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 interface PageProps {
   params: Promise<{ country: string }>;
@@ -43,14 +44,8 @@ export async function generateMetadata({
 }
 
 function getMarketFAQs(market: Market) {
-  const {
-    country,
-    demonym,
-    payment,
-    avgEarning,
-    topEarning,
-    mobileOperator,
-  } = market;
+  const { country, demonym, payment, avgEarning, topEarning, mobileOperator } =
+    market;
 
   return [
     {
@@ -112,7 +107,10 @@ export default async function CountryPage({ params }: PageProps) {
   const schemas = [
     breadcrumbSchema([
       { name: "Home", href: "/" },
-      { name: `Vetted Online Jobs in ${country}`, href: `/earn/country/${slug}` },
+      {
+        name: `Vetted Online Jobs in ${country}`,
+        href: `/earn/country/${slug}`,
+      },
     ]),
     faqSchema(faqs),
     jobPostingSchema({
@@ -126,8 +124,10 @@ export default async function CountryPage({ params }: PageProps) {
     }),
   ];
 
-  const chatImage = "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&h=600&fit=crop&crop=face&auto=format";
-  const aiImage = "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&h=600&fit=crop&auto=format";
+  const chatImage =
+    "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&h=600&fit=crop&crop=face&auto=format";
+  const aiImage =
+    "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&h=600&fit=crop&auto=format";
 
   return (
     <>
@@ -146,7 +146,11 @@ export default async function CountryPage({ params }: PageProps) {
           className="bg-white border-b border-gray-100 px-4 py-2 text-xs text-gray-400"
         >
           <ol className="flex items-center gap-1 max-w-6xl mx-auto">
-            <li><Link href="/" className="hover:text-rose-500">Home</Link></li>
+            <li>
+              <Link href="/" className="hover:text-rose-500">
+                Home
+              </Link>
+            </li>
             <li>/</li>
             <li className="text-gray-600">Earn Online in {country}</li>
           </ol>
@@ -157,7 +161,6 @@ export default async function CountryPage({ params }: PageProps) {
 
           <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-
               <div>
                 <div className="inline-flex items-center gap-2 bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1.5 rounded-full mb-4 uppercase tracking-wider">
                   🔥 #1 Earning Method in {country}
@@ -169,33 +172,46 @@ export default async function CountryPage({ params }: PageProps) {
                 </h1>
 
                 <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-4 max-w-lg">
-                  No experience? No problem. Thousands of {demonym} are already earning by
-                  completing remote tasks. One-time registration fee to join.
+                  No experience? No problem. Thousands of {demonym} are already
+                  earning by completing remote tasks. One-time registration fee
+                  to join.
                   {payment} payouts daily.
                 </p>
 
                 <div className="flex flex-wrap gap-6 mb-6">
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">61K+</div>
+                    <div className="text-2xl font-extrabold text-gray-900">
+                      61K+
+                    </div>
                     <div className="text-xs text-gray-400">Active earners</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">{topEarning}</div>
-                    <div className="text-xs text-gray-400">Top earner this month</div>
+                    <div className="text-2xl font-extrabold text-gray-900">
+                      {topEarning}
+                    </div>
+                    <div className="text-xs text-gray-400">
+                      Top earner this month
+                    </div>
                   </div>
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">One-time fee</div>
+                    <div className="text-2xl font-extrabold text-gray-900">
+                      One-time fee
+                    </div>
                     <div className="text-xs text-gray-400">To join</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">30 min</div>
-                    <div className="text-xs text-gray-400">{payment} payout</div>
+                    <div className="text-2xl font-extrabold text-gray-900">
+                      30 min
+                    </div>
+                    <div className="text-xs text-gray-400">
+                      {payment} payout
+                    </div>
                   </div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link
-                    href="/dashboard"
+                    href={VELLOEARN_REGISTER_URL}
                     className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
                   >
                     Start Earning Now →
@@ -225,8 +241,12 @@ export default async function CountryPage({ params }: PageProps) {
                     className="object-cover"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                    <p className="text-white font-bold text-sm">💬 Chat with foreigners</p>
-                    <p className="text-white/70 text-xs">Earn from every conversation</p>
+                    <p className="text-white font-bold text-sm">
+                      💬 Chat with foreigners
+                    </p>
+                    <p className="text-white/70 text-xs">
+                      Earn from every conversation
+                    </p>
                   </div>
                 </div>
                 <div className="relative rounded-2xl overflow-hidden h-40 shadow-xl">
@@ -238,18 +258,21 @@ export default async function CountryPage({ params }: PageProps) {
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
                     <p className="text-white font-bold text-xs">🤖 Train AI</p>
-                    <p className="text-white/60 text-[10px]">Flexible micro-tasks</p>
+                    <p className="text-white/60 text-[10px]">
+                      Flexible micro-tasks
+                    </p>
                   </div>
                 </div>
                 <div className="relative rounded-2xl overflow-hidden h-40 bg-rose-500 flex items-center justify-center shadow-xl">
                   <div className="text-center text-white p-4">
                     <div className="text-3xl font-extrabold">61K+</div>
                     <div className="text-sm text-rose-100">Active earners</div>
-                    <div className="text-xs text-rose-200 mt-1">Join them today</div>
+                    <div className="text-xs text-rose-200 mt-1">
+                      Join them today
+                    </div>
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
         </section>
@@ -261,7 +284,9 @@ export default async function CountryPage({ params }: PageProps) {
         <section id="how-it-works" className="py-16 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="text-center mb-12">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">Ways to earn</span>
+              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+                Ways to earn
+              </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
                 The 4 biggest earners in {country}
               </h2>
@@ -272,7 +297,10 @@ export default async function CountryPage({ params }: PageProps) {
 
             <div className="grid sm:grid-cols-2 gap-6">
               {liveTracks.map((job) => (
-                <div key={job.slug} className="bg-gray-50 rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                <div
+                  key={job.slug}
+                  className="bg-gray-50 rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm relative overflow-hidden flex flex-col justify-between"
+                >
                   <div className="relative">
                     <div className="flex items-center gap-3 mb-4">
                       <span className="text-4xl">{job.icon}</span>
@@ -280,12 +308,16 @@ export default async function CountryPage({ params }: PageProps) {
                         {job.badge}
                       </span>
                     </div>
-                    <h3 className="text-xl font-extrabold text-gray-900 mb-2">{job.title}</h3>
-                    <p className="text-sm text-gray-600 mb-6">{job.description}</p>
+                    <h3 className="text-xl font-extrabold text-gray-900 mb-2">
+                      {job.title}
+                    </h3>
+                    <p className="text-sm text-gray-600 mb-6">
+                      {job.description}
+                    </p>
                   </div>
-                  
+
                   <Link
-                    href={job.dashboardRoute || "/dashboard"}
+                    href={job.dashboardRoute || VELLOEARN_REGISTER_URL}
                     className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3 rounded-full transition-all hover:scale-105 text-sm w-full text-center"
                   >
                     Start {job.shortTitle} →
@@ -299,7 +331,9 @@ export default async function CountryPage({ params }: PageProps) {
         <section className="py-16 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <div className="text-center mb-12">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">3 simple steps</span>
+              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+                3 simple steps
+              </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
                 Start earning today — it&apos;s that easy
               </h2>
@@ -307,16 +341,37 @@ export default async function CountryPage({ params }: PageProps) {
 
             <div className="grid md:grid-cols-3 gap-6">
               {[
-                { icon: "📝", title: "Sign up", description: "Create your account in 2 minutes. No fees, no CV, no interview." },
-                { icon: "💬", title: "Start earning", description: "Choose a track, complete tasks, and watch your balance grow." },
-                { icon: "💸", title: `Withdraw to ${payment}`, description: `Your earnings accumulate instantly. Withdraw to ${payment} anytime.` },
+                {
+                  icon: "📝",
+                  title: "Sign up",
+                  description:
+                    "Create your account in 2 minutes. No fees, no CV, no interview.",
+                },
+                {
+                  icon: "💬",
+                  title: "Start earning",
+                  description:
+                    "Choose a track, complete tasks, and watch your balance grow.",
+                },
+                {
+                  icon: "💸",
+                  title: `Withdraw to ${payment}`,
+                  description: `Your earnings accumulate instantly. Withdraw to ${payment} anytime.`,
+                },
               ].map((step, i) => (
-                <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100 text-center shadow-sm hover:shadow-md transition-shadow">
+                <div
+                  key={i}
+                  className="bg-white rounded-2xl p-6 border border-gray-100 text-center shadow-sm hover:shadow-md transition-shadow"
+                >
                   <div className="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="text-3xl">{step.icon}</span>
                   </div>
-                  <div className="text-sm font-mono text-rose-500 mb-1">Step {i + 1}</div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-2">{step.title}</h3>
+                  <div className="text-sm font-mono text-rose-500 mb-1">
+                    Step {i + 1}
+                  </div>
+                  <h3 className="font-bold text-gray-900 text-lg mb-2">
+                    {step.title}
+                  </h3>
                   <p className="text-sm text-gray-500">{step.description}</p>
                 </div>
               ))}
@@ -343,12 +398,18 @@ export default async function CountryPage({ params }: PageProps) {
                     <span className="text-2xl shrink-0">{job.icon}</span>
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-bold text-gray-900 text-sm">{job.title}</h3>
+                        <h3 className="font-bold text-gray-900 text-sm">
+                          {job.title}
+                        </h3>
                         <span className="text-[10px] bg-rose-100 text-rose-600 font-semibold px-2 py-0.5 rounded-full">
-                          {job.status === "coming-soon" ? "Waitlist" : job.badge}
+                          {job.status === "coming-soon"
+                            ? "Waitlist"
+                            : job.badge}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-500 leading-relaxed">{job.tagline}</p>
+                      <p className="text-xs text-gray-500 leading-relaxed">
+                        {job.tagline}
+                      </p>
                       <p className="text-xs text-rose-500 font-medium mt-2 group-hover:underline">
                         Learn more →
                       </p>
@@ -366,7 +427,8 @@ export default async function CountryPage({ params }: PageProps) {
               Available across all of {country}
             </h2>
             <p className="text-gray-500 text-center text-sm mb-8">
-              Work from home in any city. All you need is a smartphone and {payment}.
+              Work from home in any city. All you need is a smartphone and{" "}
+              {payment}.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               {cities.map((city) => (
@@ -389,17 +451,48 @@ export default async function CountryPage({ params }: PageProps) {
             </h2>
             <div className="grid sm:grid-cols-3 gap-5">
               {[
-                { icon: "✅", title: "Easy to join", body: "One-time registration fee. No monthly subscriptions. No hidden charges. Ever." },
-                { icon: "📱", title: "Work from your phone", body: "Everything is designed for smartphone use. No laptop required." },
-                { icon: "💸", title: `Instant ${payment} payouts`, body: `Earnings go straight to your ${payment} number. Most withdrawals complete in under 30 minutes.` },
-                { icon: "🌍", title: "Chat with real people", body: "Real conversations with people from USA, UK, Europe who are lonely and looking for connection." },
-                { icon: "🤖", title: "Train AI from home", body: "Rate AI responses, label data, and help train the world's most advanced AI models." },
-                { icon: "🏆", title: "Thriving Community", body: `Join a thriving community of {demonym} earning money online. You're not alone.` },
+                {
+                  icon: "✅",
+                  title: "Easy to join",
+                  body: "One-time registration fee. No monthly subscriptions. No hidden charges. Ever.",
+                },
+                {
+                  icon: "📱",
+                  title: "Work from your phone",
+                  body: "Everything is designed for smartphone use. No laptop required.",
+                },
+                {
+                  icon: "💸",
+                  title: `Instant ${payment} payouts`,
+                  body: `Earnings go straight to your ${payment} number. Most withdrawals complete in under 30 minutes.`,
+                },
+                {
+                  icon: "🌍",
+                  title: "Chat with real people",
+                  body: "Real conversations with people from USA, UK, Europe who are lonely and looking for connection.",
+                },
+                {
+                  icon: "🤖",
+                  title: "Train AI from home",
+                  body: "Rate AI responses, label data, and help train the world's most advanced AI models.",
+                },
+                {
+                  icon: "🏆",
+                  title: "Thriving Community",
+                  body: `Join a thriving community of {demonym} earning money online. You're not alone.`,
+                },
               ].map((card) => (
-                <div key={card.title} className="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover:border-rose-200 transition-colors">
+                <div
+                  key={card.title}
+                  className="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover:border-rose-200 transition-colors"
+                >
                   <div className="text-2xl mb-2">{card.icon}</div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1">{card.title}</h3>
-                  <p className="text-xs text-gray-500 leading-relaxed">{card.body}</p>
+                  <h3 className="font-bold text-gray-900 text-sm mb-1">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">
+                    {card.body}
+                  </p>
                 </div>
               ))}
             </div>
@@ -413,11 +506,16 @@ export default async function CountryPage({ params }: PageProps) {
             </h2>
             <div className="space-y-4">
               {faqs.map((faq, i) => (
-                <div key={i} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md transition-shadow">
+                <div
+                  key={i}
+                  className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md transition-shadow"
+                >
                   <h3 className="font-semibold text-gray-900 text-sm sm:text-base mb-2">
                     {faq.question}
                   </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{faq.answer}</p>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    {faq.answer}
+                  </p>
                 </div>
               ))}
             </div>
@@ -440,8 +538,8 @@ export default async function CountryPage({ params }: PageProps) {
             </h2>
 
             <p className="text-rose-100 text-lg mb-8 max-w-xl mx-auto">
-              One-time registration fee. No experience needed.
-              No ongoing fees. Start earning immediately.
+              One-time registration fee. No experience needed. No ongoing fees.
+              Start earning immediately.
             </p>
 
             <div className="flex flex-wrap justify-center gap-6 mb-8 text-white/80 text-sm">
@@ -452,7 +550,7 @@ export default async function CountryPage({ params }: PageProps) {
             </div>
 
             <Link
-              href="/dashboard"
+              href={VELLOEARN_REGISTER_URL}
               className="inline-block bg-white text-rose-500 hover:bg-rose-50 font-extrabold text-xl px-12 py-5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all"
             >
               Start Earning Now →

@@ -1,37 +1,37 @@
-import { whatsappNumber } from "@/lib/constants";
+import { VELLOEARN_REGISTER_URL, whatsappNumber } from "@/lib/constants";
 import Link from "next/link";
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
 const TRACKS = [
-  { label: "Remote Chatting",    href: "/earn/chatting" },
+  { label: "Remote Chatting", href: "/earn/chatting" },
   { label: "Surveys & Research", href: "/earn/surveys" },
-  { label: "AI Training",        href: "/earn/ai-training" },
-  { label: "Academic Writing",   href: "/earn/academic-writing" },
-  { label: "Teach Kiswahili",    href: "/earn/swahili-teaching" },
-  { label: "Forex Trading",      href: "/earn/forex" },
-  { label: "All Tracks",         href: "/earn" },
+  { label: "AI Training", href: "/earn/ai-training" },
+  { label: "Academic Writing", href: "/earn/academic-writing" },
+  { label: "Teach Kiswahili", href: "/earn/swahili-teaching" },
+  { label: "Forex Trading", href: "/earn/forex" },
+  { label: "All Tracks", href: "/earn" },
 ];
 
 const REGIONAL = [
-  { label: "AI Training Uganda",  href: "/earn/ai-training?country=uganda" },
-  { label: "AI Training Ghana",   href: "/earn/ai-training?country=ghana" },
+  { label: "AI Training Uganda", href: "/earn/ai-training?country=uganda" },
+  { label: "AI Training Ghana", href: "/earn/ai-training?country=ghana" },
   { label: "Paid Surveys Uganda", href: "/earn/surveys?geo=uganda" },
-  { label: "Paid Surveys Ghana",  href: "/earn/surveys?geo=ghana" },
-  { label: "Forex Trading Uganda",href: "/earn/forex?geo=uganda" },
+  { label: "Paid Surveys Ghana", href: "/earn/surveys?geo=ghana" },
+  { label: "Forex Trading Uganda", href: "/earn/forex?geo=uganda" },
   { label: "Forex Trading Ghana", href: "/earn/forex?geo=ghana" },
 ];
 
 const COMPANY = [
-  { label: "How It Works",  href: "/dashboard" },
-  { label: "Testimonials",  href: "/#testimonials" },
-  { label: "Apply Now",     href: "/dashboard" },
+  { label: "How It Works", href: VELLOEARN_REGISTER_URL },
+  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Apply Now", href: VELLOEARN_REGISTER_URL },
 ];
 
 const LEGAL = [
-  { label: "Privacy Policy",    href: "/privacy" },
-  { label: "Terms of Service",  href: "/terms" },
-  { label: "Cookie Policy",     href: "/cookies" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Cookie Policy", href: "/cookies" },
 ];
 
 const SOCIALS = [
@@ -100,17 +100,17 @@ export default function Footer() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-
         {/* ── Main grid ── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-10 mb-14">
-
           {/* Brand column — spans 2 on large */}
           <div className="lg:col-span-2">
             {/* Wordmark */}
             <div className="flex items-center gap-2 mb-5">
               <div
                 className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-extrabold"
-                style={{ background: "linear-gradient(135deg, #f43f5e, #fb923c)" }}
+                style={{
+                  background: "linear-gradient(135deg, #f43f5e, #fb923c)",
+                }}
               >
                 V
               </div>
@@ -119,22 +119,28 @@ export default function Footer() {
               </span>
             </div>
 
-            <p className="text-sm leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.4)" }}>
-              Kenya&apos;s remote earning platform. Get paid to chat, complete surveys,
-              train AI models, write, and trade forex — all from your phone.
-              M-Pesa payouts, zero upfront cost.
+            <p
+              className="text-sm leading-relaxed mb-6"
+              style={{ color: "rgba(255,255,255,0.4)" }}
+            >
+              Kenya&apos;s remote earning platform. Get paid to chat, complete
+              surveys, train AI models, write, and trade forex — all from your
+              phone. M-Pesa payouts, zero upfront cost.
             </p>
 
             {/* Stats row */}
             <div className="flex gap-6 mb-7">
               {[
-                { v: "6 tracks",    l: "Ways to earn" },
-                { v: "M-Pesa",      l: "Instant payouts" },
-                { v: "KES 500+",    l: "Min withdrawal" },
+                { v: "6 tracks", l: "Ways to earn" },
+                { v: "M-Pesa", l: "Instant payouts" },
+                { v: "KES 500+", l: "Min withdrawal" },
               ].map((s) => (
                 <div key={s.l}>
                   <div className="text-sm font-extrabold text-white">{s.v}</div>
-                  <div className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.3)" }}>
+                  <div
+                    className="text-xs mt-0.5"
+                    style={{ color: "rgba(255,255,255,0.3)" }}
+                  >
                     {s.l}
                   </div>
                 </div>
@@ -146,7 +152,9 @@ export default function Footer() {
               {SOCIALS.map((s) => (
                 <a
                   key={s.label}
-                  href={whatsappNumber ? `https://wa.me/${whatsappNumber}` : s.href}
+                  href={
+                    whatsappNumber ? `https://wa.me/${whatsappNumber}` : s.href
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
@@ -157,14 +165,20 @@ export default function Footer() {
                     color: "rgba(255,255,255,0.5)",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.background = "rgba(244,63,94,0.15)";
-                    (e.currentTarget as HTMLAnchorElement).style.color = "#f43f5e";
-                    (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(244,63,94,0.3)";
+                    (e.currentTarget as HTMLAnchorElement).style.background =
+                      "rgba(244,63,94,0.15)";
+                    (e.currentTarget as HTMLAnchorElement).style.color =
+                      "#f43f5e";
+                    (e.currentTarget as HTMLAnchorElement).style.borderColor =
+                      "rgba(244,63,94,0.3)";
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.06)";
-                    (e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.5)";
-                    (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.08)";
+                    (e.currentTarget as HTMLAnchorElement).style.background =
+                      "rgba(255,255,255,0.06)";
+                    (e.currentTarget as HTMLAnchorElement).style.color =
+                      "rgba(255,255,255,0.5)";
+                    (e.currentTarget as HTMLAnchorElement).style.borderColor =
+                      "rgba(255,255,255,0.08)";
                   }}
                 >
                   {s.icon}
@@ -189,10 +203,12 @@ export default function Footer() {
                     className="text-sm transition-colors"
                     style={{ color: "rgba(255,255,255,0.5)" }}
                     onMouseEnter={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.color = "#f43f5e")
+                      ((e.currentTarget as HTMLAnchorElement).style.color =
+                        "#f43f5e")
                     }
                     onMouseLeave={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.5)")
+                      ((e.currentTarget as HTMLAnchorElement).style.color =
+                        "rgba(255,255,255,0.5)")
                     }
                   >
                     {link.label}
@@ -218,10 +234,12 @@ export default function Footer() {
                     className="text-sm transition-colors"
                     style={{ color: "rgba(255,255,255,0.5)" }}
                     onMouseEnter={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.color = "#f43f5e")
+                      ((e.currentTarget as HTMLAnchorElement).style.color =
+                        "#f43f5e")
                     }
                     onMouseLeave={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.5)")
+                      ((e.currentTarget as HTMLAnchorElement).style.color =
+                        "rgba(255,255,255,0.5)")
                     }
                   >
                     {link.label}
@@ -247,10 +265,12 @@ export default function Footer() {
                     className="text-sm transition-colors"
                     style={{ color: "rgba(255,255,255,0.5)" }}
                     onMouseEnter={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.color = "#f43f5e")
+                      ((e.currentTarget as HTMLAnchorElement).style.color =
+                        "#f43f5e")
                     }
                     onMouseLeave={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.5)")
+                      ((e.currentTarget as HTMLAnchorElement).style.color =
+                        "rgba(255,255,255,0.5)")
                     }
                   >
                     {link.label}
@@ -276,10 +296,12 @@ export default function Footer() {
                     className="text-sm transition-colors"
                     style={{ color: "rgba(255,255,255,0.5)" }}
                     onMouseEnter={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.color = "#f43f5e")
+                      ((e.currentTarget as HTMLAnchorElement).style.color =
+                        "#f43f5e")
                     }
                     onMouseLeave={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.color = "rgba(255,255,255,0.5)")
+                      ((e.currentTarget as HTMLAnchorElement).style.color =
+                        "rgba(255,255,255,0.5)")
                     }
                   >
                     {link.label}
@@ -296,7 +318,8 @@ export default function Footer() {
           style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
         >
           <p className="text-xs" style={{ color: "rgba(255,255,255,0.25)" }}>
-            © {new Date().getFullYear()} VelloEarn. All rights reserved. Nairobi, Kenya.
+            © {new Date().getFullYear()} VelloEarn. All rights reserved.
+            Nairobi, Kenya.
           </p>
           <p className="text-xs" style={{ color: "rgba(255,255,255,0.18)" }}>
             Earnings vary. Results depend on effort, track, and consistency.

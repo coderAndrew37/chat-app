@@ -6,13 +6,16 @@ import type { Profile } from "@/types";
 import LiveForeignersOnline from "./LiveForeignersOnline";
 
 import Link from "next/link";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 // Individual card — lock icon overlay, no "Chat Now" button
 // This is social proof / platform preview, not a browse UI
 function ProfileCard({ profile }: { profile: Profile }) {
   return (
     <Link
-      href="/dashboard/chatting"
+      href={VELLOEARN_REGISTER_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       className="group relative rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 aspect-[2/3] block"
     >
       <Image
@@ -38,11 +41,23 @@ function ProfileCard({ profile }: { profile: Profile }) {
       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
         <div className="text-center">
           <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2 backdrop-blur-sm">
-            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            <svg
+              className="w-5 h-5 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+              />
             </svg>
           </div>
-          <span className="text-white text-xs font-semibold">Apply to unlock</span>
+          <span className="text-white text-xs font-semibold">
+            Apply to unlock
+          </span>
         </div>
       </div>
 
@@ -65,7 +80,6 @@ export default function ProfilesGrid({ onApplyClick }: ProfilesGridProps) {
   return (
     <section id="waiting" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
         {/* Section header */}
         <div className="text-center mb-12">
           <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
@@ -88,10 +102,7 @@ export default function ProfilesGrid({ onApplyClick }: ProfilesGridProps) {
         {/* Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
           {PROFILES.map((profile) => (
-            <ProfileCard
-              key={profile.id}
-              profile={profile}
-            />
+            <ProfileCard key={profile.id} profile={profile} />
           ))}
         </div>
 
@@ -99,10 +110,15 @@ export default function ProfilesGrid({ onApplyClick }: ProfilesGridProps) {
         <div className="mt-6 relative">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 blur-sm pointer-events-none select-none opacity-40">
             {PROFILES.slice(0, 6).map((profile) => (
-              <div key={`blur-${profile.id}`} className="aspect-[2/3] rounded-2xl bg-gray-200 overflow-hidden relative">
+              <div
+                key={`blur-${profile.id}`}
+                className="aspect-[2/3] rounded-2xl bg-gray-200 overflow-hidden relative"
+              >
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <div className="absolute bottom-3 left-3">
-                  <div className="text-white font-bold text-sm">{profile.name}</div>
+                  <div className="text-white font-bold text-sm">
+                    {profile.name}
+                  </div>
                 </div>
               </div>
             ))}
@@ -117,7 +133,9 @@ export default function ProfilesGrid({ onApplyClick }: ProfilesGridProps) {
                 Apply to unlock access and start earning
               </p>
               <Link
-                href="/dashboard/chatting"
+                href={VELLOEARN_REGISTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="bg-rose-500 hover:bg-rose-600 text-white font-bold px-7 py-3 rounded-full shadow-md shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-sm inline-block"
               >
                 Apply to Join the Team
@@ -137,7 +155,9 @@ export default function ProfilesGrid({ onApplyClick }: ProfilesGridProps) {
             <div key={label} className="flex items-center gap-3">
               <span className="text-2xl">{icon}</span>
               <div>
-                <div className="text-sm font-semibold text-gray-800">{label}</div>
+                <div className="text-sm font-semibold text-gray-800">
+                  {label}
+                </div>
                 <div className="text-xs text-gray-400">{sub}</div>
               </div>
             </div>

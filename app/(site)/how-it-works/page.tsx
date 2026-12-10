@@ -1,4 +1,5 @@
 import { BASE_URL } from "@/lib/config";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import {
   Award,
   Bot,
@@ -98,7 +99,7 @@ const TRACKS: Track[] = [
     description:
       "Review hotels across Kenya. Rate five areas, write what you know. Verified in about a minute.",
     earning: "KES 250–800 per review",
-    href: "/dashboard/hotels",
+    href: VELLOEARN_REGISTER_URL,
     accentBg: "bg-rose-50",
     accentText: "text-rose-600",
     accentBorder: "hover:border-rose-300",
@@ -110,7 +111,7 @@ const TRACKS: Track[] = [
     description:
       "Real conversations with lonely foreigners from the USA, UK, Europe. No scripts — just be yourself.",
     earning: "Paid per message",
-    href: "/dashboard/chatting",
+    href: VELLOEARN_REGISTER_URL,
     accentBg: "bg-pink-50",
     accentText: "text-pink-600",
     accentBorder: "hover:border-pink-300",
@@ -122,7 +123,7 @@ const TRACKS: Track[] = [
     description:
       "Rate AI responses, label images, verify academic answers. No tech background needed — just judgment.",
     earning: "KES 90–200 per task",
-    href: "/dashboard/ai-training",
+    href: VELLOEARN_REGISTER_URL,
     accentBg: "bg-violet-50",
     accentText: "text-violet-600",
     accentBorder: "hover:border-violet-300",
@@ -134,7 +135,7 @@ const TRACKS: Track[] = [
     description:
       "Share opinions on products and brands. Short surveys, quick payouts, flexible timing.",
     earning: "Paid per survey",
-    href: "/dashboard/surveys",
+    href: VELLOEARN_REGISTER_URL,
     accentBg: "bg-amber-50",
     accentText: "text-amber-600",
     accentBorder: "hover:border-amber-300",
@@ -293,13 +294,14 @@ export default function HowItWorks() {
             </h1>
 
             <p className="text-lg text-gray-500 leading-relaxed max-w-2xl mx-auto mb-10">
-              Hotel reviews. Chatting. AI training. Surveys. Pick what fits your schedule —
-              or run all four. One-time registration fee, no hidden charges. Instant M-Pesa payouts.
+              Hotel reviews. Chatting. AI training. Surveys. Pick what fits your
+              schedule — or run all four. One-time registration fee, no hidden
+              charges. Instant M-Pesa payouts.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/dashboard"
+                href={VELLOEARN_REGISTER_URL}
                 className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95"
               >
                 Start Earning Now
@@ -325,7 +327,9 @@ export default function HowItWorks() {
                 { label: "Task availability", value: "24/7" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
-                  <div className="text-2xl font-bold text-rose-500">{stat.value}</div>
+                  <div className="text-2xl font-bold text-rose-500">
+                    {stat.value}
+                  </div>
                   <div className="text-xs text-gray-500 mt-1">{stat.label}</div>
                 </div>
               ))}
@@ -334,7 +338,10 @@ export default function HowItWorks() {
         </section>
 
         {/* ── FOUR WAYS TO EARN ─────────────────────────────────────────────── */}
-        <section id="tracks" className="py-20 bg-gray-50 border-t border-gray-100">
+        <section
+          id="tracks"
+          className="py-20 bg-gray-50 border-t border-gray-100"
+        >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <p className="text-xs font-mono text-rose-400 uppercase tracking-widest mb-3">
@@ -344,8 +351,9 @@ export default function HowItWorks() {
                 Pick one track. Or run all four.
               </h2>
               <p className="text-gray-500 max-w-xl mx-auto mt-2">
-                Each track is independent — your earnings from all four land in the same
-                wallet. Most members start with one and add more as they get comfortable.
+                Each track is independent — your earnings from all four land in
+                the same wallet. Most members start with one and add more as
+                they get comfortable.
               </p>
             </div>
 
@@ -357,7 +365,9 @@ export default function HowItWorks() {
                   className={`group bg-white border border-gray-100 ${track.accentBorder} rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col`}
                 >
                   <div className="flex items-start justify-between mb-4">
-                    <div className={`w-12 h-12 rounded-2xl ${track.accentBg} ${track.accentText} flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                    <div
+                      className={`w-12 h-12 rounded-2xl ${track.accentBg} ${track.accentText} flex items-center justify-center group-hover:scale-110 transition-transform`}
+                    >
                       {track.icon}
                     </div>
                     <span className="text-3xl">{track.emoji}</span>
@@ -391,7 +401,8 @@ export default function HowItWorks() {
                 How to start earning today
               </h2>
               <p className="text-gray-500 max-w-lg mx-auto mt-2">
-                From sign up to your first M-Pesa payout in hours, not days — on any track.
+                From sign up to your first M-Pesa payout in hours, not days — on
+                any track.
               </p>
             </div>
 
@@ -408,11 +419,19 @@ export default function HowItWorks() {
                       <div className="w-12 h-12 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center">
                         {step.icon}
                       </div>
-                      <span className="text-sm font-mono text-gray-400">Step {step.number}/4</span>
+                      <span className="text-sm font-mono text-gray-400">
+                        Step {step.number}/4
+                      </span>
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{step.title}</h3>
-                    <p className="text-rose-500 font-medium mb-2">{step.description}</p>
-                    <p className="text-gray-500 leading-relaxed">{step.detail}</p>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-rose-500 font-medium mb-2">
+                      {step.description}
+                    </p>
+                    <p className="text-gray-500 leading-relaxed">
+                      {step.detail}
+                    </p>
                   </div>
                   <div className="flex-shrink-0">
                     <div className="w-20 h-20 rounded-full bg-gradient-to-br from-rose-100 to-pink-100 flex items-center justify-center text-4xl font-bold text-rose-500">
@@ -425,13 +444,14 @@ export default function HowItWorks() {
 
             <div className="mt-12 text-center">
               <Link
-                href="/dashboard"
+                href={VELLOEARN_REGISTER_URL}
                 className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-10 py-4 rounded-full transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-200"
               >
                 Start Your Account →
               </Link>
               <p className="text-gray-400 text-sm mt-3">
-                One-time registration fee · No hidden charges · Instant M-Pesa payouts
+                One-time registration fee · No hidden charges · Instant M-Pesa
+                payouts
               </p>
             </div>
           </div>
@@ -458,8 +478,12 @@ export default function HowItWorks() {
                   <div className="w-14 h-14 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                     {feature.icon}
                   </div>
-                  <h3 className="font-bold text-gray-900 mb-2">{feature.title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{feature.description}</p>
+                  <h3 className="font-bold text-gray-900 mb-2">
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">
+                    {feature.description}
+                  </p>
                 </div>
               ))}
             </div>
@@ -495,7 +519,8 @@ export default function HowItWorks() {
                         {t.name}, {t.age}
                       </div>
                       <div className="text-xs text-gray-400">
-                        {t.location} · <span className="text-rose-500">{t.track}</span>
+                        {t.location} ·{" "}
+                        <span className="text-rose-500">{t.track}</span>
                       </div>
                     </div>
                   </div>
@@ -575,7 +600,9 @@ export default function HowItWorks() {
                     </span>
                   </summary>
                   <div className="px-6 pb-6">
-                    <p className="text-gray-600 text-sm leading-relaxed">{faq.a}</p>
+                    <p className="text-gray-600 text-sm leading-relaxed">
+                      {faq.a}
+                    </p>
                   </div>
                 </details>
               ))}
@@ -594,17 +621,18 @@ export default function HowItWorks() {
               Ready to start earning on your own terms?
             </h2>
             <p className="text-rose-100 text-lg mb-10 leading-relaxed max-w-xl mx-auto">
-              Four tracks, one wallet. Pick what fits your schedule — or run them all.
-              Your first M-Pesa payout could be today.
+              Four tracks, one wallet. Pick what fits your schedule — or run
+              them all. Your first M-Pesa payout could be today.
             </p>
             <Link
-              href="/dashboard"
+              href={VELLOEARN_REGISTER_URL}
               className="inline-block bg-white hover:bg-rose-50 text-rose-500 font-bold text-base px-10 py-4 rounded-full shadow-xl transition-all hover:scale-105 active:scale-95"
             >
               Start Earning Now →
             </Link>
             <p className="text-rose-200 text-xs mt-5">
-              One-time registration fee · Instant M-Pesa payouts · 61,000+ active members
+              One-time registration fee · Instant M-Pesa payouts · 61,000+
+              active members
             </p>
           </div>
         </section>
@@ -615,13 +643,19 @@ export default function HowItWorks() {
             <Link href="/" className="hover:text-gray-600 transition-colors">
               ← Home
             </Link>
-            <Link href="/about" className="hover:text-gray-600 transition-colors">
+            <Link
+              href="/about"
+              className="hover:text-gray-600 transition-colors"
+            >
               About
             </Link>
             <Link href="/faq" className="hover:text-gray-600 transition-colors">
               FAQ
             </Link>
-            <Link href="/dashboard" className="hover:text-gray-600 transition-colors">
+            <Link
+              href={VELLOEARN_REGISTER_URL}
+              className="hover:text-gray-600 transition-colors"
+            >
               Start earning
             </Link>
           </div>
