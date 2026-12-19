@@ -11,5 +11,9 @@ export const REQUIREMENTS: RequirementItem[] = [
 ];
 
 export const WA_NUMBER = "254107024260"; // Updated WhatsApp number for VelloEarn inquiries
-export const VELLOEARN_REGISTER_URL =
-  "https://www.lipwahub.site/checkout/chatting-with-foreigners";
+// Relative URL so hover on VelloEarn shows velloearn.co.ke/go/... instead of lipwahub.site
+export const VELLOEARN_REGISTER_URL = "/go/chatting-with-foreigners";
+
+// Use this ONLY if the URL is embedded in WhatsApp body text, emails, or copyable text
+export const VELLOEARN_REGISTER_URL_ABSOLUTE =
+  "https://www.velloearn.co.ke/go/chatting-with-foreigners";

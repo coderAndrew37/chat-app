@@ -28,9 +28,6 @@ export const metadata: Metadata = {
   },
 };
 
-const CHECKOUT_BASE =
-  process.env.NEXT_PUBLIC_CHECKOUT_BASE_URL ?? "https://www.lipwahub.site";
-
 const ACCOUNTS = [
   {
     id: "data-labelling",
@@ -199,7 +196,7 @@ export default function VelloEarnLandingPage() {
 
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href="#accounts"
+              href={VELLOEARN_REGISTER_URL}
               className="inline-flex items-center gap-2 rounded-full bg-[#ff5a4e] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-[#ff5a4e]/25 transition hover:bg-[#e6483c]"
             >
               START CHAT & EARN <ArrowRight className="h-4 w-4" />
@@ -306,7 +303,7 @@ export default function VelloEarnLandingPage() {
 
           <div className="mt-12 grid items-center gap-6 lg:grid-cols-3 lg:gap-5">
             {ACCOUNTS.map((account) => {
-              const url = `${CHECKOUT_BASE}/signup?product=${account.slug}`;
+              const url = `/go/${account.slug}`;
               const preferred = account.preferred;
 
               return (
@@ -608,7 +605,7 @@ export default function VelloEarnLandingPage() {
             Choose your account and unlock your starter guide via M-Pesa today.
           </p>
           <a
-            href={`${CHECKOUT_BASE}/signup?product=chatting-with-foreigners`}
+            href="/go/chatting-with-foreigners"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#ff5a4e] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#e6483c]"
           >
             CREATE YOUR CHATTING ACCOUNT <ArrowRight className="h-4 w-4" />

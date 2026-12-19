@@ -30,7 +30,7 @@ export function TrackLanding({ track }: { track: TrackConfig }) {
       {/* Top bar */}
       <div className="bg-teal-900 px-4 py-2 text-center text-xs font-semibold text-white">
         <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-        {track.name} · KES {track.price} one-time unlock · Instant access
+        {track.name} · Instant access · M-Pesa payouts
       </div>
 
       {/* Nav */}
@@ -49,7 +49,7 @@ export function TrackLanding({ track }: { track: TrackConfig }) {
             href={buyUrl}
             className="rounded-full bg-[#ff5a4e] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#e6483c]"
           >
-            Unlock — KES {track.price}
+            Join now
           </a>
         </div>
       </header>
@@ -71,26 +71,22 @@ export function TrackLanding({ track }: { track: TrackConfig }) {
             <div className="flex items-baseline justify-between gap-2">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  One-time unlock
+                  Earning potential
                 </p>
-                <p className="font-heading text-4xl font-black text-slate-900">
-                  KES {track.price}
+                <p className="font-heading text-2xl font-black text-slate-900">
+                  {track.payout}
                 </p>
               </div>
-              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-                {track.payout}
-              </span>
             </div>
 
             <a
               href={buyUrl}
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#ff5a4e] px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-[#ff5a4e]/25 hover:bg-[#e6483c]"
             >
-              <Lock className="h-4 w-4" /> Unlock {track.name} — KES{" "}
-              {track.price}
+              <Lock className="h-4 w-4" /> {track.ctaLabel}
             </a>
             <p className="mt-2 text-center text-[11px] text-slate-400">
-              M-Pesa · Instant access guide · No monthly fee
+              M-Pesa · Instant access · No monthly fees
             </p>
           </div>
 
@@ -161,7 +157,7 @@ export function TrackLanding({ track }: { track: TrackConfig }) {
       <section className="bg-white py-14">
         <div className="mx-auto max-w-2xl px-4">
           <h2 className="font-heading text-center text-2xl font-black">
-            Questions before you unlock
+            Questions before you join
           </h2>
           <div className="mt-6 space-y-3">
             {track.faqs.map((f) => (
@@ -183,16 +179,16 @@ export function TrackLanding({ track }: { track: TrackConfig }) {
       {/* Final CTA */}
       <section className="bg-gradient-to-br from-[#0b4f4a] to-[#0f766e] px-4 py-14 text-center text-white">
         <h2 className="font-heading text-2xl font-black sm:text-3xl">
-          Unlock {track.name} today — KES {track.price}
+          Ready to start {track.name}?
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-teal-100/85">
-          One M-Pesa payment. Instant access guide. Start from your phone.
+          Activate your account and start earning from your phone today.
         </p>
         <a
           href={buyUrl}
           className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#ff5a4e] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg hover:bg-[#e6483c]"
         >
-          Unlock now <ArrowRight className="h-4 w-4" />
+          {track.ctaLabel} <ArrowRight className="h-4 w-4" />
         </a>
         <p className="mt-3 text-[11px] text-teal-100/70">
           Earnings depend on your activity — no income guaranteed.
