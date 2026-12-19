@@ -8,17 +8,13 @@ import {
   Clock,
   HeartHandshake,
   Lock,
-  MessageCircle,
   Play,
-  ShieldCheck,
   Smartphone,
-  Star,
-  Users,
   Wallet,
-  Zap,
 } from "lucide-react";
 import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
 import LiveForeignersOnline from "@/app/components/LiveForeignersOnline";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants.ts";
 
 export const metadata: Metadata = {
   title: "VelloEarn — Get Paid to Chat with Foreigners",
@@ -40,7 +36,6 @@ const ACCOUNTS = [
     id: "data-labelling",
     slug: "data-labelling-account",
     name: "Data Labelling",
-    price: 150,
     badge: "Lowest Entry",
     payout: "KES 600 – 1,500 / wk",
     pitch: "Tag images & text for AI. Simple, steady tasks.",
@@ -58,7 +53,6 @@ const ACCOUNTS = [
     id: "chatting",
     slug: "chatting-with-foreigners",
     name: "Chatting with Foreigners",
-    price: 200,
     badge: "Most Popular · Easiest Start",
     payout: "KES 900 – 2,500 / wk",
     pitch: "Reply to messages from real people abroad and get paid per chat.",
@@ -77,7 +71,6 @@ const ACCOUNTS = [
     id: "moderation",
     slug: "chat-moderation-account",
     name: "Chat Moderation",
-    price: 250,
     badge: "Highest Payout",
     payout: "KES 1,500 – 3,500 / wk",
     pitch: "Review chats, flag bad behaviour, and keep communities safe.",
@@ -140,7 +133,7 @@ const FAQS = [
   },
   {
     q: "Is VelloEarn legit?",
-    a: "Yes. We charge a one-time account unlock fee via M-Pesa on LipwaHub, show transparent pricing, and support withdrawals directly to M-Pesa.",
+    a: "Yes. We charge a one-time account unlock fee via M-Pesa on LipwaHub, show transparent pricing at checkout, and support withdrawals directly to M-Pesa.",
   },
   {
     q: "Do I need experience or a laptop?",
@@ -152,7 +145,7 @@ const FAQS = [
   },
   {
     q: "Why do I pay to unlock an account?",
-    a: "The one-time fee (KES 150, 200 or 250) covers account verification, queue onboarding, and training guides. It is not a monthly subscription.",
+    a: "The one-time fee covers account verification, queue onboarding, and training guides. It is not a monthly subscription.",
   },
 ];
 
@@ -176,7 +169,7 @@ export default function VelloEarnLandingPage() {
               1,659 online
             </span>
             <a
-              href="#accounts"
+              href={VELLOEARN_REGISTER_URL}
               className="rounded-full bg-[#ff5a4e] px-3.5 py-1 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#e6483c]"
             >
               Start Earning
@@ -303,10 +296,11 @@ export default function VelloEarnLandingPage() {
               Choose your account
             </p>
             <h2 className="font-heading mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-              Pick a track. Pay once. Start today.
+              Pick a track. Start today.
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              One-time M-Pesa unlock. Instant access guide. No monthly fees.
+              One-time M-Pesa unlock at signup. Instant access guide. No monthly
+              fees.
             </p>
           </div>
 
@@ -351,16 +345,12 @@ export default function VelloEarnLandingPage() {
                       {account.name}
                     </h3>
 
-                    <div className="mt-2 flex items-baseline gap-1.5">
-                      <span className="font-heading text-3xl font-black text-slate-900">
-                        KES {account.price}
-                      </span>
-                      <span className="text-xs font-medium text-slate-500">
-                        one-time unlock
-                      </span>
+                    <div className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                      <Lock className="h-3 w-3 text-teal-700" />
+                      One-time unlock
                     </div>
 
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
                       {account.pitch}
                     </p>
 
@@ -389,9 +379,7 @@ export default function VelloEarnLandingPage() {
                             : "bg-teal-800 text-white hover:bg-teal-900"
                         }`}
                       >
-                        <Lock className="h-4 w-4" />
-                        Unlock for KES {account.price}{" "}
-                        <ArrowRight className="h-4 w-4" />
+                        Unlock {account.name} <ArrowRight className="h-4 w-4" />
                       </a>
                       <p className="mt-2 text-center text-[11px] text-slate-400">
                         Pay with M-Pesa · Instant account guide
@@ -458,7 +446,7 @@ export default function VelloEarnLandingPage() {
             {[
               {
                 step: "1. Unlock",
-                desc: "Pick your account (KES 150, 200 or 250) and complete one-time M-Pesa payment.",
+                desc: "Pick your account and complete one-time M-Pesa payment.",
               },
               {
                 step: "2. Chat / Work",
@@ -623,8 +611,7 @@ export default function VelloEarnLandingPage() {
             href={`${CHECKOUT_BASE}/signup?product=chatting-with-foreigners`}
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#ff5a4e] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#e6483c]"
           >
-            CREATE YOUR CHATTING ACCOUNT — KES 200{" "}
-            <ArrowRight className="h-4 w-4" />
+            CREATE YOUR CHATTING ACCOUNT <ArrowRight className="h-4 w-4" />
           </a>
           <p className="mt-3 text-[11px] text-teal-100/70">
             Secure sign-up · M-Pesa and mobile money · Earnings not guaranteed
