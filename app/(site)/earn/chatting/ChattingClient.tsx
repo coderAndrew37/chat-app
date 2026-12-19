@@ -3,12 +3,14 @@
 import { ProfilesGrid } from "@/app/components";
 import Requirements from "@/app/components/Requirements";
 import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import LiveForeignersOnline from "@/app/components/LiveForeignersOnline";
 
 // ─── SmartImage ───────────────────────────────────────────────────────────────
+
 function SmartImage({
   src,
   fallback,
@@ -31,7 +33,7 @@ function SmartImage({
   priority?: boolean;
 }) {
   const [imgSrc, setImgSrc] = useState(src);
-  const sharedProps = {
+  const shared = {
     src: imgSrc,
     alt,
     className,
@@ -40,10 +42,10 @@ function SmartImage({
     onError: () => setImgSrc(fallback),
   };
   return fill ? (
-    <Image {...sharedProps} fill unoptimized />
+    <Image {...shared} fill unoptimized />
   ) : (
     <Image
-      {...sharedProps}
+      {...shared}
       width={width ?? 400}
       height={height ?? 300}
       unoptimized
@@ -56,19 +58,23 @@ function SmartImage({
 function ObjAccordion({ q, a }: { q: string; a: string | React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-border-brand bg-background shadow-sm">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-5 py-4 text-left transition-colors hover:bg-gray-50"
+        className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-background-muted"
       >
-        <span className="font-semibold text-gray-900 text-sm sm:text-base pr-4">
+        <span className="pr-4 text-sm font-semibold text-foreground sm:text-base">
           {q}
         </span>
         <span
-          className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 ${open ? "bg-rose-500 text-white rotate-45" : "bg-gray-100 text-gray-500"}`}
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-200 ${
+            open
+              ? "rotate-45 bg-brand text-white"
+              : "bg-background-muted text-foreground-subtle"
+          }`}
         >
           <svg
-            className="w-4 h-4"
+            className="h-4 w-4"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -83,19 +89,20 @@ function ObjAccordion({ q, a }: { q: string; a: string | React.ReactNode }) {
         </span>
       </button>
       {open && (
-        <div className="px-5 pb-5 animate-in fade-in slide-in-from-top-1 duration-200">
-          <div className="text-gray-500 text-sm leading-relaxed">{a}</div>
+        <div className="px-5 pb-5">
+          <div className="text-sm leading-relaxed text-foreground-muted">
+            {a}
+          </div>
         </div>
       )}
     </div>
   );
 }
 
-// ─── Geo content map ──────────────────────────────────────────────────────────
+// ─── Geo content ──────────────────────────────────────────────────────────────
 
 interface GeoContent {
   wallet: string;
-  minWithdrawal: string;
   locationContext: string;
   earnings: { label: string; range: string; note: string }[];
   stories: {
@@ -113,7 +120,6 @@ interface GeoContent {
 const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", GeoContent> = {
   kenya: {
     wallet: "M-Pesa",
-    minWithdrawal: "KES 0",
     locationContext: "a matatu stage, or a café in Westlands",
     earnings: [
       {
@@ -149,7 +155,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", GeoContent> = {
         location: "Kisumu",
         earned: "KES 41,000 / month",
         story:
-          "I started solo. After two months I brought in three friends. Now their shifts contribute to my team income on top of mine. That's where the real number comes from.",
+          "I started solo. After two months I brought in three friends. Now their shifts contribute to my team income on top of mine.",
         initials: "KO",
         img: "/testimonials/kelvin.jpg",
         fallback:
@@ -158,22 +164,21 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", GeoContent> = {
     ],
     objections: [
       {
-        q: "How is this different from other 'chat and earn' scams in Kenya?",
-        a: "VelloEarn charges a one-time registration fee.You apply, get approved, complete real tasks, and withdraw to M-Pesa instantly. No hidden fees, no waiting period, no fake promises. We disclose everything upfront via WhatsApp.",
+        q: "How is this different from other 'chat and earn' platforms?",
+        a: "VelloEarn publishes payout rates upfront, requires no hidden charges, and clears earnings directly to M-Pesa. Real tasks, real payouts.",
       },
       {
         q: "When exactly does M-Pesa come?",
-        a: "You request a withdrawal from your dashboard. No minimum balance. Most payments clear within 5–30 minutes depending on M-Pesa traffic. You'll see it in your M-Pesa messages directly.",
+        a: "You request a withdrawal from your dashboard. No minimum balance. Most payments clear within 5–30 minutes depending on M-Pesa traffic.",
       },
       {
         q: "Can I really earn KES 35,000+ per month?",
-        a: "Yes — but not from chatting alone. The bigger earners combine shift income with team commissions. When you bring active people onto the platform and they earn, you earn a percentage of their output too. That's where the ceiling goes away.",
+        a: "Yes — but not from chatting alone. Bigger earners combine shift income with team commissions. When you bring active people onto the platform and they earn, you earn a percentage of their output too.",
       },
     ],
   },
   uganda: {
     wallet: "MTN MoMo / Airtel Money",
-    minWithdrawal: "UGX 0",
     locationContext: "a taxi park, or a café in Kampala",
     earnings: [
       {
@@ -198,7 +203,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", GeoContent> = {
         location: "Kampala, Ntinda",
         earned: "UGX 680,000 / month",
         story:
-          "I manage the evening shifts from my phone after university lectures. The mobile money payouts clear to my MTN line before midnight. It completely transformed my pocket money.",
+          "I manage the evening shifts from my phone after university lectures. The mobile money payouts clear to my MTN line before midnight.",
         initials: "FN",
         img: "/testimonials/florence.jpg",
         fallback:
@@ -209,7 +214,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", GeoContent> = {
         location: "Gulu",
         earned: "UGX 1,200,000 / month",
         story:
-          "Building a small network of remote task friends here amplified my balance significantly. VelloEarn pays commissions reliably when your referred group finishes assignments.",
+          "Building a small network of remote task friends here amplified my balance significantly.",
         initials: "DB",
         img: "/testimonials/derrick.jpg",
         fallback:
@@ -218,22 +223,21 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", GeoContent> = {
     ],
     objections: [
       {
-        q: "How is this different from other earn-online scams in Uganda?",
-        a: "We charge a one-time registration fee. You apply, get verified, and withdraw real earnings directly to your MTN MoMo or Airtel Money number.",
+        q: "How is this different from other earn-online platforms?",
+        a: "Real tasks, real payouts. You withdraw directly to your MTN MoMo or Airtel Money number.",
       },
       {
         q: "When exactly does Mobile Money arrive?",
-        a: "Once you initiate a withdrawal, payments process to your MTN MoMo or Airtel line within 5–30 minutes. You'll receive a mobile money message confirming the transfer.",
+        a: "Once you initiate a withdrawal, payments process to your MTN MoMo or Airtel line within 5–30 minutes.",
       },
       {
         q: "Can I really clear over 1 million UGX monthly?",
-        a: "Yes. Top earners combine their own shift income with referral commissions from their team. Consistent chatters who build a small team regularly hit this figure.",
+        a: "Yes. Top earners combine their own shift income with referral commissions from their team.",
       },
     ],
   },
   ghana: {
     wallet: "MTN MoMo / Telecel / Vodafone",
-    minWithdrawal: "GHS 0",
     locationContext: "a trotro station, or a spot in Osu",
     earnings: [
       {
@@ -258,7 +262,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", GeoContent> = {
         location: "Accra, Madina",
         earned: "GHS 2,450 / month",
         story:
-          "The shift structure fits perfectly with my side business routines. I trigger daily payouts directly to my Telecel Cash account. Consistent and reliable.",
+          "The shift structure fits perfectly with my side business routines. I trigger daily payouts directly to my Telecel Cash account.",
         initials: "AA",
         img: "/testimonials/abena.jpg",
         fallback:
@@ -269,7 +273,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", GeoContent> = {
         location: "Kumasi",
         earned: "GHS 4,800 / month",
         story:
-          "I onboarded four course mates. As they complete tasks, my referral bonuses stack into my wallet. Structured and predictable income.",
+          "I onboarded four course mates. As they complete tasks, my referral bonuses stack into my wallet.",
         initials: "EK",
         img: "/testimonials/emmanuel.jpg",
         fallback:
@@ -278,16 +282,16 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", GeoContent> = {
     ],
     objections: [
       {
-        q: "How is this different from other earn-online scams in Ghana?",
-        a: "One-time registration fee. You join free, complete real tasks, and withdraw to your MTN MoMo, Telecel, or Vodafone wallet. No activation fees, no processing charges.",
+        q: "How is this different from other earn-online platforms?",
+        a: "Real tasks, real payouts. You complete tasks and withdraw directly to your MTN MoMo, Telecel, or Vodafone wallet.",
       },
       {
         q: "When exactly does my wallet update?",
-        a: "Withdrawals process to your registered mobile wallet within 30 minutes. You'll receive a wallet notification confirming the transfer.",
+        a: "Withdrawals process to your registered mobile wallet within 30 minutes.",
       },
       {
         q: "Can I really secure GHS 4,000+ every month?",
-        a: "Yes — consistent chatters who build a team of active referrals regularly reach this figure. Your base shift income combined with referral commission is where the ceiling disappears.",
+        a: "Yes — consistent chatters who build a team of active referrals regularly reach this figure.",
       },
     ],
   },
@@ -300,7 +304,7 @@ const BASE_OBJECTIONS = [
   },
   {
     q: "What if I miss a shift or can't show up?",
-    a: "Life happens. You're not fired for missing a shift — you simply don't earn for that time. There's no salary at risk. Consistent earners show up consistently. That's the only rule.",
+    a: "Life happens. You're not fired for missing a shift — you simply don't earn for that time. There's no salary at risk. Consistent earners show up consistently.",
   },
 ];
 
@@ -308,12 +312,12 @@ const TASK_TYPES = [
   {
     icon: "🎧",
     title: "Customer support chat",
-    body: "Answer questions for brands via their web or app chat. 'Where's my order?' 'How do I reset my account?' You get approved answers — you type them. Fast, structured, repeatable.",
+    body: "Answer questions for brands via their web or app chat. 'Where's my order?' 'How do I reset my account?' You get approved answers — you type them.",
   },
   {
     icon: "🛡️",
     title: "Community moderation",
-    body: "Keep forums, groups, and comment sections on-brand and clean. You follow a moderation guide. Consistent tasks, consistent pay, no improvisation required.",
+    body: "Keep forums, groups, and comment sections on-brand and clean. You follow a moderation guide.",
   },
   {
     icon: "💬",
@@ -322,7 +326,7 @@ const TASK_TYPES = [
   },
 ];
 
-// ─── Main component ───────────────────────────────────────────────────────────
+// ─── Main ─────────────────────────────────────────────────────────────────────
 
 interface ChattingClientProps {
   countryTarget: "kenya" | "uganda" | "ghana";
@@ -330,7 +334,6 @@ interface ChattingClientProps {
 
 export default function ChattingClient({ countryTarget }: ChattingClientProps) {
   const geo = GEO_CONTENT[countryTarget];
-
   const fullObjections = [
     geo.objections[0],
     BASE_OBJECTIONS[0],
@@ -342,43 +345,42 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
   const HOW_IT_WORKS = [
     {
       step: "01",
-      title: "Apply Now — 2 minutes",
-      body: "Submit your name and WhatsApp number. No CV, no interview, no fee. Your account is active immediately.",
+      title: "Create your account — 2 minutes",
+      body: "Sign up from your phone and verify it. No CV, no interview. Active immediately.",
     },
     {
       step: "02",
       title: "Browse live profiles",
-      body: "See who's online right now. Browse profiles of lonely foreigners from USA, UK, Canada, Europe, and more.",
+      body: "See who's online right now. Browse profiles of foreigners from USA, UK, Canada, Europe, and more.",
     },
     {
       step: "03",
       title: "Start chatting",
-      body: "Tap any profile and start talking. Every conversation earns you money. No scripts needed — just be yourself.",
+      body: "Tap any profile and start talking. Every conversation earns you money.",
     },
     {
       step: "04",
       title: `Withdraw to ${geo.wallet}`,
-      body: `Your earnings grow with every chat. Withdraw to ${geo.wallet} anytime — no minimum, no waiting period.`,
+      body: `Your earnings grow with every chat. Withdraw to ${geo.wallet} anytime.`,
     },
   ];
 
   return (
-    <main className="bg-gray-50 min-h-screen">
+    <main className="min-h-screen bg-background-muted">
       {/* ── 1. HERO ─────────────────────────────────────────────────────────── */}
-      <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-20 overflow-hidden bg-gradient-to-br from-rose-50 via-white to-orange-50">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-rose-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-orange-200/20 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 pointer-events-none" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-background-muted via-background to-background-muted pb-16 pt-12 sm:pb-20 sm:pt-20">
+        <div className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/2 translate-x-1/3 rounded-full bg-brand-light/40 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 -translate-x-1/4 translate-y-1/3 rounded-full bg-accent-light/50 blur-3xl" />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-start lg:items-center">
-            {/* Left Column - Hero Content */}
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-8">
             <div>
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-600 mb-6 sm:mb-8 transition"
+                className="mb-6 inline-flex items-center gap-1.5 text-sm text-foreground-subtle transition hover:text-foreground sm:mb-8"
               >
                 <svg
-                  className="w-4 h-4"
+                  className="h-4 w-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -393,38 +395,35 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
                 Back to VelloEarn
               </Link>
 
-              <div className="inline-flex items-center gap-2 bg-rose-50 border border-rose-100 text-rose-600 text-xs font-bold px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider">
-                💬 Remote Chatting · Most Popular
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border-brand bg-background px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-brand">
+                💬 Remote Chatting · Most popular
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight mb-5">
+              <h1 className="font-heading mb-5 text-3xl font-black leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
                 Get paid to chat with foreigners —{" "}
-                <span className="text-rose-500">from your phone.</span>
+                <span className="text-accent">from your phone.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-gray-500 leading-relaxed mb-3 max-w-lg">
-                Chat with lonely foreigners looking for conversation. Make
-                friends, share your culture, and earn money instantly. No
-                experience needed.
+              <p className="mb-3 max-w-lg text-base leading-relaxed text-foreground-muted sm:text-lg">
+                Chat with foreigners looking for conversation. Make friends,
+                share your culture, and earn money instantly. No experience
+                needed.
               </p>
 
-              <p className="text-sm sm:text-base text-gray-400 mb-8 max-w-lg">
-                One-time fee to join · No fees · Instant {geo.wallet} payouts ·
-                50,000+ active chatters
+              <p className="mb-8 max-w-lg text-sm text-foreground-subtle sm:text-base">
+                Instant {geo.wallet} payouts · 50,000+ active chatters
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 mb-10">
+              <div className="mb-10 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href={VELLOEARN_REGISTER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
+                  href="/go/chatting-with-foreigners"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-cta/25 transition-all hover:scale-105 hover:bg-cta-hover active:scale-95"
                 >
-                  Start Chatting Now — One-time Fee →
+                  Start chatting now <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/blog/is-ai-training-a-scam-kenya"
-                  className="bg-white hover:bg-gray-50 text-gray-600 font-semibold text-base px-8 py-4 rounded-full border border-gray-200 shadow-sm transition-all hover:scale-105 active:scale-95 text-center"
+                  className="inline-flex items-center justify-center rounded-full border border-border-brand bg-background px-8 py-4 text-base font-bold text-brand shadow-sm transition-all hover:scale-105 hover:bg-brand-light active:scale-95"
                 >
                   Is this legit? Read first →
                 </Link>
@@ -434,59 +433,23 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
                 {[
                   { v: "24/7", l: "Chat anytime" },
                   { v: "No minimum", l: "Withdrawal" },
-                  { v: "Easy", l: "To join" },
+                  { v: "Easy", l: "To start" },
                 ].map((s) => (
                   <div key={s.l}>
-                    <div className="text-lg font-extrabold text-gray-900">
+                    <div className="font-heading text-lg font-black text-foreground">
                       {s.v}
                     </div>
-                    <div className="text-xs text-gray-400 mt-0.5">{s.l}</div>
+                    <div className="mt-0.5 text-xs text-foreground-subtle">
+                      {s.l}
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right Column - Hero Image Collage */}
-            <div className="mt-8 lg:mt-0 relative hidden lg:block h-[440px]">
-              {/* Main image */}
-              <div className="absolute top-0 right-0 w-[280px] h-[360px] rounded-3xl overflow-hidden shadow-2xl shadow-rose-200/50 rotate-2">
-                <Image
-                  src="https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?w=600&h=800&fit=crop&q=80"
-                  alt="Person chatting on their phone from home"
-                  fill
-                  className="object-cover"
-                  sizes="280px"
-                  priority
-                />
-              </div>
-
-              {/* Secondary image */}
-              <div className="absolute bottom-0 left-0 w-[240px] h-[280px] rounded-3xl overflow-hidden shadow-2xl shadow-rose-200/50 -rotate-3 border-4 border-white">
-                <Image
-                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&h=600&fit=crop&q=80"
-                  alt="Someone having a conversation on their phone"
-                  fill
-                  className="object-cover"
-                  sizes="240px"
-                  priority
-                />
-              </div>
-
-              {/* Floating live stat card */}
-              <div className="absolute bottom-16 right-4 bg-white rounded-2xl shadow-xl p-4 border border-gray-100 w-[200px]">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                  <span className="text-[10px] font-semibold text-gray-900 uppercase tracking-wider">
-                    Live now
-                  </span>
-                </div>
-                <div className="text-2xl font-extrabold text-gray-900">
-                  24/7
-                </div>
-                <div className="text-[11px] text-gray-400">
-                  chatters online this week
-                </div>
-              </div>
+            {/* Right side — reuse LiveForeignersOnline */}
+            <div className="relative hidden lg:block">
+              <LiveForeignersOnline compact />
             </div>
           </div>
         </div>
@@ -495,45 +458,45 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
       <TrainingChannelBanner />
 
       {/* ── 2. WHAT THE WORK IS ─────────────────────────────────────────────── */}
-      <section className="py-20 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+      <section className="bg-background py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <div className="mb-12 text-center">
+            <span className="text-sm font-extrabold uppercase tracking-widest text-brand">
               What it actually is
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-4">
+            <h2 className="font-heading mb-4 mt-2 text-3xl font-black text-foreground sm:text-4xl">
               What remote chatting work actually involves
             </h2>
-            <p className="text-gray-500 max-w-lg mx-auto">
+            <p className="mx-auto max-w-lg text-foreground-muted">
               Not random chatting. Real conversations with real people looking
               for connection.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-5 mb-10">
+          <div className="mb-10 grid gap-5 sm:grid-cols-3">
             {TASK_TYPES.map((c) => (
               <div
                 key={c.title}
-                className="bg-gray-50 rounded-2xl p-6 border border-gray-100"
+                className="rounded-2xl border border-border-brand bg-background-muted p-6"
               >
-                <div className="text-2xl mb-3">{c.icon}</div>
-                <h3 className="font-bold text-gray-900 text-base mb-2">
+                <div className="mb-3 text-2xl">{c.icon}</div>
+                <h3 className="mb-2 text-base font-bold text-foreground">
                   {c.title}
                 </h3>
-                <p className="text-sm text-gray-500 leading-relaxed">
+                <p className="text-sm leading-relaxed text-foreground-muted">
                   {c.body}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="bg-rose-50 border border-rose-100 rounded-2xl p-6 flex gap-4 items-start">
-            <span className="text-2xl shrink-0">📱</span>
+          <div className="flex items-start gap-4 rounded-2xl border border-border-brand bg-brand-light/50 p-6">
+            <span className="shrink-0 text-2xl">📱</span>
             <div>
-              <p className="font-bold text-gray-900 mb-1">
+              <p className="mb-1 font-bold text-foreground">
                 Everything runs on your phone
               </p>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm leading-relaxed text-foreground-muted">
                 No laptop needed. No office. No commute. Log in, browse
                 profiles, start chatting. You can do this from your house,{" "}
                 {geo.locationContext}. The platform is fully mobile.
@@ -547,17 +510,17 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
       <ProfilesGrid />
 
       {/* ── 4. HOW IT WORKS ─────────────────────────────────────────────────── */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-14">
-            <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+      <section className="bg-background-muted py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <div className="mb-14 text-center">
+            <span className="text-sm font-extrabold uppercase tracking-widest text-brand">
               How it works
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
+            <h2 className="font-heading mb-3 mt-2 text-3xl font-black text-foreground sm:text-4xl">
               From curious to earning in minutes
             </h2>
-            <p className="text-gray-500">
-              Four simple steps. No tech skills. One-time fee to join.
+            <p className="text-foreground-muted">
+              Four simple steps. No tech skills.
             </p>
           </div>
 
@@ -565,16 +528,16 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
             {HOW_IT_WORKS.map((step) => (
               <div
                 key={step.step}
-                className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex gap-5 items-start"
+                className="flex items-start gap-5 rounded-2xl border border-border-brand bg-background p-6 shadow-sm"
               >
-                <div className="shrink-0 w-12 h-12 rounded-2xl bg-rose-500 text-white font-extrabold text-sm flex items-center justify-center">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-sm font-extrabold text-white">
                   {step.step}
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 text-base mb-1">
+                  <h3 className="mb-1 text-base font-bold text-foreground">
                     {step.title}
                   </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">
+                  <p className="text-sm leading-relaxed text-foreground-muted">
                     {step.body}
                   </p>
                 </div>
@@ -584,60 +547,58 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
 
           <div className="mt-10 text-center">
             <Link
-              href={VELLOEARN_REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-10 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95"
+              href="/go/chatting-with-foreigners"
+              className="inline-block rounded-full bg-cta px-10 py-4 text-base font-extrabold text-white shadow-lg shadow-cta/25 transition-all hover:scale-105 hover:bg-cta-hover active:scale-95"
             >
-              Start Chatting Now →
+              Start chatting now →
             </Link>
           </div>
         </div>
       </section>
 
       {/* ── 5. EARNINGS ─────────────────────────────────────────────────────── */}
-      <section className="py-20 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+      <section className="bg-background py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <div className="mb-12 text-center">
+            <span className="text-sm font-extrabold uppercase tracking-widest text-brand">
               Earning potential
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
+            <h2 className="font-heading mb-3 mt-2 text-3xl font-black text-foreground sm:text-4xl">
               Real numbers. No fluff.
             </h2>
-            <p className="text-gray-500 max-w-xl mx-auto">
+            <p className="mx-auto max-w-xl text-foreground-muted">
               Based on actual team earnings. What you make depends on how much
               you chat.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-4 mb-10">
+          <div className="mb-10 grid gap-4 sm:grid-cols-3">
             {geo.earnings.map((tier, i) => (
               <div
                 key={i}
-                className={`rounded-2xl p-6 border text-center ${
+                className={`rounded-2xl border p-6 text-center ${
                   i === 2
-                    ? "bg-rose-500 border-rose-400 text-white"
-                    : "bg-gray-50 border-gray-100"
+                    ? "border-brand bg-gradient-to-br from-brand-dark to-brand text-white shadow-xl shadow-brand/25"
+                    : "border-border-brand bg-background-muted"
                 }`}
               >
                 <p
-                  className={`text-xs font-semibold uppercase tracking-wider mb-3 ${i === 2 ? "text-rose-200" : "text-gray-400"}`}
+                  className={`mb-3 text-xs font-semibold uppercase tracking-wider ${i === 2 ? "text-brand-light" : "text-foreground-subtle"}`}
                 >
                   {tier.label}
                 </p>
                 <p
-                  className={`text-2xl font-extrabold mb-1 ${i === 2 ? "text-white" : "text-gray-900"}`}
+                  className={`font-heading mb-1 text-2xl font-black ${i === 2 ? "text-white" : "text-foreground"}`}
                 >
                   {tier.range}
                 </p>
                 <p
-                  className={`text-xs ${i === 2 ? "text-rose-200" : "text-gray-400"}`}
+                  className={`text-xs ${i === 2 ? "text-brand-light/80" : "text-foreground-subtle"}`}
                 >
                   {tier.note}
                 </p>
                 {i === 2 && (
-                  <p className="text-xs text-rose-100 mt-2">
+                  <p className="mt-2 text-xs text-brand-light/90">
                     Includes team commission income
                   </p>
                 )}
@@ -647,17 +608,17 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
 
           <Requirements />
 
-          <h3 className="text-xl font-extrabold text-gray-900 mb-5 mt-14">
+          <h3 className="mb-5 mt-14 font-heading text-xl font-black text-foreground">
             From people already doing it
           </h3>
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2">
             {geo.stories.map((s) => (
               <div
                 key={s.name}
-                className="bg-gray-50 rounded-2xl p-6 border border-gray-100"
+                className="rounded-2xl border border-border-brand bg-background-muted p-6"
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="relative w-11 h-11 rounded-full overflow-hidden bg-rose-100 shrink-0">
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-brand-light">
                     <SmartImage
                       src={s.img}
                       fallback={s.fallback}
@@ -667,17 +628,19 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
                       sizes="44px"
                     />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-gray-900 text-sm">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-foreground">
                       {s.name}
                     </p>
-                    <p className="text-xs text-gray-400">{s.location}</p>
+                    <p className="text-xs text-foreground-subtle">
+                      {s.location}
+                    </p>
                   </div>
-                  <span className="text-sm font-bold text-emerald-600 shrink-0">
+                  <span className="shrink-0 text-sm font-bold text-accent">
                     {s.earned}
                   </span>
                 </div>
-                <p className="text-sm text-gray-600 leading-relaxed italic">
+                <p className="text-sm italic leading-relaxed text-foreground-muted">
                   &ldquo;{s.story}&rdquo;
                 </p>
               </div>
@@ -687,13 +650,13 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
       </section>
 
       {/* ── 6. OBJECTIONS ───────────────────────────────────────────────────── */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+      <section className="bg-background-muted py-20">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6">
+          <div className="mb-12 text-center">
+            <span className="text-sm font-extrabold uppercase tracking-widest text-brand">
               Real talk
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
+            <h2 className="font-heading mb-3 mt-2 text-3xl font-black text-foreground sm:text-4xl">
               The questions you&apos;re already thinking
             </h2>
           </div>
@@ -706,50 +669,50 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
       </section>
 
       {/* ── 7. CROSS-FUNNEL BRIDGE ──────────────────────────────────────────── */}
-      <section className="py-16 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <p className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-6 text-center">
+      <section className="bg-background py-16">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="mb-6 text-center text-sm font-semibold uppercase tracking-wider text-foreground-subtle">
             Also earning on VelloEarn
           </p>
-          <div className="grid sm:grid-cols-3 gap-4">
+          <div className="grid gap-4 sm:grid-cols-3">
             {[
               {
                 icon: "🤖",
-                title: "AI Training Tasks",
+                title: "Data Labelling",
                 desc: "Rate AI responses, label data, test chatbots. No tech background needed.",
-                href: "/earn/ai-training",
+                href: "/go/data-labelling-account",
                 tag: "Fast growing",
               },
               {
-                icon: "🌍",
-                title: "Teach Swahili",
-                desc: "Native Swahili speakers are in global demand. Teach, translate, transcribe.",
-                href: "/earn/swahili-teaching",
-                tag: "Kenya advantage",
+                icon: "🛡️",
+                title: "Chat Moderation",
+                desc: "Review flagged chats. Highest payout tier.",
+                href: "/go/chat-moderation-account",
+                tag: "Highest payout",
               },
               {
                 icon: "📋",
-                title: "Surveys",
+                title: "Paid Surveys",
                 desc: "Share opinions on products and brands. Quick tasks, quick pay.",
-                href: "/earn/surveys",
+                href: "/go/surveys-account",
                 tag: "Quick start",
               },
             ].map((m) => (
               <Link
                 key={m.href}
                 href={m.href}
-                className="group bg-gray-50 hover:bg-rose-50 border border-gray-100 hover:border-rose-200 rounded-2xl p-5 transition-all duration-200"
+                className="group rounded-2xl border border-border-brand bg-background-muted p-5 transition-all hover:border-brand/40"
               >
-                <div className="flex items-center justify-between mb-3">
+                <div className="mb-3 flex items-center justify-between">
                   <span className="text-2xl">{m.icon}</span>
-                  <span className="text-xs bg-white text-gray-500 font-medium px-2 py-0.5 rounded-full border border-gray-200">
+                  <span className="rounded-full border border-border bg-background px-2 py-0.5 text-xs font-medium text-foreground-muted">
                     {m.tag}
                   </span>
                 </div>
-                <h3 className="font-bold text-gray-900 text-sm mb-1 group-hover:text-rose-600 transition-colors">
+                <h3 className="mb-1 text-sm font-bold text-foreground transition-colors group-hover:text-brand">
                   {m.title}
                 </h3>
-                <p className="text-xs text-gray-500 leading-relaxed">
+                <p className="text-xs leading-relaxed text-foreground-muted">
                   {m.desc}
                 </p>
               </Link>
@@ -759,37 +722,34 @@ export default function ChattingClient({ countryTarget }: ChattingClientProps) {
       </section>
 
       {/* ── 8. FINAL CTA ────────────────────────────────────────────────────── */}
-      <section className="relative py-16 overflow-hidden">
+      <section className="relative overflow-hidden py-16">
         <div className="absolute inset-0">
           <SmartImage
             src="/cta/background.jpg"
             fallback="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1600&h=600&fit=crop&auto=format"
-            alt="VelloEarn remote chatting team earning from their phones in Kenya"
+            alt="VelloEarn remote chatting team earning from their phones"
             fill
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-rose-600/90 to-pink-600/90" />
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-dark/95 via-brand-dark/90 to-brand/90" />
         </div>
-        <div className="relative z-10 max-w-xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+        <div className="relative z-10 mx-auto max-w-xl px-4 text-center sm:px-6">
+          <h2 className="font-heading mb-4 text-3xl font-black text-white sm:text-4xl">
             Ready to start chatting and earning?
           </h2>
-          <p className="text-rose-100 mb-8 leading-relaxed">
-            One-time fee to join. No experience needed. Your first conversation
-            could be your first payout.
+          <p className="mb-8 leading-relaxed text-brand-light/90">
+            No experience needed. Your first conversation could be your first
+            payout.
           </p>
           <Link
-            href={VELLOEARN_REGISTER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block bg-white text-rose-500 font-bold text-base px-10 py-4 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all"
+            href="/go/chatting-with-foreigners"
+            className="inline-block rounded-full bg-cta px-10 py-4 text-base font-extrabold text-white shadow-xl transition-all hover:scale-105 hover:bg-cta-hover active:scale-95"
           >
-            Start Chatting Now — One-time Fee →
+            Start chatting now →
           </Link>
-          <p className="text-rose-200 text-xs mt-4">
-            Easy to join · One-time fee · Instant {geo.wallet} payouts · 50,000+
-            active chatters
+          <p className="mt-4 text-xs text-brand-light/70">
+            Instant {geo.wallet} payouts · 50,000+ active chatters
           </p>
         </div>
       </section>

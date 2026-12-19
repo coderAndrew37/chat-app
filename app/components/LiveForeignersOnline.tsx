@@ -1,6 +1,5 @@
 "use client";
 
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import { Briefcase, CheckCircle2, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -23,8 +22,7 @@ type Profile = {
 const unsplash = (photoId: string) =>
   `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=200&h=200&q=80`;
 
-// Every profile links into the chatting task grid; the grid holds the live queue.
-const TASK_ROUTE = VELLOEARN_REGISTER_URL;
+const TASK_ROUTE = "/go/chatting-with-foreigners";
 
 const PROFILES: Profile[] = [
   {
@@ -32,7 +30,7 @@ const PROFILES: Profile[] = [
     name: "Margaret W.",
     age: 58,
     country: "USA",
-    flag: "US",
+    flag: "🇺🇸",
     avatar: unsplash("photo-1566616213894-2d4e1baee5d8"),
     link: TASK_ROUTE,
     jobBrief: "Daily life & travel chatting",
@@ -51,7 +49,7 @@ const PROFILES: Profile[] = [
     name: "Robert H.",
     age: 62,
     country: "UK",
-    flag: "GB",
+    flag: "🇬🇧",
     avatar: unsplash("photo-1544694032-19eb3ee39243"),
     link: TASK_ROUTE,
     jobBrief: "Language practice & story sharing",
@@ -66,7 +64,7 @@ const PROFILES: Profile[] = [
     name: "Helga S.",
     age: 55,
     country: "Germany",
-    flag: "DE",
+    flag: "🇩🇪",
     avatar: unsplash("photo-1543430720-fa600c67e423"),
     link: TASK_ROUTE,
     jobBrief: "English conversation assistant",
@@ -85,7 +83,7 @@ const PROFILES: Profile[] = [
     name: "James M.",
     age: 64,
     country: "Canada",
-    flag: "CA",
+    flag: "🇨🇦",
     avatar: unsplash("photo-1515515957482-9bfec374dbc4"),
     link: TASK_ROUTE,
     jobBrief: "Evening casual companion chat",
@@ -100,7 +98,7 @@ const PROFILES: Profile[] = [
     name: "Karen P.",
     age: 51,
     country: "Australia",
-    flag: "AU",
+    flag: "🇦🇺",
     avatar: unsplash("photo-1616286608358-0e1b143f7d2f"),
     link: TASK_ROUTE,
     jobBrief: "Friendly advice & chat companion",
@@ -115,7 +113,7 @@ const PROFILES: Profile[] = [
     name: "Lars E.",
     age: 60,
     country: "Sweden",
-    flag: "SE",
+    flag: "🇸🇪",
     avatar: unsplash("photo-1590074251929-76f7c465a3bd"),
     link: TASK_ROUTE,
     jobBrief: "Culture exchange & news discussions",
@@ -130,7 +128,7 @@ const PROFILES: Profile[] = [
     name: "Ingrid O.",
     age: 57,
     country: "Norway",
-    flag: "NO",
+    flag: "🇳🇴",
     avatar: unsplash("photo-1446161543652-83eaa65fddab"),
     link: TASK_ROUTE,
     jobBrief: "Voice note & text messaging",
@@ -145,7 +143,7 @@ const PROFILES: Profile[] = [
     name: "Pierre D.",
     age: 63,
     country: "France",
-    flag: "FR",
+    flag: "🇫🇷",
     avatar: unsplash("photo-1620894177222-b3d04146f00d"),
     link: TASK_ROUTE,
     jobBrief: "French & English practice chat",
@@ -160,7 +158,7 @@ const PROFILES: Profile[] = [
     name: "Sofia R.",
     age: 54,
     country: "Italy",
-    flag: "IT",
+    flag: "🇮🇹",
     avatar: unsplash("photo-1634552516330-ab1ccc0f605e"),
     link: TASK_ROUTE,
     jobBrief: "Lifestyle & recipe chat partner",
@@ -175,7 +173,7 @@ const PROFILES: Profile[] = [
     name: "Anouk V.",
     age: 56,
     country: "Netherlands",
-    flag: "NL",
+    flag: "🇳🇱",
     avatar: unsplash("photo-1627622718888-1c8f96aadbbe"),
     link: TASK_ROUTE,
     jobBrief: "Direct message responding",
@@ -190,7 +188,7 @@ const PROFILES: Profile[] = [
     name: "William T.",
     age: 67,
     country: "USA",
-    flag: "US",
+    flag: "🇺🇸",
     avatar: unsplash("photo-1613061886834-92a52edf31f0"),
     link: TASK_ROUTE,
     jobBrief: "Sports & history discussions",
@@ -205,7 +203,7 @@ const PROFILES: Profile[] = [
     name: "Diane K.",
     age: 59,
     country: "UK",
-    flag: "GB",
+    flag: "🇬🇧",
     avatar: unsplash("photo-1665062173657-3912ae7991e0"),
     link: TASK_ROUTE,
     jobBrief: "Daily friendly catchup text",
@@ -222,38 +220,40 @@ const MIN_TYPE_DURATION_MS = 400;
 const MAX_TYPE_DURATION_MS = 1200;
 const TICK_MS = 150;
 
-export default function LiveForeignersOnline() {
-  const [typingIds, setTypingIds] = useState<Set<string>>(() => {
-    const initial = new Set<string>();
-    const numInitial = Math.floor(Math.random() * 3) + 2;
-    const shuffled = [...PROFILES].sort(() => Math.random() - 0.5);
-    for (let i = 0; i < Math.min(numInitial, shuffled.length); i++) {
-      initial.add(shuffled[i].id);
-    }
-    return initial;
-  });
-
-  const [selectedTaskProfile, setSelectedTaskProfile] =
-    useState<Profile | null>(null);
+export default function LiveForeignersOnline({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
+  const [typingIds, setTypingIds] = useState<Set<string>>(new Set());
+  const [selected, setSelected] = useState<Profile | null>(null);
   const expiryMap = useRef<Map<string, number>>(new Map());
 
+  // Seed initial typing after mount — avoids hydration mismatch
   useEffect(() => {
+    const seeded = new Set<string>();
+    const shuffled = [...PROFILES].sort(() => Math.random() - 0.5);
+    const n = Math.floor(Math.random() * 3) + 2;
     const now = Date.now();
-    typingIds.forEach((id) => {
+    for (let i = 0; i < Math.min(n, shuffled.length); i++) {
+      seeded.add(shuffled[i].id);
       expiryMap.current.set(
-        id,
+        shuffled[i].id,
         now +
           MIN_TYPE_DURATION_MS +
           Math.random() * (MAX_TYPE_DURATION_MS - MIN_TYPE_DURATION_MS),
       );
-    });
+    }
 
+    const timeoutId = window.setTimeout(() => setTypingIds(seeded), 0);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+
+  useEffect(() => {
     const interval = setInterval(() => {
       const currentTime = Date.now();
-
       setTypingIds((prev) => {
         const next = new Set(prev);
-
         for (const id of next) {
           const exp = expiryMap.current.get(id);
           if (exp && exp <= currentTime) {
@@ -261,81 +261,104 @@ export default function LiveForeignersOnline() {
             expiryMap.current.delete(id);
           }
         }
-
         const available = PROFILES.filter((p) => !next.has(p.id));
-        const slotsAvailable = MAX_CONCURRENT_TYPERS - next.size;
-
-        if (slotsAvailable > 0 && available.length > 0 && Math.random() < 0.7) {
+        const slots = MAX_CONCURRENT_TYPERS - next.size;
+        if (slots > 0 && available.length > 0 && Math.random() < 0.7) {
           const toAdd = Math.min(
             Math.random() < 0.5 ? 1 : 2,
-            slotsAvailable,
+            slots,
             available.length,
           );
-
           const shuffled = [...available].sort(() => Math.random() - 0.5);
           for (let i = 0; i < toAdd; i++) {
             const pick = shuffled[i];
-            if (pick) {
-              next.add(pick.id);
-              const duration =
+            if (!pick) continue;
+            next.add(pick.id);
+            expiryMap.current.set(
+              pick.id,
+              currentTime +
                 MIN_TYPE_DURATION_MS +
-                Math.random() * (MAX_TYPE_DURATION_MS - MIN_TYPE_DURATION_MS);
-              expiryMap.current.set(pick.id, currentTime + duration);
-            }
+                Math.random() * (MAX_TYPE_DURATION_MS - MIN_TYPE_DURATION_MS),
+            );
           }
         }
-
         return next;
       });
     }, TICK_MS);
-
     return () => clearInterval(interval);
   }, []);
 
-  return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-1 flex items-center gap-2">
-          <MessageCircle
-            className="h-6 w-6 fill-slate-800 text-slate-50"
-            strokeWidth={1.5}
-          />
-          <h1 className="text-2xl font-bold text-slate-900">
-            Live Foreigners Online
-          </h1>
+  const cards = (
+    <>
+      <div className="mb-4 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
+          <span className="text-sm font-semibold text-foreground">
+            Live profiles
+          </span>
+          <span className="text-xs text-foreground-subtle">
+            · {PROFILES.length} online
+          </span>
         </div>
-        <p className="mb-6 text-sm text-slate-500">
-          Tap any profile or task to start earning now.
-        </p>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PROFILES.map((profile) => (
-            <ProfileCard
-              key={profile.id}
-              profile={profile}
-              isTyping={typingIds.has(profile.id)}
-              onOpenModal={() => setSelectedTaskProfile(profile)}
-            />
-          ))}
-        </div>
-
-        <div className="mt-8 text-center">
-          <Link
-            href={TASK_ROUTE}
-            className="inline-flex items-center gap-1 text-sm font-medium text-teal-700 underline decoration-teal-300 underline-offset-4 hover:text-teal-800"
-          >
-            👉 + 58 more active — join to chat
-          </Link>
-        </div>
+        <Link
+          href={TASK_ROUTE}
+          className="text-xs font-semibold text-brand hover:underline"
+        >
+          +58 more →
+        </Link>
       </div>
 
-      {selectedTaskProfile && (
-        <TaskModal
-          profile={selectedTaskProfile}
-          onClose={() => setSelectedTaskProfile(null)}
-        />
+      <div
+        className={
+          compact
+            ? "grid grid-cols-2 gap-3"
+            : "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        }
+      >
+        {(compact ? PROFILES.slice(0, 6) : PROFILES).map((p) => (
+          <ProfileCard
+            key={p.id}
+            profile={p}
+            isTyping={typingIds.has(p.id)}
+            onOpenModal={() => setSelected(p)}
+          />
+        ))}
+      </div>
+    </>
+  );
+
+  if (compact) {
+    return (
+      <>
+        <div className="rounded-3xl border border-border-brand bg-background p-4 shadow-xl shadow-brand/10">
+          {cards}
+        </div>
+        {selected && (
+          <TaskModal profile={selected} onClose={() => setSelected(null)} />
+        )}
+      </>
+    );
+  }
+
+  return (
+    <section className="bg-background-muted px-4 py-10 sm:px-8">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-1 flex items-center gap-2">
+          <MessageCircle className="h-6 w-6 text-brand" strokeWidth={1.8} />
+          <h2 className="font-heading text-2xl font-black text-foreground">
+            Live foreigners online
+          </h2>
+        </div>
+        <p className="mb-6 text-sm text-foreground-muted">
+          Tap any profile to view the chat task, then unlock your account to
+          start.
+        </p>
+        {cards}
+      </div>
+      {selected && (
+        <TaskModal profile={selected} onClose={() => setSelected(null)} />
       )}
-    </div>
+    </section>
   );
 }
 
@@ -349,7 +372,7 @@ function ProfileCard({
   onOpenModal: () => void;
 }) {
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-md">
+    <div className="flex flex-col justify-between rounded-2xl border border-border-brand bg-background p-4 shadow-sm transition-all hover:shadow-md">
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -357,51 +380,48 @@ function ProfileCard({
               <img
                 src={profile.avatar}
                 alt={profile.name}
-                className="h-12 w-12 rounded-full object-cover"
+                className="h-11 w-11 rounded-full object-cover"
               />
-              <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
+              <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-background bg-accent" />
               {isTyping && (
-                <span className="absolute -top-1 -right-1 h-2.5 w-2.5 animate-ping rounded-full bg-emerald-400" />
+                <span className="absolute -right-1 -top-1 h-2.5 w-2.5 animate-ping rounded-full bg-accent" />
               )}
             </div>
-
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-semibold tracking-wide text-slate-400">
-                  {profile.flag}
-                </span>
-                <span className="font-semibold text-slate-900">
+                <span className="text-[10px]">{profile.flag}</span>
+                <span className="text-sm font-semibold text-foreground">
                   {profile.name}
                 </span>
-                <span className="text-sm text-slate-400">· {profile.age}</span>
+                <span className="text-sm text-foreground-subtle">
+                  · {profile.age}
+                </span>
               </div>
-
               <div className="mt-0.5 h-5 text-xs">
                 {isTyping ? (
-                  <span className="flex items-center gap-1 text-emerald-600 font-medium">
+                  <span className="flex items-center gap-1 font-medium text-accent">
                     <TypingDots />
-                    <span>typing message...</span>
+                    typing…
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1 text-slate-400">
-                    Online & waiting
+                  <span className="text-foreground-subtle">
+                    Online &amp; waiting
                   </span>
                 )}
               </div>
             </div>
           </div>
-
-          <div className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200 shrink-0">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-accent/30 bg-accent-light px-2.5 py-1 text-xs font-semibold text-accent">
             {profile.rateUsd}
-          </div>
+          </span>
         </div>
 
-        <div className="mt-4 rounded-xl bg-slate-50 p-3 border border-slate-100">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-            <Briefcase className="h-3.5 w-3.5 text-slate-400" />
-            <span>Chat Task</span>
+        <div className="mt-4 rounded-xl border border-border-brand bg-background-muted p-3">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-foreground-subtle">
+            <Briefcase className="h-3.5 w-3.5" />
+            <span>Chat task</span>
           </div>
-          <p className="mt-1 text-xs font-medium text-slate-700">
+          <p className="mt-1 text-xs font-medium text-foreground">
             {profile.jobBrief}
           </p>
         </div>
@@ -410,16 +430,16 @@ function ProfileCard({
       <div className="mt-4 flex items-center gap-2">
         <Link
           href={profile.link}
-          className="flex-1 text-center rounded-full bg-teal-700 py-2 text-xs font-semibold text-white hover:bg-teal-800 transition-colors"
+          className="flex-1 rounded-full bg-brand py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
         >
-          Start Chat
+          Start chat
         </Link>
         <button
           type="button"
           onClick={onOpenModal}
-          className="flex-1 rounded-full border border-slate-200 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+          className="flex-1 rounded-full border border-border-brand py-2 text-xs font-semibold text-foreground transition-colors hover:bg-background-muted"
         >
-          View Task
+          View task
         </button>
       </div>
     </div>
@@ -434,39 +454,40 @@ function TaskModal({
   onClose: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+      <div className="relative w-full max-w-lg rounded-3xl bg-background p-6 shadow-2xl">
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+          className="absolute right-4 top-4 rounded-full p-2 text-foreground-subtle hover:bg-background-muted hover:text-foreground"
+          aria-label="Close"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <div className="flex items-center gap-4 border-b border-slate-100 pb-4">
+        <div className="flex items-center gap-4 border-b border-border-brand pb-4">
           <div className="relative">
             <img
               src={profile.avatar}
               alt={profile.name}
               className="h-14 w-14 rounded-full object-cover"
             />
-            <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500" />
+            <span className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-background bg-accent" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-lg font-bold text-slate-900">
+              <h3 className="text-lg font-bold text-foreground">
                 {profile.name}
               </h3>
-              <span className="text-xs font-medium text-slate-500">
-                ({profile.age} y/o · {profile.country} {profile.flag})
+              <span className="text-xs font-medium text-foreground-muted">
+                ({profile.age} · {profile.country} {profile.flag})
               </span>
             </div>
             <div className="mt-1 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200">
+              <span className="inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent-light px-2.5 py-0.5 text-xs font-bold text-accent">
                 {profile.rateUsd}
               </span>
-              <span className="text-xs text-slate-400">
-                Instant M-Pesa Cashout
+              <span className="text-xs text-foreground-subtle">
+                Instant M-Pesa payout
               </span>
             </div>
           </div>
@@ -474,38 +495,36 @@ function TaskModal({
 
         <div className="my-5 space-y-4">
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
-              Task Overview
+            <h4 className="mb-1 text-xs font-semibold uppercase tracking-wider text-foreground-subtle">
+              Task overview
             </h4>
-            <p className="text-sm text-slate-700 leading-relaxed">
+            <p className="text-sm leading-relaxed text-foreground-muted">
               {profile.fullDescription}
             </p>
           </div>
-
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-              Preferred Conversation Topics
+            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-foreground-subtle">
+              Preferred topics
             </h4>
             <div className="flex flex-wrap gap-2">
               {profile.topics.map((topic) => (
                 <span
                   key={topic}
-                  className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
+                  className="rounded-lg bg-background-muted px-2.5 py-1 text-xs font-medium text-foreground"
                 >
                   {topic}
                 </span>
               ))}
             </div>
           </div>
-
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-              Task Requirements
+            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-foreground-subtle">
+              Requirements
             </h4>
-            <ul className="space-y-1.5 text-xs text-slate-600">
+            <ul className="space-y-1.5 text-xs text-foreground-muted">
               {profile.requirements.map((req) => (
                 <li key={req} className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" />
                   <span>{req}</span>
                 </li>
               ))}
@@ -517,15 +536,15 @@ function TaskModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-full border border-slate-200 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            className="flex-1 rounded-full border border-border-brand py-2.5 text-xs font-semibold text-foreground-muted hover:bg-background-muted"
           >
             Cancel
           </button>
           <Link
             href={profile.link}
-            className="flex-1 text-center rounded-full bg-teal-700 py-2.5 text-xs font-semibold text-white hover:bg-teal-800 transition-colors shadow-sm"
+            className="flex-1 rounded-full bg-cta py-2.5 text-center text-xs font-extrabold text-white shadow-sm transition hover:bg-cta-hover"
           >
-            Accept & Start Chat
+            Unlock &amp; start chat
           </Link>
         </div>
       </div>
@@ -536,9 +555,9 @@ function TaskModal({
 function TypingDots() {
   return (
     <span className="flex items-center gap-0.5">
-      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-emerald-500 [animation-delay:-0.3s]" />
-      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-emerald-500 [animation-delay:-0.15s]" />
-      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-emerald-500" />
+      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-accent [animation-delay:-0.3s]" />
+      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-accent [animation-delay:-0.15s]" />
+      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-accent" />
     </span>
   );
 }

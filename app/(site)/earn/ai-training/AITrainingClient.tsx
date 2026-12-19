@@ -1,32 +1,33 @@
 "use client";
 
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
+import { ArrowRight, Lock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import LiveAITraining from "@/app/components/LiveAITraining";
 
 // ─── Accordion ───────────────────────────────────────────────────────────────
 
 function ObjAccordion({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-border-brand bg-background shadow-sm">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-5 py-4 text-left transition-colors hover:bg-gray-50"
+        className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-background-muted"
       >
-        <span className="font-semibold text-gray-900 text-sm sm:text-base pr-4">
+        <span className="pr-4 text-sm font-semibold text-foreground sm:text-base">
           {q}
         </span>
         <span
-          className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 ${
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-200 ${
             open
-              ? "bg-violet-500 text-white rotate-45"
-              : "bg-gray-100 text-gray-500"
+              ? "rotate-45 bg-brand text-white"
+              : "bg-background-muted text-foreground-subtle"
           }`}
         >
           <svg
-            className="w-4 h-4"
+            className="h-4 w-4"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -41,8 +42,8 @@ function ObjAccordion({ q, a }: { q: string; a: string }) {
         </span>
       </button>
       {open && (
-        <div className="px-5 pb-5 animate-in fade-in slide-in-from-top-1 duration-200">
-          <p className="text-gray-500 text-sm leading-relaxed">{a}</p>
+        <div className="px-5 pb-5">
+          <p className="text-sm leading-relaxed text-foreground-muted">{a}</p>
         </div>
       )}
     </div>
@@ -70,8 +71,6 @@ interface LocalizationConfig {
   wallet: string;
   fxFromKES: number;
   heroSubText: string;
-  dialectNote: string;
-  tasksSectionNote: string;
   legitimacyNote: string;
   payoutRailsDetail: string;
   howItWorks: { title: string; body: string }[];
@@ -97,7 +96,7 @@ const BASE_TASKS: AITask[] = [
     category: "Response rating",
     title: "Rate AI answers for accuracy",
     description:
-      "Read an AI-generated answer, score it against a rubric (accuracy, helpfulness, naturalness). Approved feedback loops back to the model.",
+      "Read an AI-generated answer and score it on accuracy, helpfulness and naturalness against a rubric.",
     payPerTask: 120,
     estMinutes: 4,
     difficulty: "Beginner",
@@ -106,11 +105,11 @@ const BASE_TASKS: AITask[] = [
   },
   {
     id: "label-image",
-    client: "Vision Research Team",
+    client: "Vision Research",
     category: "Data labelling",
     title: "Image classification labels",
     description:
-      "Tag images with object categories and attributes. Clear instructions, simple interface. High volume, fast throughput.",
+      "Tag images with object categories and attributes. Clear instructions, simple interface.",
     payPerTask: 150,
     estMinutes: 5,
     difficulty: "Beginner",
@@ -123,7 +122,7 @@ const BASE_TASKS: AITask[] = [
     category: "Conversational training",
     title: "Probe a chatbot's responses",
     description:
-      "Chat with a model using normal questions to test its boundaries. Flag inconsistencies, note weak spots.",
+      "Chat with a model using normal questions. Flag inconsistencies, note weak spots.",
     payPerTask: 100,
     estMinutes: 6,
     difficulty: "Beginner",
@@ -162,7 +161,7 @@ const BASE_TASKS: AITask[] = [
     category: "Verification",
     title: "Verify academic answer correctness",
     description:
-      "Read a model's answer to a curriculum question. Verify factual accuracy against source documents.",
+      "Verify factual accuracy of a model's answer against source documents.",
     payPerTask: 180,
     estMinutes: 8,
     difficulty: "Intermediate",
@@ -176,7 +175,7 @@ const LANGUAGE_TASK: Record<"kenya" | "uganda" | "ghana", Partial<AITask>> = {
     client: "Language AI",
     title: "Rewrite outputs in Swahili",
     description:
-      "When an AI response sounds unnatural in Swahili, rewrite it the way a native speaker would actually say it.",
+      "Correct unnatural Swahili phrasing in AI outputs. Match native tone, idioms, and local speech patterns.",
     payPerTask: 200,
     urgency: "Premium",
   },
@@ -205,33 +204,30 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     wallet: "M-Pesa",
     fxFromKES: 1,
     heroSubText: "Instant M-Pesa payouts · No experience needed",
-    dialectNote: "Your Swahili, your slang, your clarity.",
-    tasksSectionNote:
-      "Your real responses help train models to understand how Kenyans actually talk.",
     legitimacyNote:
       "Kenya's fast-growing digital economy and high English proficiency make Kenyan contributors prime candidates for training global AI models. All you need is a stable connection (Safaricom, Airtel, or Telkom) and a modern browser — no coding required.",
     payoutRailsDetail:
       "M-Pesa alongside standard bank transfers, converting cleanly into KES",
     howItWorks: [
       {
-        title: "1. Sign up",
-        body: "Create your account, verify your phone. No fees, no CV, no interview. Active within minutes.",
+        title: "1. Create your account",
+        body: "Sign up from your phone and verify it — no CV, no interview.",
       },
       {
-        title: "2. Complete paid training",
-        body: "A short guided module (under an hour) shows you how rating, rewriting, and labelling work. This training is compensated.",
+        title: "2. Complete the starter module",
+        body: "A short guided module (under an hour) walks through rating, rewriting, and labelling.",
       },
       {
         title: "3. Pick tasks from the queue",
-        body: "Live task queue opens up: rating AI answers, rewriting weak ones, labelling content, or probing a model. Each task takes 3–10 minutes.",
+        body: "Live queue: rate AI answers, rewrite weak ones, label content, or probe a model. 3–10 min per task.",
       },
       {
         title: "4. Quality review loop",
-        body: "A sample of your work is checked against guidelines. If ratings drift, you get specific feedback — a learning loop, not a one-strike system.",
+        body: "A sample of your work is checked against guidelines. Feedback helps recalibrate — a learning loop, not a one-strike system.",
       },
       {
         title: "5. Withdraw to M-Pesa",
-        body: "Approved tasks hit your balance instantly. Withdraw on your schedule — no monthly payroll cycle.",
+        body: "Approved tasks hit your balance instantly. Withdraw on your schedule.",
       },
     ],
     earningsTiers: [
@@ -253,16 +249,16 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     ],
     objections: [
       {
-        q: "Is AI data annotation available in Kenya?",
-        a: "Yes — 100% available across Nairobi, Mombasa, Kisumu, and every county in between. No VPN required, and no recurring charges.",
+        q: "Is data labelling available in Kenya?",
+        a: "Yes — 100% available across Nairobi, Mombasa, Kisumu, and every county in between. No VPN required.",
       },
       {
-        q: "How do data annotation jobs work from home in Kenya?",
+        q: "How do data labelling jobs work from home in Kenya?",
         a: "Fully remote and flexible around UoN or JKUAT classes, or other freelance work. Tasks run on laptop or smartphone with low-data modes for Safaricom, Airtel, or Telkom.",
       },
       {
-        q: "Are these paid training jobs, and how do I get paid in KES?",
-        a: "Yes — the foundational training is compensated. Once onboarded, earnings withdraw instantly to M-Pesa in Kenyan Shillings.",
+        q: "How do I get paid in KES?",
+        a: "Once onboarded, earnings withdraw instantly to M-Pesa in Kenyan Shillings.",
       },
       {
         q: "This sounds too good to be true — how do I know it's not a scam?",
@@ -285,21 +281,18 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     fxFromKES: 28,
     heroSubText:
       "Easy to join · Instant Mobile Money payouts · No experience needed",
-    dialectNote: "Your local phrasing, your context, your clarity.",
-    tasksSectionNote:
-      "Your real responses help train models to understand localized phrases used across Uganda.",
     legitimacyNote:
       "Uganda's expanding digital transformation and strong English education make Ugandan contributors well-positioned to train AI models. All you need is a reliable connection (MTN or Airtel) and a standard browser.",
     payoutRailsDetail:
       "MTN Mobile Money and Airtel Money alongside standard bank transfers, converting cleanly into UGX",
     howItWorks: [
       {
-        title: "1. Sign up",
-        body: "Create your account, verify your phone. No fees, no CV, no interview.",
+        title: "1. Create your account",
+        body: "Sign up from your phone and verify it — no CV, no interview.",
       },
       {
-        title: "2. Complete paid training",
-        body: "A short guided module covers rating, rewriting, and labelling before you touch live tasks. Compensated.",
+        title: "2. Complete the starter module",
+        body: "A short guided module covers rating, rewriting, and labelling before you touch live tasks.",
       },
       {
         title: "3. Pick tasks from the queue",
@@ -307,7 +300,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       },
       {
         title: "4. Quality review loop",
-        body: "Samples of your work are checked against guidelines. Feedback helps recalibrate — not a one-strike system.",
+        body: "Samples of your work are checked against guidelines. Feedback helps recalibrate.",
       },
       {
         title: "5. Withdraw to Mobile Money",
@@ -333,16 +326,16 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     ],
     objections: [
       {
-        q: "Is AI data annotation available in Uganda?",
-        a: "Fully available across Kampala, Mbarara, Gulu, and the rest of the country. No VPN needed, no recurring charges.",
+        q: "Is data labelling available in Uganda?",
+        a: "Fully available across Kampala, Mbarara, Gulu, and the rest of the country. No VPN needed.",
       },
       {
-        q: "How do data annotation jobs work from home in Uganda?",
+        q: "How do data labelling jobs work from home in Uganda?",
         a: "Fully remote and flexible around Makerere or MUBS lectures. Low-data modes for MTN and Airtel networks.",
       },
       {
-        q: "Are these paid training jobs, and how do I get paid in UGX?",
-        a: "Yes — training is paid. Earnings withdraw instantly to MTN MoMo or Airtel Money in UGX.",
+        q: "How do I get paid in UGX?",
+        a: "Earnings withdraw instantly to MTN MoMo or Airtel Money in UGX.",
       },
       {
         q: "This sounds too good to be true — how do I know it's not a scam?",
@@ -365,21 +358,18 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     fxFromKES: 0.11,
     heroSubText:
       "Easy to join · Instant Mobile Money payouts · No experience needed",
-    dialectNote: "Your local expressions, your context, your clarity.",
-    tasksSectionNote:
-      "Your inputs train AI to accurately process West African English and localized terms.",
     legitimacyNote:
       "Ghana's digital transformation, reliable fintech, and high English fluency make Ghanaian students and young professionals premier candidates for training AI. All you need is a smartphone or laptop and an active MTN, Telecel, or AT connection.",
     payoutRailsDetail:
       "MTN Mobile Money and Telecel Cash alongside direct local bank routing, converting cleanly into GHS",
     howItWorks: [
       {
-        title: "1. Sign up",
-        body: "Create your account, verify your phone. No fees, no CV, no interview.",
+        title: "1. Create your account",
+        body: "Sign up from your phone and verify it — no CV, no interview.",
       },
       {
-        title: "2. Complete paid training",
-        body: "A guided module (under an hour) explains text rating and content labelling. Compensated.",
+        title: "2. Complete the starter module",
+        body: "A guided module (under an hour) explains text rating and content labelling.",
       },
       {
         title: "3. Pick tasks from the queue",
@@ -387,7 +377,7 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
       },
       {
         title: "4. Quality review loop",
-        body: "Samples checked against guidelines. If output drifts, you get feedback to realign — a learning loop, not one-strike.",
+        body: "Samples checked against guidelines. If output drifts, you get feedback to realign.",
       },
       {
         title: "5. Withdraw to Mobile Money",
@@ -413,16 +403,16 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
     ],
     objections: [
       {
-        q: "Is AI data annotation available in Ghana?",
-        a: "100% available across Accra, Kumasi, Tamale, Cape Coast, and all regions. No VPN required, no hidden fees.",
+        q: "Is data labelling available in Ghana?",
+        a: "100% available across Accra, Kumasi, Tamale, Cape Coast, and all regions. No VPN required.",
       },
       {
-        q: "How do data annotation jobs work from home in Ghana?",
+        q: "How do data labelling jobs work from home in Ghana?",
         a: "Work from home or campus — flexible around UG Legon or KNUST classes. Low-data modes conserve MTN or Telecel bundles.",
       },
       {
-        q: "Are these paid training jobs, and how do I get paid in GHS?",
-        a: "Yes — onboarding hours are compensated. Withdraw earnings to MTN MoMo or Telecel Cash in GHS.",
+        q: "How do I get paid in GHS?",
+        a: "Withdraw earnings to MTN MoMo or Telecel Cash in GHS.",
       },
       {
         q: "This sounds too good to be true — how do I know it's not a scam?",
@@ -440,8 +430,6 @@ const GEO_CONTENT: Record<"kenya" | "uganda" | "ghana", LocalizationConfig> = {
   },
 };
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
-
 function formatPayout(kes: number, geo: LocalizationConfig): string {
   const local = kes * geo.fxFromKES;
   if (geo.currency === "KES") return `KES ${Math.round(local)}`;
@@ -451,17 +439,17 @@ function formatPayout(kes: number, geo: LocalizationConfig): string {
 }
 
 const URGENCY_STYLES: Record<AITask["urgency"], string> = {
-  Urgent: "bg-red-100 text-red-700",
-  "High demand": "bg-orange-100 text-orange-700",
-  New: "bg-blue-100 text-blue-700",
-  Consistent: "bg-emerald-100 text-emerald-700",
-  Premium: "bg-amber-100 text-amber-700",
-  Open: "bg-gray-100 text-gray-600",
+  Urgent: "bg-rose-100 text-rose-700",
+  "High demand": "bg-amber-100 text-amber-700",
+  New: "bg-sky-100 text-sky-700",
+  Consistent: "bg-accent-light text-accent",
+  Premium: "bg-violet-100 text-violet-700",
+  Open: "bg-background-muted text-foreground-muted",
 };
 
 const DIFFICULTY_STYLES: Record<AITask["difficulty"], string> = {
-  Beginner: "text-emerald-600",
-  Intermediate: "text-blue-600",
+  Beginner: "text-accent",
+  Intermediate: "text-sky-600",
   Language: "text-violet-600",
 };
 
@@ -469,9 +457,8 @@ const DIFFICULTY_STYLES: Record<AITask["difficulty"], string> = {
 
 function TaskCard({ task, geo }: { task: AITask; geo: LocalizationConfig }) {
   return (
-    <div className="group bg-white rounded-2xl border border-gray-200 hover:border-violet-300 hover:shadow-xl hover:shadow-violet-100/50 transition-all duration-200 overflow-hidden flex flex-col">
-      {/* Thumbnail banner */}
-      <div className="relative h-36 bg-gray-100 overflow-hidden">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-border-brand bg-background transition-all hover:border-brand/40 hover:shadow-xl">
+      <div className="relative h-36 overflow-hidden bg-brand-light">
         <Image
           src={task.thumbnail}
           alt={`${task.category} — ${task.title}`}
@@ -480,51 +467,40 @@ function TaskCard({ task, geo }: { task: AITask; geo: LocalizationConfig }) {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-
-        {/* Category + urgency pills on image */}
-        <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
-          <span className="text-[10px] font-semibold text-white bg-black/40 backdrop-blur-sm px-2 py-0.5 rounded-full uppercase tracking-wider">
-            {task.category}
-          </span>
-        </div>
-        <div className="absolute top-2.5 right-2.5">
-          <span
-            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-              URGENCY_STYLES[task.urgency]
-            }`}
-          >
-            {task.urgency}
-          </span>
-        </div>
-
-        {/* Payout badge pinned bottom-left of image */}
-        <div className="absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-sm rounded-md px-2 py-1 shadow-sm">
-          <div className="text-[9px] font-medium text-gray-500 leading-none">
+        <span className="absolute left-2.5 top-2.5 rounded-full bg-black/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+          {task.category}
+        </span>
+        <span
+          className={`absolute right-2.5 top-2.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${URGENCY_STYLES[task.urgency]}`}
+        >
+          {task.urgency}
+        </span>
+        <div className="absolute bottom-2.5 left-2.5 rounded-md bg-background/95 px-2 py-1 shadow-sm backdrop-blur-sm">
+          <div className="text-[9px] font-medium leading-none text-foreground-subtle">
             Payout
           </div>
-          <div className="text-sm font-extrabold text-emerald-600 leading-tight">
+          <div className="text-sm font-extrabold leading-tight text-accent">
             {formatPayout(task.payPerTask, geo)}
-            <span className="text-[9px] font-normal text-gray-400"> /task</span>
+            <span className="text-[9px] font-normal text-foreground-subtle">
+              {" "}
+              /task
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Body */}
-      <div className="p-4 flex flex-col flex-1">
-        <h3 className="text-sm font-bold text-gray-900 leading-snug mb-1 group-hover:text-violet-600 transition-colors">
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="mb-1 text-sm font-bold leading-snug text-foreground transition-colors group-hover:text-brand">
           {task.title}
         </h3>
-        <p className="text-[11px] text-gray-400 mb-2">{task.client}</p>
-
-        <p className="text-xs text-gray-500 leading-relaxed mb-3 flex-1 line-clamp-2">
+        <p className="mb-2 text-[11px] text-foreground-subtle">{task.client}</p>
+        <p className="mb-3 line-clamp-2 flex-1 text-xs leading-relaxed text-foreground-muted">
           {task.description}
         </p>
-
-        {/* Meta row */}
-        <div className="flex items-center justify-between text-[11px] mb-3 pt-3 border-t border-gray-100">
-          <span className="text-gray-400 inline-flex items-center gap-1">
+        <div className="mb-3 flex items-center justify-between border-t border-border-brand pt-3 text-[11px]">
+          <span className="inline-flex items-center gap-1 text-foreground-subtle">
             <svg
-              className="w-3 h-3"
+              className="h-3 w-3"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -544,19 +520,18 @@ function TaskCard({ task, geo }: { task: AITask; geo: LocalizationConfig }) {
             {task.difficulty}
           </span>
         </div>
-
         <Link
-          href={VELLOEARN_REGISTER_URL}
-          className="block text-center bg-gray-900 hover:bg-violet-500 text-white text-xs font-bold py-2.5 rounded-lg transition-colors"
+          href="/go/data-labelling-account"
+          className="block rounded-lg bg-brand py-2.5 text-center text-xs font-bold text-white transition-colors hover:bg-brand-hover"
         >
-          Apply for this task
+          Start this task
         </Link>
       </div>
     </div>
   );
 }
 
-// ─── Trust bar — real reviewer avatars ───────────────────────────────────────
+// ─── Reviewer avatars ────────────────────────────────────────────────────────
 
 function ReviewerAvatars() {
   const faces = [
@@ -572,11 +547,11 @@ function ReviewerAvatars() {
         {faces.map((src, i) => (
           <div
             key={i}
-            className="relative w-9 h-9 rounded-full border-2 border-white overflow-hidden bg-gray-200"
+            className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-background bg-brand-light"
           >
             <Image
               src={src}
-              alt={`Active reviewer ${i + 1}`}
+              alt={`Contributor ${i + 1}`}
               fill
               className="object-cover"
               sizes="36px"
@@ -585,8 +560,8 @@ function ReviewerAvatars() {
         ))}
       </div>
       <div className="text-xs">
-        <div className="font-semibold text-gray-900">1,200+ contributors</div>
-        <div className="text-gray-400">active this week</div>
+        <div className="font-semibold text-foreground">1,200+ contributors</div>
+        <div className="text-foreground-subtle">active this week</div>
       </div>
     </div>
   );
@@ -602,29 +577,26 @@ export default function AITrainingClient({
   countryTarget,
 }: AITrainingClientProps) {
   const geo = GEO_CONTENT[countryTarget];
-
-  const tasks: AITask[] = BASE_TASKS.map((t) =>
+  const tasks = BASE_TASKS.map((t) =>
     t.id === "swahili-rewrite" ? { ...t, ...LANGUAGE_TASK[countryTarget] } : t,
   );
 
   return (
-    <main className="bg-gray-50 min-h-screen">
+    <main className="min-h-screen bg-background-muted">
       {/* ── 1. HERO ──────────────────────────────────────────────────────── */}
-      <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-20 overflow-hidden bg-gradient-to-br from-violet-50 via-white to-indigo-50">
-        {/* Decorative blobs */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-violet-200/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-indigo-200/20 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 pointer-events-none" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-background-muted via-background to-background-muted pb-16 pt-12 sm:pb-20 sm:pt-20">
+        <div className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/2 translate-x-1/3 rounded-full bg-brand-light/40 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 -translate-x-1/4 translate-y-1/3 rounded-full bg-accent-light/50 blur-3xl" />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            {/* Left text */}
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-600 mb-6 transition"
+                className="mb-6 inline-flex items-center gap-1.5 text-sm text-foreground-subtle transition hover:text-foreground"
               >
                 <svg
-                  className="w-4 h-4"
+                  className="h-4 w-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -639,34 +611,34 @@ export default function AITrainingClient({
                 Back to VelloEarn
               </Link>
 
-              <div className="inline-flex items-center gap-2 bg-violet-50 border border-violet-100 text-violet-600 text-xs font-bold px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider">
-                🤖 AI Training · Fast growing
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border-brand bg-background px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-brand">
+                🤖 Data Labelling · Train AI
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight mb-5">
+              <h1 className="font-heading mb-5 text-3xl font-black leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
                 Train AI models —{" "}
-                <span className="text-violet-500">from your phone.</span>
+                <span className="text-accent">from your phone.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-gray-500 leading-relaxed mb-3">
+              <p className="mb-3 text-base leading-relaxed text-foreground-muted sm:text-lg">
                 AI systems learn from human feedback. Your judgment is the raw
                 material. Pick a task, complete it, get paid.
               </p>
 
-              <p className="text-sm text-gray-400 mb-8">
+              <p className="mb-8 text-sm text-foreground-subtle">
                 {geo.heroSubText} · {geo.wallet}
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 mb-8">
+              <div className="mb-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href={VELLOEARN_REGISTER_URL}
-                  className="bg-violet-500 hover:bg-violet-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-violet-200 transition-all hover:scale-105 active:scale-95 text-center"
+                  href="/go/data-labelling-account"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-cta/25 transition-all hover:scale-105 hover:bg-cta-hover active:scale-95"
                 >
-                  Browse Open Tasks →
+                  Browse open tasks <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href="#tasks"
-                  className="bg-white hover:bg-gray-50 text-gray-600 font-semibold text-base px-8 py-4 rounded-full border border-gray-200 shadow-sm transition-all hover:scale-105 active:scale-95 text-center"
+                  className="inline-flex items-center justify-center rounded-full border border-border-brand bg-background px-8 py-4 text-base font-bold text-brand shadow-sm transition-all hover:scale-105 hover:bg-brand-light active:scale-95"
                 >
                   See tasks below ↓
                 </a>
@@ -675,47 +647,9 @@ export default function AITrainingClient({
               <ReviewerAvatars />
             </div>
 
-            {/* Right — hero image collage */}
-            <div className="relative hidden lg:block h-[440px]">
-              {/* Main image */}
-              <div className="absolute top-0 right-0 w-[280px] h-[360px] rounded-3xl overflow-hidden shadow-2xl shadow-violet-200/50 rotate-2">
-                <Image
-                  src="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=600&h=800&fit=crop&q=80"
-                  alt="Contributor working on AI tasks from a phone"
-                  fill
-                  className="object-cover"
-                  sizes="280px"
-                  priority
-                />
-              </div>
-
-              {/* Secondary image */}
-              <div className="absolute bottom-0 left-0 w-[240px] h-[280px] rounded-3xl overflow-hidden shadow-2xl shadow-violet-200/50 -rotate-3 border-4 border-white">
-                <Image
-                  src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=500&h=600&fit=crop&q=80"
-                  alt="Data annotation task interface"
-                  fill
-                  className="object-cover"
-                  sizes="240px"
-                  priority
-                />
-              </div>
-
-              {/* Floating stat card */}
-              <div className="absolute bottom-16 right-4 bg-white rounded-2xl shadow-xl p-4 border border-gray-100 w-[200px]">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                  <span className="text-[10px] font-semibold text-gray-900 uppercase tracking-wider">
-                    Live now
-                  </span>
-                </div>
-                <div className="text-2xl font-extrabold text-gray-900">
-                  {formatPayout(120, geo)}
-                </div>
-                <div className="text-[11px] text-gray-400">
-                  avg. per completed task
-                </div>
-              </div>
+            {/* Live AI tasks panel */}
+            <div className="relative hidden lg:block">
+              <LiveAITraining />
             </div>
           </div>
         </div>
@@ -724,43 +658,43 @@ export default function AITrainingClient({
       {/* ── 2. TASK CARDS ────────────────────────────────────────────────── */}
       <section
         id="tasks"
-        className="py-16 sm:py-20 bg-white border-t border-gray-100"
+        className="border-t border-border-brand bg-background py-16 sm:py-20"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-violet-500 font-semibold text-xs uppercase tracking-wider mb-2">
+              <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-brand">
                 Live in {geo.countryName}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+              <h2 className="font-heading text-2xl font-black tracking-tight text-foreground sm:text-3xl">
                 Open AI tasks
               </h2>
-              <p className="text-gray-500 text-sm mt-2 max-w-xl">
+              <p className="mt-2 max-w-xl text-sm text-foreground-muted">
                 Each listing shows the exact client, payout, and time
-                commitment. Pick one that fits your style and apply.
+                commitment. Pick one that fits your style.
               </p>
             </div>
-            <div className="text-sm text-gray-500 shrink-0">
-              <span className="font-semibold text-gray-900">
+            <div className="shrink-0 text-sm text-foreground-muted">
+              <span className="font-semibold text-foreground">
                 {tasks.length}
               </span>{" "}
               open roles
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {tasks.map((task) => (
               <TaskCard key={task.id} task={task} geo={geo} />
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
+          <div className="mt-8 flex flex-col items-center justify-between gap-3 text-xs text-foreground-subtle sm:flex-row">
             <p>
               Payouts shown are per completed task. Quality approval required.
             </p>
             <Link
-              href={VELLOEARN_REGISTER_URL}
-              className="font-semibold text-violet-500 hover:text-violet-600 transition-colors"
+              href="/go/data-labelling-account"
+              className="font-semibold text-brand hover:underline"
             >
               See all open tasks →
             </Link>
@@ -769,13 +703,13 @@ export default function AITrainingClient({
       </section>
 
       {/* ── 3. HOW IT WORKS ──────────────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 bg-white border-t border-gray-100">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <section className="border-t border-border-brand bg-background py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="mb-12">
-            <p className="text-violet-500 font-semibold text-xs uppercase tracking-wider mb-2">
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-brand">
               From application to payout
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="font-heading text-2xl font-black tracking-tight text-foreground sm:text-3xl">
               How it actually works, step by step
             </h2>
           </div>
@@ -783,16 +717,16 @@ export default function AITrainingClient({
             {geo.howItWorks.map((step, i) => (
               <div
                 key={step.title}
-                className="bg-gray-50 rounded-2xl p-6 border border-gray-100 flex gap-5 items-start"
+                className="flex items-start gap-5 rounded-2xl border border-border-brand bg-background-muted p-6"
               >
-                <div className="shrink-0 w-10 h-10 rounded-xl bg-violet-500 text-white font-extrabold text-sm flex items-center justify-center">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-extrabold text-white">
                   {i + 1}
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 text-base mb-1">
+                  <h3 className="mb-1 text-base font-bold text-foreground">
                     {step.title}
                   </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">
+                  <p className="text-sm leading-relaxed text-foreground-muted">
                     {step.body}
                   </p>
                 </div>
@@ -801,68 +735,55 @@ export default function AITrainingClient({
           </div>
           <div className="mt-10 text-center">
             <Link
-              href={VELLOEARN_REGISTER_URL}
-              className="inline-block bg-violet-500 hover:bg-violet-600 text-white font-bold text-base px-10 py-4 rounded-full shadow-lg shadow-violet-200 transition-all hover:scale-105 active:scale-95"
+              href="/go/data-labelling-account"
+              className="inline-block rounded-full bg-cta px-10 py-4 text-base font-extrabold text-white shadow-lg shadow-cta/25 transition-all hover:scale-105 hover:bg-cta-hover active:scale-95"
             >
-              Browse Open Tasks →
+              Browse open tasks →
             </Link>
           </div>
         </div>
       </section>
 
-      {/* ── 4. DEEP CONTEXT (with side image) ────────────────────────────── */}
-      <section className="py-16 sm:py-20 bg-white border-t border-gray-100">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="grid md:grid-cols-2 gap-10 items-center">
+      {/* ── 4. DEEP CONTEXT ──────────────────────────────────────────────── */}
+      <section className="border-t border-border-brand bg-background py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="grid items-center gap-10 md:grid-cols-2">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-5">
+              <h2 className="font-heading mb-5 text-2xl font-black text-foreground sm:text-3xl">
                 Why global AI companies hire remote contributors in{" "}
                 {geo.countryName}
               </h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
+              <p className="mb-4 leading-relaxed text-foreground-muted">
                 AI models like ChatGPT, Claude, and specialized regional engines
                 don&apos;t inherently understand local context, dialects, or
                 cultural nuance. To make these systems useful for regional
-                users, tech companies rely on a process called{" "}
-                <strong>
+                users, tech companies rely on{" "}
+                <strong className="text-foreground">
                   RLHF (Reinforcement Learning from Human Feedback)
                 </strong>
                 .
               </p>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                By joining VelloEarn&apos;s AI task community, you become an
-                essential link in that loop — verifying generated content,
+              <p className="mb-6 leading-relaxed text-foreground-muted">
+                By joining VelloEarn&apos;s data labelling community, you become
+                an essential link in that loop — verifying generated content,
                 correcting broken logic, and tagging colloquial data strings
                 drawn from everyday {geo.countryName} usage.
               </p>
 
-              <h3 className="text-base font-bold text-gray-900 mb-2">
-                Does data annotation work in {geo.countryName}?
+              <h3 className="mb-2 text-base font-bold text-foreground">
+                Does data labelling work in {geo.countryName}?
               </h3>
-              <p className="text-sm text-gray-500 leading-relaxed mb-4">
+              <p className="mb-4 text-sm leading-relaxed text-foreground-muted">
                 {geo.legitimacyNote}
               </p>
 
-              <div className="flex items-center gap-2 text-xs text-violet-600 font-semibold">
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                  />
-                </svg>
+              <div className="flex items-center gap-2 text-xs font-semibold text-brand">
+                <Lock className="h-4 w-4" />
                 Payouts withdraw through {geo.payoutRailsDetail}
               </div>
             </div>
 
-            {/* Side image */}
-            <div className="relative h-[420px] rounded-3xl overflow-hidden shadow-xl shadow-violet-100">
+            <div className="relative h-[420px] overflow-hidden rounded-3xl shadow-xl">
               <Image
                 src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=800&fit=crop&q=80"
                 alt="Remote workers collaborating on AI training tasks"
@@ -870,20 +791,20 @@ export default function AITrainingClient({
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-violet-900/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5">
-                <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-4">
-                  <div className="text-[10px] font-semibold text-violet-600 uppercase tracking-wider mb-1">
+                <div className="rounded-2xl bg-background/95 p-4 backdrop-blur-sm">
+                  <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-accent">
                     Contributor average
                   </div>
-                  <div className="text-xl font-extrabold text-gray-900">
+                  <div className="font-heading text-xl font-extrabold text-foreground">
                     {formatPayout(340, geo)}
-                    <span className="text-xs font-normal text-gray-500">
+                    <span className="text-xs font-normal text-foreground-muted">
                       {" "}
                       /day
                     </span>
                   </div>
-                  <div className="text-[11px] text-gray-400 mt-0.5">
+                  <div className="mt-0.5 text-[11px] text-foreground-subtle">
                     at 20–30 tasks/day
                   </div>
                 </div>
@@ -894,46 +815,47 @@ export default function AITrainingClient({
       </section>
 
       {/* ── 5. EARNINGS ──────────────────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 bg-gray-50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <section className="border-t border-border-brand bg-background-muted py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="mb-10">
-            <p className="text-violet-500 font-semibold text-xs uppercase tracking-wider mb-2">
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-brand">
               Earning potential
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="font-heading text-2xl font-black tracking-tight text-foreground sm:text-3xl">
               Real numbers. No fluff.
             </h2>
-            <p className="text-gray-500 text-sm mt-2 max-w-xl">
+            <p className="mt-2 max-w-xl text-sm text-foreground-muted">
               Based on actual contributor output in {geo.currency}. What you
               make depends on how many tasks you complete.
             </p>
           </div>
-          <div className="grid sm:grid-cols-3 gap-4">
+
+          <div className="grid gap-4 sm:grid-cols-3">
             {geo.earningsTiers.map((tier, i) => (
               <div
                 key={i}
-                className={`rounded-2xl p-6 border text-center ${
+                className={`rounded-2xl border p-6 text-center ${
                   i === 2
-                    ? "bg-violet-500 border-violet-400 text-white shadow-xl shadow-violet-200"
-                    : "bg-white border-gray-100"
+                    ? "border-brand bg-gradient-to-br from-brand-dark to-brand text-white shadow-xl shadow-brand/25"
+                    : "border-border-brand bg-background"
                 }`}
               >
                 <p
-                  className={`text-xs font-semibold uppercase tracking-wider mb-3 ${
-                    i === 2 ? "text-violet-200" : "text-gray-400"
+                  className={`mb-3 text-xs font-semibold uppercase tracking-wider ${
+                    i === 2 ? "text-brand-light" : "text-foreground-subtle"
                   }`}
                 >
                   {tier.label}
                 </p>
                 <p
-                  className={`text-2xl font-extrabold mb-1 ${
-                    i === 2 ? "text-white" : "text-gray-900"
+                  className={`font-heading mb-1 text-2xl font-black ${
+                    i === 2 ? "text-white" : "text-foreground"
                   }`}
                 >
                   {tier.range}
                 </p>
                 <p
-                  className={`text-xs ${i === 2 ? "text-violet-200" : "text-gray-400"}`}
+                  className={`text-xs ${i === 2 ? "text-brand-light/80" : "text-foreground-subtle"}`}
                 >
                   {tier.note}
                 </p>
@@ -944,13 +866,13 @@ export default function AITrainingClient({
       </section>
 
       {/* ── 6. FAQ ───────────────────────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 bg-gray-50 border-t border-gray-100">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
+      <section className="border-t border-border-brand bg-background-muted py-16 sm:py-20">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6">
           <div className="mb-10">
-            <p className="text-violet-500 font-semibold text-xs uppercase tracking-wider mb-2">
+            <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-brand">
               Real talk
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="font-heading text-2xl font-black tracking-tight text-foreground sm:text-3xl">
               Common questions
             </h2>
           </div>
@@ -960,63 +882,61 @@ export default function AITrainingClient({
             ))}
           </div>
           <div className="mt-8 text-center">
-            <a
-              href={VELLOEARN_REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-violet-600 font-semibold text-sm hover:text-violet-700 transition inline-flex items-center gap-1"
+            <Link
+              href="/tracks"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
             >
-              Still have questions? Ask us directly →
-            </a>
+              Explore other tracks →
+            </Link>
           </div>
         </div>
       </section>
 
       {/* ── 7. CROSS-FUNNEL BRIDGE ───────────────────────────────────────── */}
-      <section className="py-16 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <p className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-6 text-center">
+      <section className="border-t border-border-brand bg-background py-16">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="mb-6 text-center text-sm font-semibold uppercase tracking-wider text-foreground-subtle">
             Also earning on VelloEarn
           </p>
-          <div className="grid sm:grid-cols-3 gap-4">
+          <div className="grid gap-4 sm:grid-cols-3">
             {[
               {
-                icon: "🏨",
-                title: "Hotel Reviews",
-                desc: "Review real hotels and lodges. Earn per approved review.",
-                href: "/earn/hotel-reviews",
-                tag: "New",
-              },
-              {
                 icon: "💬",
-                title: "Remote Chat Work",
-                desc: "Customer support and moderation tasks for global brands.",
-                href: "/earn/chatting",
+                title: "Chatting with Foreigners",
+                desc: "Reply to real people abroad and get paid per chat.",
+                href: "/go/chatting-with-foreigners",
                 tag: "Popular",
               },
               {
+                icon: "🛡️",
+                title: "Chat Moderation",
+                desc: "Review flagged chats. Highest payout tier.",
+                href: "/go/chat-moderation-account",
+                tag: "Highest payout",
+              },
+              {
                 icon: "📋",
-                title: "Surveys",
-                desc: "Share opinions on products and brands. Quick tasks, quick pay.",
-                href: "/earn/surveys",
-                tag: "Quick start",
+                title: "Paid Surveys",
+                desc: "Short consumer surveys. Quickest cashout.",
+                href: "/go/surveys-account",
+                tag: "Quickest",
               },
             ].map((m) => (
               <Link
                 key={m.href}
                 href={m.href}
-                className="group bg-gray-50 hover:bg-violet-50 border border-gray-100 hover:border-violet-200 rounded-2xl p-5 transition-all duration-200"
+                className="group rounded-2xl border border-border-brand bg-background-muted p-5 transition-all hover:border-brand/40"
               >
-                <div className="flex items-center justify-between mb-3">
+                <div className="mb-3 flex items-center justify-between">
                   <span className="text-2xl">{m.icon}</span>
-                  <span className="text-xs bg-white text-gray-500 font-medium px-2 py-0.5 rounded-full border border-gray-200">
+                  <span className="rounded-full border border-border bg-background px-2 py-0.5 text-xs font-medium text-foreground-muted">
                     {m.tag}
                   </span>
                 </div>
-                <h3 className="font-bold text-gray-900 text-sm mb-1 group-hover:text-violet-600 transition-colors">
+                <h3 className="mb-1 text-sm font-bold text-foreground transition-colors group-hover:text-brand">
                   {m.title}
                 </h3>
-                <p className="text-xs text-gray-500 leading-relaxed">
+                <p className="text-xs leading-relaxed text-foreground-muted">
                   {m.desc}
                 </p>
               </Link>
@@ -1026,8 +946,7 @@ export default function AITrainingClient({
       </section>
 
       {/* ── 8. FINAL CTA ─────────────────────────────────────────────────── */}
-      <section className="relative py-16 sm:py-20 overflow-hidden">
-        {/* Background image with violet overlay */}
+      <section className="relative overflow-hidden py-16 sm:py-20">
         <div className="absolute inset-0">
           <Image
             src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1600&h=600&fit=crop&q=80"
@@ -1036,24 +955,24 @@ export default function AITrainingClient({
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-700/95 to-indigo-800/95" />
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-dark/95 to-brand/90" />
         </div>
 
-        <div className="relative z-10 max-w-xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+        <div className="relative z-10 mx-auto max-w-xl px-4 text-center sm:px-6">
+          <h2 className="font-heading mb-4 text-3xl font-black text-white sm:text-4xl">
             Pick a task. Start earning this week.
           </h2>
-          <p className="text-violet-100 mb-8 leading-relaxed">
-            Easy to join. No experience needed. Your first completed task could
+          <p className="mb-8 leading-relaxed text-brand-light/90">
+            Easy to start. No experience needed. Your first completed task could
             be your first payout.
           </p>
           <Link
-            href={VELLOEARN_REGISTER_URL}
-            className="inline-block bg-white text-violet-600 font-bold text-base px-10 py-4 rounded-full shadow-xl hover:scale-105 active:scale-95 transition-all"
+            href="/go/data-labelling-account"
+            className="inline-block rounded-full bg-cta px-10 py-4 text-base font-extrabold text-white shadow-xl transition-all hover:scale-105 hover:bg-cta-hover active:scale-95"
           >
-            Browse Open Tasks →
+            Browse open tasks →
           </Link>
-          <p className="text-violet-200 text-xs mt-4">
+          <p className="mt-4 text-xs text-brand-light/70">
             Instant {geo.wallet} payouts · No experience needed
           </p>
         </div>

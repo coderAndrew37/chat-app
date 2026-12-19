@@ -11,9 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const CHECKOUT_BASE =
-  process.env.NEXT_PUBLIC_CHECKOUT_BASE_URL ?? "https://www.lipwahub.site";
-const LABEL_CHECKOUT_URL = `${CHECKOUT_BASE}/signup?product=data-labelling-account`;
+const LABEL_CHECKOUT_URL = "/go/data-labelling-account";
 
 type TaskKind = "Image" | "Text" | "Audio";
 

@@ -1,10 +1,9 @@
 // app/components/LiveAITraining.tsx
 "use client";
 
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
-import { TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { TrendingUp } from "lucide-react";
 
 type AITask = {
   id: string;
@@ -12,70 +11,70 @@ type AITask = {
   company: string;
   rate: string;
   type: string;
-  urgency: string;
+  urgency: "High" | "Medium" | "Premium" | "Skilled";
   logo: string;
 };
 
 const AI_TASKS: AITask[] = [
   {
     id: "1",
-    title: "Rate AI Response - Accuracy",
-    company: "OpenAI",
-    rate: "KES 1200/task",
+    title: "Rate AI Response — Accuracy",
+    company: "Global AI Lab",
+    rate: "KES 1,200 / task",
     type: "Rating",
     urgency: "High",
     logo: "🤖",
   },
   {
     id: "2",
-    title: "Data Labeling - Images",
-    company: "Google AI",
-    rate: "KES 1500/task",
+    title: "Image Classification Batch",
+    company: "Vision Research",
+    rate: "KES 1,500 / task",
     type: "Labeling",
     urgency: "High",
     logo: "📷",
   },
   {
     id: "3",
-    title: "Chatbot Conversation Training",
-    company: "Meta AI",
-    rate: "KES 1000/task",
+    title: "Chatbot Conversation Probe",
+    company: "Tech Startup",
+    rate: "KES 1,000 / task",
     type: "Chat",
     urgency: "Medium",
     logo: "💬",
   },
   {
     id: "4",
-    title: "Text Rewriting - Natural Language",
-    company: "Anthropic",
-    rate: "KES 1800/task",
+    title: "Swahili Output Rewrite",
+    company: "Language AI",
+    rate: "KES 2,000 / task",
     type: "Writing",
-    urgency: "High",
+    urgency: "Premium",
     logo: "✍️",
   },
   {
     id: "5",
-    title: "Content Moderation - AI Training",
-    company: "TikTok",
-    rate: "KES 900/task",
+    title: "Content Moderation Tagging",
+    company: "Social Platform",
+    rate: "KES 900 / task",
     type: "Moderation",
     urgency: "Medium",
     logo: "🛡️",
   },
   {
     id: "6",
-    title: "Swahili Text Verification",
-    company: "Google AI",
-    rate: "KES 2000/task",
-    type: "Language",
-    urgency: "Premium",
-    logo: "🌍",
+    title: "Academic Answer Verification",
+    company: "EdTech",
+    rate: "KES 1,800 / task",
+    type: "Verification",
+    urgency: "Skilled",
+    logo: "📚",
   },
   {
     id: "7",
     title: "AI Response Ranking",
-    company: "Microsoft",
-    rate: "KES 1300/task",
+    company: "Global AI Lab",
+    rate: "KES 1,300 / task",
     type: "Rating",
     urgency: "High",
     logo: "📊",
@@ -83,38 +82,36 @@ const AI_TASKS: AITask[] = [
   {
     id: "8",
     title: "Video Description Labeling",
-    company: "YouTube",
-    rate: "KES 1600/task",
+    company: "Streaming Co.",
+    rate: "KES 1,600 / task",
     type: "Labeling",
     urgency: "Medium",
     logo: "🎥",
   },
   {
     id: "9",
-    title: "Academic Text Verification",
-    company: "EdTech",
-    rate: "KES 1800/task",
-    type: "Verification",
-    urgency: "Skilled",
-    logo: "📚",
-  },
-  {
-    id: "10",
-    title: "Voice Recording - AI Training",
-    company: "Amazon",
-    rate: "KES 1400/task",
+    title: "Voice Clip Language Check",
+    company: "Voice AI",
+    rate: "KES 1,400 / task",
     type: "Voice",
     urgency: "High",
     logo: "🎙️",
   },
 ];
 
-const MAX_CONCURRENT_TASKS = 4;
-const MIN_TASK_DURATION_MS = 800;
-const MAX_TASK_DURATION_MS = 2000;
-const TICK_MS = 150;
+const MAX_CONCURRENT = 4;
+const MIN_MS = 900;
+const MAX_MS = 2200;
+const TICK_MS = 180;
 
-function LiveAITraining() {
+const URGENCY_BG: Record<AITask["urgency"], string> = {
+  High: "bg-rose-100 text-rose-700",
+  Medium: "bg-amber-100 text-amber-700",
+  Premium: "bg-violet-100 text-violet-700",
+  Skilled: "bg-sky-100 text-sky-700",
+};
+
+export default function LiveAITraining() {
   const [activeIds, setActiveIds] = useState<Set<string>>(new Set());
   const expiryMap = useRef<Map<string, number>>(new Map());
 
@@ -122,28 +119,23 @@ function LiveAITraining() {
     let initialized = false;
     const interval = setInterval(() => {
       const now = Date.now();
-
       if (!initialized) {
         initialized = true;
-        const initialActive = new Set<string>();
-        const numInitial = Math.floor(Math.random() * 2) + 2;
+        const initial = new Set<string>();
         const shuffled = [...AI_TASKS].sort(() => Math.random() - 0.5);
-        for (let i = 0; i < Math.min(numInitial, shuffled.length); i++) {
-          initialActive.add(shuffled[i].id);
+        for (let i = 0; i < 3; i++) {
+          initial.add(shuffled[i].id);
           expiryMap.current.set(
             shuffled[i].id,
-            now +
-              MIN_TASK_DURATION_MS +
-              Math.random() * (MAX_TASK_DURATION_MS - MIN_TASK_DURATION_MS),
+            now + MIN_MS + Math.random() * (MAX_MS - MIN_MS),
           );
         }
-        setActiveIds(initialActive);
+        setActiveIds(initial);
         return;
       }
 
       setActiveIds((prev) => {
         const next = new Set(prev);
-
         for (const id of next) {
           const exp = expiryMap.current.get(id);
           if (exp && exp <= now) {
@@ -151,132 +143,101 @@ function LiveAITraining() {
             expiryMap.current.delete(id);
           }
         }
-
-        const available = AI_TASKS.filter((p) => !next.has(p.id));
-        const slotsAvailable = MAX_CONCURRENT_TASKS - next.size;
-
-        if (slotsAvailable > 0 && available.length > 0 && Math.random() < 0.6) {
-          const toAdd = Math.min(
-            Math.floor(Math.random() * 2) + 1,
-            slotsAvailable,
-            available.length,
-          );
-
+        const available = AI_TASKS.filter((t) => !next.has(t.id));
+        const slots = MAX_CONCURRENT - next.size;
+        if (slots > 0 && available.length > 0 && Math.random() < 0.65) {
           const shuffled = [...available].sort(() => Math.random() - 0.5);
-          for (let i = 0; i < toAdd; i++) {
-            const pick = shuffled[i];
-            if (pick) {
-              next.add(pick.id);
-              const duration =
-                MIN_TASK_DURATION_MS +
-                Math.random() * (MAX_TASK_DURATION_MS - MIN_TASK_DURATION_MS);
-              expiryMap.current.set(pick.id, now + duration);
-            }
-          }
+          const pick = shuffled[0];
+          next.add(pick.id);
+          expiryMap.current.set(
+            pick.id,
+            now + MIN_MS + Math.random() * (MAX_MS - MIN_MS),
+          );
         }
-
         return next;
       });
     }, TICK_MS);
-
     return () => clearInterval(interval);
   }, []);
 
-  const urgencyColors = {
-    High: "bg-red-100 text-red-600",
-    Medium: "bg-orange-100 text-orange-600",
-    Premium: "bg-amber-100 text-amber-600",
-    Skilled: "bg-violet-100 text-violet-600",
-  };
-
   return (
-    <div className="bg-white rounded-3xl shadow-2xl shadow-violet-100/50 border border-gray-100 p-4 h-[500px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
-      <div className="flex items-center justify-between mb-4 sticky top-0 bg-white z-10 pb-2 border-b border-gray-50">
+    <div className="flex h-[500px] flex-col overflow-hidden rounded-3xl border border-border-brand bg-background shadow-xl shadow-brand/10">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border-brand bg-background px-4 py-3">
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 bg-violet-400 rounded-full animate-pulse" />
-          <span className="text-sm font-semibold text-gray-900">
-            Live AI Training Tasks
+          <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
+          <span className="text-sm font-semibold text-foreground">
+            Live AI tasks
           </span>
-          <span className="text-xs text-gray-400">
+          <span className="text-xs text-foreground-subtle">
             · {AI_TASKS.length} available
           </span>
         </div>
-        <span className="text-xs text-violet-500 font-medium animate-pulse flex items-center gap-1">
-          <TrendingUp className="w-3 h-3" />
-          new tasks
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-brand">
+          <TrendingUp className="h-3 w-3" /> updating
         </span>
       </div>
 
-      <div className="space-y-2">
+      <div className="flex-1 space-y-2 overflow-y-auto p-3">
         {AI_TASKS.map((task) => (
           <Link
             key={task.id}
-            href={VELLOEARN_REGISTER_URL}
-            className="flex items-center gap-3 p-2 rounded-xl hover:bg-violet-50 transition-all group"
+            href="/go/data-labelling-account"
+            className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-brand-light/60"
           >
-            <div className="relative shrink-0 w-10 h-10 bg-violet-100 rounded-xl flex items-center justify-center text-xl">
+            <div className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-light text-xl">
               {task.logo}
               {activeIds.has(task.id) && (
-                <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-violet-400 animate-ping" />
+                <span className="absolute -right-1 -top-1 h-2 w-2 animate-ping rounded-full bg-accent" />
               )}
             </div>
-
-            <div className="flex-1 min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="text-sm font-medium text-gray-900 truncate group-hover:text-violet-600 transition-colors">
+                <span className="truncate text-sm font-medium text-foreground group-hover:text-brand">
                   {task.title}
                 </span>
                 <span
-                  className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full whitespace-nowrap ${
-                    urgencyColors[task.urgency as keyof typeof urgencyColors]
-                  }`}
+                  className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${URGENCY_BG[task.urgency]}`}
                 >
                   {task.urgency}
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-gray-400">{task.company}</span>
-                <span className="text-[10px] text-gray-300">·</span>
-                <span className="text-xs text-gray-400">{task.type}</span>
+              <div className="flex items-center gap-2 text-xs text-foreground-subtle">
+                <span>{task.company}</span>
+                <span>·</span>
+                <span>{task.type}</span>
                 {activeIds.has(task.id) ? (
-                  <span className="flex items-center gap-1 text-xs text-violet-600 font-medium ml-auto">
+                  <span className="ml-auto inline-flex items-center gap-1 font-medium text-brand">
                     <span className="flex gap-0.5">
-                      <span className="w-1 h-1 bg-violet-500 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
-                      <span className="w-1 h-1 bg-violet-500 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
-                      <span className="w-1 h-1 bg-violet-500 rounded-full animate-bounce"></span>
+                      <span className="h-1 w-1 animate-bounce rounded-full bg-brand [animation-delay:-0.3s]" />
+                      <span className="h-1 w-1 animate-bounce rounded-full bg-brand [animation-delay:-0.15s]" />
+                      <span className="h-1 w-1 animate-bounce rounded-full bg-brand" />
                     </span>
-                    processing...
+                    in progress
                   </span>
                 ) : (
-                  <span className="text-xs font-bold text-emerald-600 ml-auto">
+                  <span className="ml-auto font-bold text-accent">
                     {task.rate}
                   </span>
                 )}
               </div>
             </div>
-
-            <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-              <span className="text-xs text-violet-500 font-medium">→</span>
-            </div>
           </Link>
         ))}
       </div>
 
-      <div className="mt-4 pt-3 border-t border-gray-100 sticky bottom-0 bg-white">
+      <div className="sticky bottom-0 border-t border-border-brand bg-background px-4 py-3">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-gray-400">
-            +{AI_TASKS.length * 2} more tasks available
+          <span className="text-foreground-subtle">
+            +{AI_TASKS.length * 2} more in the queue
           </span>
           <Link
-            href={VELLOEARN_REGISTER_URL}
-            className="text-violet-500 font-medium hover:text-violet-600 transition-colors flex items-center gap-1"
+            href="/go/data-labelling-account"
+            className="font-semibold text-brand hover:underline"
           >
-            Start training →
+            Start labelling →
           </Link>
         </div>
       </div>
     </div>
   );
 }
-
-export default LiveAITraining;

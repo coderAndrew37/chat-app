@@ -1,53 +1,131 @@
-// app/components/HomePageClient.tsx
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import DiscoveryGateway from "./DiscoveryGateway";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  HeartHandshake,
+  ShieldCheck,
+  Wallet,
+} from "lucide-react";
 import { FaqAccordion } from "./FaqAccordion";
 import ProofOfPayout from "./ProofOfPayout";
-import SmartImage from "./SmartImage"; // Ensure this path is correct based on your folder structure
+import SmartImage from "./SmartImage";
 import Testimonials from "./Testimonials";
-import { TRACKS } from "./tracks";
 import TrainingChannelBanner from "./TrainingChannelBanner";
 import VideoTestimonials from "./VideoTestimonials";
+import LiveForeignersOnline from "./LiveForeignersOnline";
+import LiveModerationQueue from "./LiveModerationQueue";
+import LiveLabellingTasks from "./LiveLabellingTasks";
+import LiveSurveys from "./LiveSurveys";
 import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
-// ─── Static content ─────────────────────────────────────────────────────
-
-const FEATURES = [
+const TRACKS = [
   {
-    icon: "💸",
-    title: "Instant M-Pesa payouts",
-    body: "Withdraw the moment a task is approved. No monthly payroll cycle, no waiting for payday.",
+    slug: "chatting-with-foreigners",
+    name: "Chat with Foreigners",
+    payout: "KES 6,000 – 28,000 / month",
+    pitch: "Message real people abroad. No experience or laptop needed.",
+    icon: "💬",
+    image:
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+    preferred: true,
+    badge: "Most popular",
   },
   {
-    icon: "📱",
-    title: "Phone-only work",
-    body: "No laptop, no office, no commute. Everything runs in your phone's browser.",
+    slug: "data-labelling-account",
+    name: "Review Hotels",
+    payout: "KES 250 – 800 / review",
+    pitch: "Honest reviews of hotels, lodges, and resorts across the region.",
+    icon: "🏨",
+    image:
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
   },
   {
-    icon: "🪪",
-    title: "Free to join",
-    body: "No CV, no interview. Pick a track and start earning in under two minutes.",
+    slug: "data-labelling-account",
+    name: "Train AI Models",
+    payout: "KES 90 – 200 / task",
+    pitch: "Label images, text, and datasets. Simple, steady tasks.",
+    icon: "🤖",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    slug: "surveys-account",
+    name: "Paid Surveys",
+    payout: "KES 80 – 350 / survey",
+    pitch: "Quick consumer surveys about brands, apps, and daily habits.",
+    icon: "📋",
+    image:
+      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    slug: "chat-moderation-account",
+    name: "Chat Moderation",
+    payout: "KES 1,500 – 3,500 / week",
+    pitch: "Review flagged chats and keep communities safe. Highest payout.",
+    icon: "🛡️",
+    image:
+      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
 const STEPS = [
   {
-    n: "01",
-    title: "Pick a track",
-    body: "Four tracks, one wallet. Earnings from any track land in the same balance.",
+    n: "1",
+    title: "Sign up",
+    body: "Choose your country and complete registration.",
   },
   {
-    n: "02",
-    title: "Complete tasks",
-    body: "Chat, review, train AI, or answer surveys. Every task shows its payout upfront.",
+    n: "2",
+    title: "Work / Chat",
+    body: "Chat respectfully or complete tasks from your phone.",
   },
   {
-    n: "03",
-    title: "Withdraw to M-Pesa",
-    body: "Approved tasks hit your balance instantly. Withdraw anytime — no minimum.",
+    n: "3",
+    title: "Withdraw",
+    body: "Request a withdrawal to M-Pesa once approved.",
+  },
+];
+
+const EXPECT = [
+  { icon: Wallet, text: "Withdrawal requests to M-Pesa and other methods" },
+  { icon: HeartHandshake, text: "Respectful conversations & clear rules" },
+  { icon: ShieldCheck, text: "24/7 support when you need help" },
+  { icon: Clock, text: "Flexible hours — work whenever you are free" },
+];
+
+const FAQ_ITEMS = [
+  {
+    question: "How much can I earn on VelloEarn?",
+    answer:
+      "Earnings depend on the track you choose, your activity, and consistency. Chatting and moderation typically pay the highest weekly ceilings, while surveys and data labelling are steady lower-effort entry points. Earnings are not guaranteed.",
+  },
+  {
+    question: "Is VelloEarn a get-rich-quick scheme?",
+    answer:
+      "No. VelloEarn provides access to legitimate remote-work tasks and live foreigner chat queues. You are paid for actual approved work and conversations.",
+  },
+  {
+    question: "Is VelloEarn legit?",
+    answer:
+      "Yes. We show transparent payout ranges upfront, charge a one-time account unlock fee via M-Pesa, and support withdrawals directly to M-Pesa.",
+  },
+  {
+    question: "Do I need experience or a laptop?",
+    answer:
+      "No. Every track works on a modern smartphone. You receive starter scripts/guidelines immediately after unlocking.",
+  },
+  {
+    question: "How do withdrawals work?",
+    answer:
+      "Approved earnings are cashed out to your M-Pesa number. Once you hit the minimum threshold, withdrawals are processed quickly.",
+  },
+  {
+    question: "Is my data safe?",
+    answer:
+      "Yes. We do not ask for financial data or M-Pesa PINs. Payouts are sent directly to your registered mobile money number.",
   },
 ];
 
@@ -75,449 +153,404 @@ const DO_IT_FROM = [
   },
 ];
 
-const FAQ_ITEMS = [
-  {
-    question: "Is VelloEarn legit?",
-    answer:
-      "Yes. We publish every task's payout upfront, never ask for financial data, and payments clear directly to M-Pesa once a task is approved. Our structure matches how legitimate global research and hospitality companies source human feedback — through verified submissions, not investment schemes.",
-  },
-  {
-    question: "How quickly do I actually get paid?",
-    answer:
-      "Approved tasks land in your wallet instantly. Once you request a withdrawal, mobile-money payments typically clear within 5–30 minutes depending on network traffic. No monthly payroll cycle, no minimum balance.",
-  },
-  {
-    question: "Do I need a laptop or special skills?",
-    answer:
-      "No. Everything runs in your phone's browser. Chatting, surveys, and hotel reviews need basic English and good judgment. AI training tasks come with a short guide. No coding, no prior experience required.",
-  },
-  {
-    question: "Can I combine multiple tracks?",
-    answer:
-      "Yes — and most active earners do. Chatting at night, surveys during lunch, hotel reviews on weekend trips, AI tasks in spare minutes. All earnings flow into the same wallet, and you withdraw once.",
-  },
-  {
-    question: "Is there a registration fee?",
-    answer:
-      "You can explore every track for free. Account activation is required before your first withdrawal — that's the only gate. You never pay for tasks, and we don't charge per-payout fees.",
-  },
-  {
-    question: "How much can I realistically earn?",
-    answer:
-      "Depends on time and track. Chatting: KES 6,000–28,000/month depending on hours. Hotel reviews: KES 250–800 per approved review. Surveys: KES 80–350 each. AI training: KES 90–200 per task. Most active earners mix tracks and cross KES 20,000/month.",
-  },
-];
-
-// ─── Page ───────────────────────────────────────────────────────────────
-
 export default function HomePageClient() {
-  const [gatewayOpen, setGatewayOpen] = useState(false);
-
-  useEffect(() => {
-    if (sessionStorage.getItem("vello_visited") === "true") return;
-    const t = window.setTimeout(() => setGatewayOpen(true), 600);
-    return () => window.clearTimeout(t);
-  }, []);
-
-  const handleChoice = () => {
-    sessionStorage.setItem("vello_visited", "true");
-    setGatewayOpen(false);
-  };
-
   return (
-    <>
-      <DiscoveryGateway isOpen={gatewayOpen} onChoice={handleChoice} />
+    <main className="min-h-screen bg-background-muted font-sans text-foreground">
+      {/* ── TOP BAR ───────────────────────────────────────────────────── */}
+      <div className="border-b border-border-brand/60 bg-background/80 px-4 py-2 text-xs backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
+          <div className="flex items-center gap-2 font-heading font-bold text-brand-dark">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-brand text-[11px] font-black text-white">
+              V
+            </span>
+            <span>
+              Vello<span className="text-accent">Earn</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="hidden items-center gap-1.5 rounded-full border border-accent/30 bg-accent-light px-2.5 py-0.5 font-semibold text-accent sm:inline-flex">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+              1,629 online
+            </span>
+            <a
+              href={VELLOEARN_REGISTER_URL}
+              className="rounded-full bg-cta px-3.5 py-1 text-xs font-extrabold text-white shadow-sm transition hover:bg-cta-hover"
+            >
+              Start Earning
+            </a>
+          </div>
+        </div>
+      </div>
 
-      <main className="bg-white">
-        {/* ── 1. HERO ────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-rose-50 via-white to-violet-50">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-rose-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-violet-200/20 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 pointer-events-none" />
+      {/* ── HERO ──────────────────────────────────────────────────────── */}
+      <section className="mx-auto max-w-4xl px-4 pt-12 pb-10 text-center sm:pt-16">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-border-brand bg-background px-3 py-1 text-[11px] font-bold text-brand shadow-sm">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+          For members across Africa
+        </span>
 
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 relative">
-            <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-              <div className="text-center lg:text-left">
-                <p className="inline-flex items-center gap-2 bg-white border border-gray-100 shadow-sm text-gray-700 text-xs sm:text-sm font-medium px-4 py-1.5 rounded-full mb-6">
-                  <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                  Tasks open now · Paid instantly to M-Pesa
-                </p>
+        <h1 className="font-heading mt-4 text-3xl font-black leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+          Get Paid to Chat with{" "}
+          <span className="text-accent">Lonely Foreigners</span>
+        </h1>
 
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-[1.05] tracking-tight mb-5">
-                  Real work.
-                  <br />
-                  Real payouts.
-                  <br />
-                  <span className="text-rose-500">From your phone.</span>
-                </h1>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-foreground-muted sm:text-base">
+          Learn how VelloEarn works, choose your track below, and start earning
+          from your phone. Earnings depend on your activity — no income is
+          guaranteed.
+        </p>
 
-                <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-4 max-w-xl mx-auto lg:mx-0">
-                  Chat with foreigners, review hotels, train AI models, or
-                  complete surveys. Four tracks, one wallet, and instant M-Pesa
-                  payouts — no laptop, no office, no experience needed.
-                </p>
-                <p className="text-sm text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0">
-                  Free to join · No experience needed · Instant M-Pesa
-                </p>
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href="#tracks"
+            className="inline-flex items-center gap-2 rounded-full bg-cta px-7 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-cta/25 transition hover:bg-cta-hover"
+          >
+            START CHAT &amp; EARN <ArrowRight className="h-4 w-4" />
+          </a>
+          <a
+            href="#live-profiles"
+            className="inline-flex items-center gap-2 rounded-full border border-border-brand bg-background px-6 py-3.5 text-sm font-bold text-brand hover:bg-brand-light"
+          >
+            See live profiles
+          </a>
+        </div>
 
-                <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-8">
-                  <a
-                    href="#tracks"
-                    className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-foreground-muted">
+          <span className="flex items-center gap-1">
+            <CheckCircle2 className="h-3.5 w-3.5 text-accent" /> M-Pesa &amp;
+            mobile money
+          </span>
+          <span className="flex items-center gap-1">
+            <CheckCircle2 className="h-3.5 w-3.5 text-accent" /> 24/7 support
+          </span>
+          <span className="flex items-center gap-1">
+            <CheckCircle2 className="h-3.5 w-3.5 text-accent" /> No experience
+            needed
+          </span>
+        </div>
+      </section>
+
+      {/* ── TRAINING CHANNEL BANNER ───────────────────────────────────── */}
+      <section className="mx-auto max-w-4xl px-4 pb-8">
+        <TrainingChannelBanner />
+      </section>
+
+      {/* ── VALUE PROP ────────────────────────────────────────────────── */}
+      <section className="mx-auto max-w-4xl px-4 pb-12">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-heading text-2xl font-black text-foreground sm:text-3xl">
+            Discover Real Opportunities to Earn by Chatting
+          </h2>
+          <p className="mt-2 text-sm text-foreground-muted">
+            VelloEarn is a pay-to-chat and remote task platform for members in
+            Kenya and across Africa. Whether you are in Accra, Lagos, or
+            Kampala, register and take part from your phone.
+          </p>
+        </div>
+
+        <div className="mx-auto mt-6 grid max-w-2xl gap-2 text-sm font-medium text-foreground sm:grid-cols-2">
+          {[
+            "Chat at your own pace",
+            "Earn from qualifying chats & tasks",
+            "Request withdrawals to M-Pesa, MoMo, PayPal or bank",
+            "No experience needed — just be friendly and engaging",
+          ].map((line) => (
+            <div
+              key={line}
+              className="flex items-center gap-2 rounded-xl border border-border-brand bg-background px-3.5 py-2.5"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" />
+              <span>{line}</span>
+            </div>
+          ))}
+        </div>
+
+        <p className="mx-auto mt-5 max-w-2xl text-center text-xs text-foreground-subtle">
+          VelloEarn is not a get-rich-quick scheme. Results depend on your
+          skills, consistency, and activity, and no income is guaranteed.
+        </p>
+      </section>
+
+      {/* ── TRACKS ────────────────────────────────────────────────────── */}
+      <section id="tracks" className="bg-background py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-brand">
+              Choose your track
+            </p>
+            <h2 className="font-heading mt-2 text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+              One account. Multiple ways to earn.
+            </h2>
+            <p className="mt-2 text-sm text-foreground-muted">
+              Pick the track that fits your schedule. Every payout lands in the
+              same wallet.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {TRACKS.map((t) => (
+              <Link
+                key={t.slug}
+                href={`/go/${t.slug}`}
+                className={`group flex flex-col overflow-hidden rounded-3xl border bg-background shadow-sm transition-all hover:shadow-xl ${
+                  t.preferred
+                    ? "border-brand ring-2 ring-brand/15"
+                    : "border-border-brand hover:border-brand/50"
+                }`}
+              >
+                {/* Image with payout overlay */}
+                <div className="relative h-44 w-full overflow-hidden bg-brand-light">
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  {t.badge ? (
+                    <span className="absolute left-3 top-3 rounded-full bg-background px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand shadow-sm">
+                      {t.badge}
+                    </span>
+                  ) : null}
+                  <span className="absolute bottom-3 left-3 right-3 text-xs font-bold text-white">
+                    {t.payout}
+                  </span>
+                </div>
+
+                {/* Body */}
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-center gap-2">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-light text-lg">
+                      {t.icon}
+                    </span>
+                    <h3 className="font-heading text-lg font-extrabold text-foreground group-hover:text-brand">
+                      {t.name}
+                    </h3>
+                  </div>
+
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground-muted">
+                    {t.pitch}
+                  </p>
+
+                  {/* Big full-width CTA button */}
+                  <span
+                    className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-extrabold transition ${
+                      t.preferred
+                        ? "bg-cta text-white shadow-lg shadow-cta/25 group-hover:bg-cta-hover"
+                        : "bg-brand text-white group-hover:bg-brand-hover"
+                    }`}
                   >
-                    See all tracks ↓
-                  </a>
-                  <a
-                    href="#how-it-works"
-                    className="bg-white hover:bg-gray-50 text-gray-700 font-semibold text-base px-8 py-4 rounded-full border border-gray-200 shadow-sm transition-all hover:scale-105 active:scale-95 text-center"
-                  >
-                    How it works
-                  </a>
+                    Open track <ArrowRight className="h-4 w-4" />
+                  </span>
                 </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs text-gray-500">
-                  {[
-                    "Free to join",
-                    "Instant M-Pesa",
-                    "1,200+ active earners",
-                  ].map((t) => (
-                    <span key={t} className="inline-flex items-center gap-1.5">
-                      <svg
-                        className="w-4 h-4 text-emerald-500"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                      {t}
-                    </span>
-                  ))}
-                </div>
+      {/* ── LIVE TEASERS ──────────────────────────────────────────────── */}
+      <section id="live-profiles" className="space-y-4 py-8">
+        <LiveForeignersOnline />
+        <LiveModerationQueue />
+        <LiveLabellingTasks />
+        <LiveSurveys />
+      </section>
+
+      <ProofOfPayout />
+
+      {/* ── WORK FROM ANYWHERE ────────────────────────────────────────── */}
+      <section className="bg-background-muted py-16">
+        <div className="mx-auto max-w-5xl px-4">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-brand">
+              No office required
+            </p>
+            <h2 className="font-heading mt-2 text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+              Work from wherever you are
+            </h2>
+            <p className="mt-2 text-sm text-foreground-muted">
+              All tracks run in your phone&apos;s browser. Between classes,
+              after work, or on the matatu.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {DO_IT_FROM.map((img) => (
+              <div
+                key={img.caption}
+                className="relative aspect-[3/4] overflow-hidden rounded-2xl shadow-sm"
+              >
+                <SmartImage
+                  src={img.src}
+                  fallback={img.fallback}
+                  alt={img.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, 300px"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                <p className="absolute bottom-3 left-3 right-3 text-xs font-bold text-white">
+                  {img.caption}
+                </p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              {/* Image collage */}
-              <div className="hidden lg:block relative h-[480px]">
-                <div className="absolute top-0 right-0 w-[280px] h-[380px] rounded-3xl overflow-hidden shadow-2xl shadow-rose-200/40 rotate-2">
-                  <SmartImage
-                    src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=800&fit=crop&q=80"
-                    fallback="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=800&fit=crop&q=80"
-                    alt="Woman using her phone to earn money online"
-                    fill
-                    className="object-cover"
-                    sizes="280px"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                </div>
+      {/* ── HOW IT WORKS ──────────────────────────────────────────────── */}
+      <section className="bg-background py-16">
+        <div className="mx-auto max-w-4xl px-4">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-heading text-2xl font-black text-foreground sm:text-3xl">
+              How VelloEarn Works — Simple &amp; Transparent
+            </h2>
+            <p className="mt-2 text-sm text-foreground-muted">
+              Choose your track, follow the registration steps, then sign in to
+              your account. Earnings come from qualifying activity and are shown
+              in your dashboard.
+            </p>
+          </div>
 
-                <div className="absolute bottom-0 left-0 w-[240px] h-[280px] rounded-3xl overflow-hidden shadow-2xl shadow-rose-200/40 -rotate-3 border-4 border-white">
-                  <SmartImage
-                    src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&h=600&fit=crop&q=80"
-                    fallback="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&h=600&fit=crop&q=80"
-                    alt="Hotel exterior being reviewed"
-                    fill
-                    className="object-cover"
-                    sizes="240px"
-                    priority
-                  />
-                </div>
+          <h3 className="mt-10 text-center text-sm font-bold uppercase tracking-wider text-foreground-subtle">
+            It works in 3 steps
+          </h3>
 
-                <div className="absolute bottom-8 right-4 bg-white rounded-2xl shadow-xl p-4 border border-gray-100 w-[200px]">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                    <span className="text-[10px] font-semibold text-gray-900 uppercase tracking-wider">
-                      M-Pesa received
-                    </span>
-                  </div>
-                  <div className="text-2xl font-extrabold text-gray-900">
-                    +KES 450
-                  </div>
-                  <div className="text-[11px] text-gray-400">just now</div>
-                </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {STEPS.map((s) => (
+              <div
+                key={s.n}
+                className="rounded-2xl border border-border-brand bg-background-muted p-5"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-xs font-black text-white">
+                  {s.n}
+                </span>
+                <h4 className="font-heading mt-4 text-base font-bold text-foreground">
+                  {s.title}
+                </h4>
+                <p className="mt-1 text-sm text-foreground-muted">{s.body}</p>
               </div>
-            </div>
+            ))}
           </div>
-        </section>
 
-        {/* ── 2. FOUR TRACKS ─────────────────────────────────────────────── */}
-        <section
-          id="tracks"
-          className="py-16 sm:py-20 bg-white border-t border-gray-100"
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-10 sm:mb-14">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
-                Pick your track
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
-                Four tracks. One account.
-              </h2>
-              <p className="text-gray-500 max-w-lg mx-auto">
-                Each pays differently. Mix them or focus on one — every shilling
-                lands in the same wallet.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
-              {TRACKS.map((t) => (
-                <Link
-                  key={t.key}
-                  href={t.href}
-                  className={`group flex flex-col rounded-2xl bg-white border border-gray-200 ${t.accentBorder} shadow-sm hover:shadow-xl transition-all p-5 sm:p-6`}
-                >
-                  <div className="flex items-start justify-between mb-4">
-                    <div
-                      className={`grid h-12 w-12 place-items-center rounded-xl text-2xl ${t.accentIconBg}`}
-                    >
-                      {t.emoji}
-                    </div>
-                    <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-bold text-gray-600">
-                      Live
-                    </span>
-                  </div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-1 group-hover:text-rose-600 transition-colors">
-                    {t.title}
-                  </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed mb-4 flex-1">
-                    {t.description}
-                  </p>
-                  <div className="border-t border-gray-100 pt-3 flex items-center justify-between">
-                    <span className={`text-sm font-semibold ${t.accentText}`}>
-                      {t.earnings}
-                    </span>
-                    <span className="text-sm font-semibold text-rose-500 group-hover:underline inline-flex items-center gap-1">
-                      Learn more
-                      <svg
-                        className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 5l7 7-7 7"
-                        />
-                      </svg>
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+          <div className="mt-10 grid grid-cols-2 gap-3 rounded-2xl bg-gradient-to-r from-brand-dark to-brand p-6 text-white shadow-xl sm:grid-cols-4">
+            {[
+              { val: "80,432", label: "USERS" },
+              { val: "$1,284,902", label: "PAID OUT" },
+              { val: "1,627", label: "ONLINE NOW" },
+              { val: "4.9★", label: "RATING" },
+            ].map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="font-heading text-2xl font-black sm:text-3xl">
+                  {stat.val}
+                </p>
+                <p className="mt-1 text-[11px] font-semibold tracking-wider text-brand-light/80">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <ProofOfPayout />
+      {/* ── WHAT MEMBERS CAN EXPECT ───────────────────────────────────── */}
+      <section className="bg-background-muted py-16">
+        <div className="mx-auto max-w-4xl px-4">
+          <h2 className="font-heading text-2xl font-black text-foreground sm:text-3xl">
+            What Members Can Expect
+          </h2>
+          <p className="mt-1 text-sm text-foreground-muted">
+            VelloEarn is built for members in Kenya and across Africa who want
+            flexible, phone-based remote work.
+          </p>
 
-        {/* ── 3. DO IT FROM ANYWHERE ─────────────────────────────────────── */}
-        <section className="py-16 sm:py-20 bg-gray-50 border-t border-gray-100">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-10">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
-                No office required
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
-                Work from wherever you are
-              </h2>
-              <p className="text-gray-500 max-w-xl mx-auto">
-                All four tracks run in your phone&apos;s browser. Between
-                classes, during your commute, after the kids sleep — whenever
-                you have a few minutes.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-3 gap-4 sm:gap-5">
-              {DO_IT_FROM.map((img) => (
-                <Link
-                  key={img.caption}
-                  href={VELLOEARN_REGISTER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative block rounded-2xl overflow-hidden shadow-lg aspect-[3/4] transition-transform hover:scale-[1.02]"
-                >
-                  <SmartImage
-                    src={img.src}
-                    fallback={img.fallback}
-                    alt={img.alt}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, 300px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                  <p className="absolute bottom-4 left-4 right-4 text-white text-sm font-semibold group-hover:text-rose-200 transition-colors">
-                    {img.caption}
-                  </p>
-                </Link>
-              ))}
-            </div>
+          <div className="mt-6 rounded-2xl border border-border-brand bg-background p-6 shadow-sm">
+            <p className="font-bold text-foreground">What VelloEarn offers:</p>
+            <ul className="mt-3 space-y-2 text-sm text-foreground">
+              {EXPECT.map((e) => {
+                const Icon = e.icon;
+                return (
+                  <li key={e.text} className="flex items-center gap-2">
+                    <Icon className="h-4 w-4 text-accent" /> {e.text}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ── 4. HOW IT WORKS ────────────────────────────────────────────── */}
-        <section
-          id="how-it-works"
-          className="py-16 sm:py-20 bg-white border-t border-gray-100"
-        >
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-10">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
-                How it works
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
-                From curious to earning in minutes
-              </h2>
-              <p className="text-gray-500 max-w-lg mx-auto">
-                One wallet. Every completed task — from any track — adds to the
-                same balance.
-              </p>
-            </div>
-            <div className="grid sm:grid-cols-3 gap-5">
-              {STEPS.map((s) => (
-                <div
-                  key={s.n}
-                  className="bg-gray-50 rounded-2xl p-6 border border-gray-100"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-rose-500 text-white font-extrabold text-sm flex items-center justify-center mb-3">
-                    {s.n}
-                  </div>
-                  <h3 className="font-bold text-gray-900 text-base mb-1">
-                    {s.title}
-                  </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">
-                    {s.body}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+      {/* ── TESTIMONIALS + VIDEO ──────────────────────────────────────── */}
+      <Testimonials />
+      <VideoTestimonials />
 
-        {/* ── 5. WHY VELLOEARN ───────────────────────────────────────────── */}
-        <section className="py-16 sm:py-20 bg-gray-50 border-t border-gray-100">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">
-                Why VelloEarn
-              </h2>
-              <p className="text-gray-500 max-w-lg mx-auto">
-                Built for how people actually earn in Kenya — not for Silicon
-                Valley productivity gurus.
-              </p>
-            </div>
-            <div className="grid sm:grid-cols-3 gap-5">
-              {FEATURES.map((f) => (
-                <div
-                  key={f.title}
-                  className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm"
-                >
-                  <div className="text-2xl mb-3">{f.icon}</div>
-                  <h3 className="font-bold text-gray-900 text-base mb-2">
-                    {f.title}
-                  </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">
-                    {f.body}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+      {/* ── READY CTA ─────────────────────────────────────────────────── */}
+      <section className="mx-auto max-w-4xl px-4 py-12">
+        <div className="rounded-3xl bg-gradient-to-br from-brand-dark to-brand px-6 py-12 text-center text-white shadow-xl">
+          <h2 className="font-heading text-2xl font-black sm:text-3xl">
+            Ready to get started?
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-brand-light/85">
+            Choose your track and follow the registration steps to get started.
+          </p>
+          <Link
+            href="/go/chatting-with-foreigners"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-cta px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-cta-hover"
+          >
+            CREATE YOUR CHATTING ACCOUNT <ArrowRight className="h-4 w-4" />
+          </Link>
+          <p className="mt-3 text-[11px] text-brand-light/70">
+            Secure sign-up · M-Pesa and mobile money · Earnings not guaranteed
+          </p>
+        </div>
+      </section>
 
-        {/* ── 6. TESTIMONIALS ────────────────────────────────────────────── */}
-        <Testimonials />
-        <VideoTestimonials />
+      {/* ── FAQ ───────────────────────────────────────────────────────── */}
+      <section className="bg-background py-16">
+        <div className="mx-auto max-w-3xl px-4">
+          <h2 className="font-heading text-2xl font-black text-foreground sm:text-3xl">
+            Frequently Asked Questions
+          </h2>
+          <p className="mt-1 text-sm text-foreground-subtle">
+            Everything you need to know before you start earning on VelloEarn.
+          </p>
 
-        {/* ── 7. FAQ ─────────────────────────────────────────────────────── */}
-        <section className="py-16 sm:py-20 bg-gray-50 border-t border-gray-100">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-10">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
-                Straight answers
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
-                The questions you&apos;re already asking
-              </h2>
-              <p className="text-gray-500">
-                Transparent answers before you sign up — nothing hidden.
-              </p>
-            </div>
+          <div className="mt-6">
             <FaqAccordion items={FAQ_ITEMS} />
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ── 8. WHATSAPP CHANNEL ────────────────────────────────────────── */}
-        <section className="py-12 sm:py-16 bg-white border-t border-gray-100">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <TrainingChannelBanner />
+      {/* ── FOOTER STRIP ──────────────────────────────────────────────── */}
+      <footer className="border-t border-border-brand bg-background py-8 text-xs text-foreground-subtle">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 sm:flex-row">
+          <div className="flex items-center gap-2">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-brand text-[10px] font-black text-white">
+              V
+            </span>
+            <span className="font-bold text-foreground">
+              Vello<span className="text-accent">Earn</span>
+            </span>
+            <span>· velloearn.co.ke</span>
           </div>
-        </section>
-
-        {/* ── 9. FINAL CTA ───────────────────────────────────────────────── */}
-        <section className="relative py-20 overflow-hidden bg-gradient-to-br from-rose-500 to-pink-600">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full translate-x-1/3 -translate-y-1/2 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-white/10 rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
-
-          <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full mb-6">
-              🚀 Tasks open now across Kenya
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4">
-              Pick a track. Start earning this week.
-            </h2>
-
-            <p className="text-rose-100 text-lg mb-8 max-w-xl mx-auto">
-              Free to join. No experience needed. Every task shows its payout
-              upfront — the money hits your M-Pesa as soon as it&apos;s
-              approved.
-            </p>
-
-            <div className="flex flex-wrap justify-center gap-6 mb-8 text-white/80 text-sm">
-              <span>✅ Free to join</span>
-              <span>💸 No fees ever</span>
-              <span>📱 Phone-only tasks</span>
-              <span>⚡ Instant M-Pesa payouts</span>
-            </div>
-
-            <Link
-              href="/earn/chatting"
-              className="inline-block bg-white text-rose-500 hover:bg-rose-50 font-extrabold text-lg sm:text-xl px-10 sm:px-12 py-4 sm:py-5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all"
-            >
-              Start with chatting →
+          <div className="flex flex-wrap gap-4">
+            <Link href="/terms" className="hover:text-foreground">
+              Terms
             </Link>
-
-            <p className="text-rose-200/80 text-sm mt-4">
-              Or{" "}
-              <Link
-                href="/earn/hotel-reviews"
-                className="underline underline-offset-2 hover:text-white"
-              >
-                review hotels
-              </Link>
-              ,{" "}
-              <Link
-                href="/earn/ai-training"
-                className="underline underline-offset-2 hover:text-white"
-              >
-                train AI
-              </Link>
-              , or{" "}
-              <Link
-                href="/earn/surveys"
-                className="underline underline-offset-2 hover:text-white"
-              >
-                take surveys
-              </Link>
-            </p>
+            <Link href="/privacy" className="hover:text-foreground">
+              Privacy
+            </Link>
+            <Link href="/refund" className="hover:text-foreground">
+              Refunds
+            </Link>
+            <Link href="/contact" className="hover:text-foreground">
+              Contact
+            </Link>
           </div>
-        </section>
-      </main>
-    </>
+          <p>© {new Date().getFullYear()} VelloEarn. All rights reserved.</p>
+        </div>
+      </footer>
+    </main>
   );
 }

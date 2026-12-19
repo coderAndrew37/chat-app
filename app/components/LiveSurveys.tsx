@@ -1,11 +1,10 @@
 "use client";
 
 import { ClipboardList, Clock, HelpCircle, Star, Users, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const CHECKOUT_BASE =
-  process.env.NEXT_PUBLIC_CHECKOUT_BASE_URL ?? "https://www.lipwahub.site";
-const SURVEY_CHECKOUT_URL = `${CHECKOUT_BASE}/signup?product=surveys-account`;
+const SURVEY_CHECKOUT_URL = "/go/surveys-account";
 
 type Survey = {
   id: string;
@@ -198,13 +197,10 @@ export default function LiveSurveys() {
 
   useEffect(() => {
     if (paused) return;
-
     const interval = setInterval(() => {
       const now = Date.now();
-      const current = activeRef.current;
-      const next = new Set(current);
+      const next = new Set(activeRef.current);
       let removed = 0;
-
       for (const id of next) {
         const exp = expiryMap.current.get(id);
         if (exp && exp <= now) {
@@ -213,7 +209,6 @@ export default function LiveSurveys() {
           removed++;
         }
       }
-
       const available = SURVEYS.filter((s) => !next.has(s.id));
       const slots = MAX_SURVEYING - next.size;
       if (slots > 0 && available.length > 0 && Math.random() < 0.68) {
@@ -227,45 +222,43 @@ export default function LiveSurveys() {
             Math.random() * (MAX_DURATION_MS - MIN_DURATION_MS),
         );
       }
-
       if (removed > 0) setCompletedCount((c) => c + removed);
       activeRef.current = next;
       setActiveIds(next);
     }, TICK_MS);
-
     return () => clearInterval(interval);
   }, [paused]);
 
   return (
-    <section className="bg-white px-4 py-14">
+    <section className="bg-background px-4 py-14">
       <div className="mx-auto max-w-6xl">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <ClipboardList className="h-5 w-5 text-teal-700" />
-              <h2 className="font-heading text-xl font-black text-slate-900 sm:text-2xl">
-                Live Paid Surveys
+              <ClipboardList className="h-5 w-5 text-brand" />
+              <h2 className="font-heading text-xl font-black text-foreground sm:text-2xl">
+                Live paid surveys
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-700">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-500" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-cta/30 bg-cta/10 px-2 py-0.5 text-[10px] font-bold text-cta">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cta" />
                 LIVE
               </span>
             </div>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-foreground-muted">
               New consumer surveys open to African members. Tap any survey to
-              preview the question, then unlock your account to start earning.
+              preview the question.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700 sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-accent/30 bg-accent-light px-3 py-1 text-[11px] font-semibold text-accent sm:inline-flex">
               <Users className="h-3.5 w-3.5" />
               {completedCount.toLocaleString()} completed today
             </span>
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
-              className="rounded-full border border-teal-200 bg-white px-3 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-50"
+              className="rounded-full border border-border-brand bg-background px-3 py-1 text-xs font-semibold text-brand hover:bg-brand-light"
             >
               {paused ? "Resume surveys" : "Pause surveys"}
             </button>
@@ -284,12 +277,12 @@ export default function LiveSurveys() {
         </div>
 
         <div className="mt-8 text-center">
-          <a
+          <Link
             href={SURVEY_CHECKOUT_URL}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-700 underline decoration-teal-300 underline-offset-4 hover:text-teal-900"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-brand underline decoration-brand/40 underline-offset-4 hover:text-brand-hover"
           >
             👉 +34 more surveys open — unlock account to take surveys
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -310,75 +303,71 @@ function SurveyCard({
   onOpenModal: () => void;
 }) {
   return (
-    <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-teal-100 bg-white shadow-sm transition hover:shadow-md">
+    <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border-brand bg-background shadow-sm transition hover:shadow-md">
       {isActive && (
-        <div className="absolute inset-x-0 top-0 z-10 h-0.5 animate-pulse bg-teal-500" />
+        <div className="absolute inset-x-0 top-0 z-10 h-0.5 animate-pulse bg-brand" />
       )}
 
-      <div className="relative h-28 w-full overflow-hidden bg-slate-100">
+      <div className="relative h-28 w-full overflow-hidden bg-brand-light">
         <img
           src={survey.image}
           alt={survey.topic}
           loading="lazy"
-          className={`h-full w-full object-cover transition duration-500 ${
-            isActive ? "scale-105" : ""
-          }`}
+          className={`h-full w-full object-cover transition duration-500 ${isActive ? "scale-105" : ""}`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-        <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-teal-800 backdrop-blur">
+        <span className="absolute left-2 top-2 rounded-full bg-background/90 px-2 py-0.5 text-[10px] font-bold text-brand backdrop-blur">
           {survey.category}
         </span>
-        <span className="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-bold text-emerald-300 backdrop-blur">
+        <span className="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-bold text-accent backdrop-blur">
           {survey.reward}
         </span>
         {isActive && (
-          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-teal-700/90 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur">
-            <span className="h-1.5 w-1.5 animate-ping rounded-full bg-emerald-300" />
+          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-brand/90 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur">
+            <span className="h-1.5 w-1.5 animate-ping rounded-full bg-accent" />
             Being answered
           </span>
         )}
       </div>
 
       <div className="p-4">
-        <div className="flex items-center justify-between text-[11px] text-slate-400">
-          <span className="flex items-center gap-1 font-bold text-slate-900">
+        <div className="flex items-center justify-between text-[11px] text-foreground-subtle">
+          <span className="flex items-center gap-1 font-bold text-foreground">
             {survey.flag} {survey.surveyId}
           </span>
           <span>{survey.minutes} mins</span>
         </div>
 
-        <h3 className="mt-1.5 text-sm font-bold text-slate-900">
+        <h3 className="mt-1.5 text-sm font-bold text-foreground">
           {survey.topic}
         </h3>
-        <p className="mt-1 line-clamp-2 text-xs text-slate-600">
+        <p className="mt-1 line-clamp-2 text-xs text-foreground-muted">
           {survey.description}
         </p>
 
         <div className="mt-3 flex items-center justify-between text-[11px]">
-          <span className="flex items-center gap-1 text-slate-400">
+          <span className="flex items-center gap-1 text-foreground-subtle">
             <Clock className="h-3 w-3" />
             {isActive ? "In progress…" : `${survey.minutes} min survey`}
           </span>
           <span
-            className={`font-semibold text-amber-600 ${
-              isActive ? "animate-pulse" : ""
-            }`}
+            className={`font-semibold text-amber-600 ${isActive ? "animate-pulse" : ""}`}
           >
             {survey.spotsLeft} spots left
           </span>
         </div>
 
         <div className="mt-3 flex items-center gap-2">
-          <a
+          <Link
             href={SURVEY_CHECKOUT_URL}
-            className="flex-1 rounded-full bg-teal-700 py-2 text-center text-xs font-bold text-white transition hover:bg-teal-800"
+            className="flex-1 rounded-full bg-brand py-2 text-center text-xs font-bold text-white transition hover:bg-brand-hover"
           >
-            Take Survey
-          </a>
+            Take survey
+          </Link>
           <button
             type="button"
             onClick={onOpenModal}
-            className="flex-1 rounded-full border border-slate-200 py-2 text-center text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="flex-1 rounded-full border border-border-brand py-2 text-center text-xs font-semibold text-foreground transition hover:bg-background-muted"
           >
             Preview
           </button>
@@ -397,15 +386,15 @@ function SurveyModal({
 }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl">
-        <div className="relative h-32 w-full overflow-hidden bg-slate-100">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-background shadow-2xl">
+        <div className="relative h-32 w-full overflow-hidden bg-brand-light">
           <img
             src={survey.image}
             alt={survey.topic}
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-          <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-teal-800 backdrop-blur">
+          <span className="absolute left-4 top-4 rounded-full bg-background/90 px-2.5 py-1 text-[11px] font-bold text-brand backdrop-blur">
             {survey.category}
           </span>
           <span className="absolute bottom-4 left-4 flex items-center gap-1.5 text-xs font-bold text-white">
@@ -416,51 +405,54 @@ function SurveyModal({
 
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-slate-500 hover:bg-white hover:text-slate-700"
+          className="absolute right-4 top-4 rounded-full bg-background/90 p-2 text-foreground-muted hover:bg-background hover:text-foreground"
+          aria-label="Close"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="p-6">
-          <h3 className="font-heading text-lg font-bold text-slate-900">
+          <h3 className="font-heading text-lg font-bold text-foreground">
             {survey.topic}
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-foreground-muted">
             {survey.country} {survey.flag} · {survey.reward}
           </p>
 
           <div className="my-5 space-y-4">
-            <p className="text-sm text-slate-600">{survey.description}</p>
+            <p className="text-sm text-foreground-muted">
+              {survey.description}
+            </p>
 
             <div>
-              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Sample Question
+              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-foreground-subtle">
+                Sample question
               </h4>
-              <p className="font-semibold text-slate-900">{survey.question}</p>
+              <p className="font-semibold text-foreground">{survey.question}</p>
               <div className="mt-3 grid gap-2">
                 {survey.options.map((opt, i) => (
                   <div
                     key={opt}
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700"
+                    className="flex items-center justify-between rounded-xl border border-border-brand bg-background px-3 py-2 text-xs font-medium text-foreground"
                   >
                     <span>{opt}</span>
                     <span className="relative flex h-3.5 w-3.5 items-center justify-center">
                       <span
-                        className="h-3.5 w-3.5 animate-pulse rounded-full bg-teal-400/40"
+                        className="h-3.5 w-3.5 animate-pulse rounded-full bg-brand/40"
                         style={{ animationDelay: `${i * 0.3}s` }}
                       />
-                      <span className="absolute h-2 w-2 rounded-full bg-white" />
+                      <span className="absolute h-2 w-2 rounded-full bg-background" />
                     </span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-emerald-100 bg-emerald-50/60 px-3 py-2 text-xs">
-              <span className="font-semibold text-emerald-800">
+            <div className="flex items-center justify-between rounded-xl border border-accent/30 bg-accent-light px-3 py-2 text-xs">
+              <span className="font-semibold text-accent">
                 Reward: {survey.reward}
               </span>
-              <span className="flex items-center gap-1 text-emerald-700">
+              <span className="flex items-center gap-1 text-accent">
                 <Star className="h-3.5 w-3.5 fill-current" /> {survey.spotsLeft}{" "}
                 spots left
               </span>
@@ -471,16 +463,16 @@ function SurveyModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-full border border-slate-200 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+              className="flex-1 rounded-full border border-border-brand py-2.5 text-xs font-semibold text-foreground-muted hover:bg-background-muted"
             >
               Cancel
             </button>
-            <a
+            <Link
               href={SURVEY_CHECKOUT_URL}
-              className="flex-1 rounded-full bg-[#ff5a4e] py-2.5 text-center text-xs font-extrabold text-white shadow-sm transition hover:bg-[#e6483c]"
+              className="flex-1 rounded-full bg-cta py-2.5 text-center text-xs font-extrabold text-white shadow-sm transition hover:bg-cta-hover"
             >
-              Unlock &amp; Take Surveys — KES 100
-            </a>
+              Start surveys →
+            </Link>
           </div>
         </div>
       </div>

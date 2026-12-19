@@ -1,13 +1,12 @@
 "use client";
 
+import { ArrowRight, CheckCircle2, Star, Zap } from "lucide-react";
 import Link from "next/link";
 import DeepDiveAccordion from "./DeepDiveAccordion";
 import Requirements from "./Requirements";
 import SmartImage from "./SmartImage";
 import TestimonialSlider from "./TestimonialSlider";
 import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
-
-// ─── Data ────────────────────────────────────────────────────────────────────
 
 export const TESTIMONIALS = [
   {
@@ -16,7 +15,7 @@ export const TESTIMONIALS = [
     name: "Wanjiru M.",
     location: "Nairobi, Westlands",
     quote:
-      "I review hotels during my lunch breaks. The M-Pesa hits my phone before I finish my coffee. Nobody at work knows I'm doing this.",
+      "I mix chatting and survey tasks during my lunch breaks. The M-Pesa hits my phone before I finish my coffee.",
     lifestyle: "School fees covered",
     earned: "KES 18,400 / month",
     image: "/testimonials/wanjiru.jpg",
@@ -29,7 +28,7 @@ export const TESTIMONIALS = [
     name: "Brian K.",
     location: "Mombasa",
     quote:
-      "I book a Diani trip, photograph the lodge while I'm there, write it up, and get paid. That's not work — that's just my life with a side income attached.",
+      "I moderate chats in the evening and review hotels on weekends. Between the two I've doubled my monthly income.",
     lifestyle: "Coastal holiday, stress-free",
     earned: "KES 24,000 / month",
     image: "/testimonials/brian.jpg",
@@ -42,7 +41,7 @@ export const TESTIMONIALS = [
     name: "Akinyi O.",
     location: "Kisumu",
     quote:
-      "I mix hotel tasks with AI rating tasks. Between the two I'm sorted every semester. My campus friends keep asking how.",
+      "I do data labelling between lectures. It's simple work and I'm sorted every semester. My campus friends keep asking how.",
     lifestyle: "Always sorted at campus",
     earned: "KES 11,200 / month",
     image: "/testimonials/akinyi.jpg",
@@ -55,7 +54,7 @@ export const TESTIMONIALS = [
     name: "Fatuma A.",
     location: "Eldoret",
     quote:
-      "I upgraded my phone, restocked my business, and still had money left. Soft life is not just a saying — it's the plan.",
+      "I chat with foreigners in the evenings and take surveys on weekends. I upgraded my phone and restocked my business.",
     lifestyle: "Business + lifestyle upgrade",
     earned: "KES 15,000 / month",
     image: "/testimonials/fatuma.jpg",
@@ -66,189 +65,138 @@ export const TESTIMONIALS = [
 
 const EARNING_METHODS = [
   {
-    icon: "🏨",
-    title: "Hotel reviews",
-    tagline: "Earn KES 250–800 per approved review.",
+    icon: "💬",
+    title: "Chat with Foreigners",
+    tagline: "KES 6,000 – 28,000 / month",
     detail:
-      "Real hotels, lodges, and resorts need honest reviews from real people. Pick a task, complete the review, get paid instantly.",
-    href: VELLOEARN_REGISTER_URL,
-    badge: "🔥 New",
-    image: "/earn/hotel-reviews.jpg",
+      "Message real people from the US, UK, Europe and Australia. No experience or laptop needed.",
+    href: "/go/chatting-with-foreigners",
+    badge: "Most popular",
+    preferred: true,
+    image: "/earn/chatting.jpg",
     unsplashFallback:
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=360&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=360&fit=crop&auto=format",
+  },
+  {
+    icon: "🛡️",
+    title: "Chat Moderation",
+    tagline: "KES 1,500 – 3,500 / week",
+    detail:
+      "Review flagged chats, apply safety rules, and keep communities clean. Highest payout track.",
+    href: "/go/chat-moderation-account",
+    badge: "Highest payout",
+    image: "/earn/moderation.jpg",
+    unsplashFallback:
+      "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=360&fit=crop&auto=format",
   },
   {
     icon: "🤖",
-    title: "AI training",
-    tagline: "Train models. Get paid per task.",
+    title: "Data Labelling",
+    tagline: "KES 90 – 200 / task",
     detail:
-      "Rate AI responses, label data, rewrite unnatural outputs. Small tasks, fast payouts, no tech background needed.",
-    href: VELLOEARN_REGISTER_URL,
-    badge: "📈 High demand",
-    image: "/earn/ai-training.jpg",
+      "Tag images, text, and short datasets that train AI systems. Simple, steady tasks from your phone.",
+    href: "/go/data-labelling-account",
+    badge: "Steady work",
+    image: "/earn/labelling.jpg",
     unsplashFallback:
-      "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&h=360&fit=crop&auto=format",
-  },
-  {
-    icon: "💬",
-    title: "Remote chat work",
-    tagline: "Customer support & moderation tasks.",
-    detail:
-      "Handle real chats for global brands. Approved playbooks, structured shifts, consistent pay.",
-    href: VELLOEARN_REGISTER_URL,
-    badge: "⚡ Popular",
-    image: "/earn/chatting.jpg",
-    unsplashFallback:
-      "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=600&h=360&fit=crop&auto=format",
-  },
-  {
-    icon: "🌍",
-    title: "Teach Swahili",
-    tagline: "Foreigners pay to learn what you already speak.",
-    detail:
-      "Online one-on-one and group lessons for international learners. Your language is your income stream.",
-    href: "/earn/swahili-teaching",
-    badge: "⭐ Unique skill",
-    image: "/earn/swahili.jpg",
-    unsplashFallback:
-      "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&h=360&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=360&fit=crop&auto=format",
   },
   {
     icon: "📋",
-    title: "Surveys & research",
-    tagline: "Your opinions have real value.",
+    title: "Paid Surveys",
+    tagline: "KES 80 – 350 / survey",
     detail:
-      "Paid surveys, product testing, and consumer research tasks. Quick tasks, consistent payouts to M-Pesa.",
-    href: VELLOEARN_REGISTER_URL,
-    badge: "⚡ Quick start",
+      "Quick consumer surveys about brands, apps, and daily habits. Short 3–6 minute sessions.",
+    href: "/go/surveys-account",
+    badge: "Quickest",
     image: "/earn/surveys.jpg",
     unsplashFallback:
       "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=360&fit=crop&auto=format",
   },
   {
-    icon: "📚",
-    title: "Academic writing",
-    tagline: "Help students with their assignments.",
+    icon: "🏨",
+    title: "Hotel Reviews",
+    tagline: "KES 250 – 800 / review",
     detail:
-      "Write essays, research papers, and academic content. Flexible deadlines, competitive rates.",
-    href: "/earn/academic-writing",
-    badge: "🎓 Expert skill",
-    image: "/earn/academic-writing.jpg",
+      "Honest reviews of hotels, lodges, and resorts from across the region. Simple templates included.",
+    href: "/go/hotel-reviews-account",
+    badge: "New track",
+    image: "/earn/hotel-reviews.jpg",
     unsplashFallback:
-      "https://images.unsplash.com/photo-1507842217343-583bb72959d3?w=600&h=360&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=360&fit=crop&auto=format",
   },
 ];
 
-// ─── Main Landing Component ───────────────────────────────────────────────────
-
 export default function LandingInteractive() {
   return (
-    <main className="bg-gray-50 min-h-screen">
+    <main className="min-h-screen bg-background-muted">
       {/* ── 1. HERO ──────────────────────────────────────────────────────── */}
-      <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden bg-gradient-to-br from-rose-50 via-white to-violet-50">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-rose-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-violet-200/20 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 pointer-events-none" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-background-muted via-background to-background-muted pt-12 pb-16 sm:pt-20 sm:pb-24">
+        <div className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/2 translate-x-1/3 rounded-full bg-brand-light/40 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 -translate-x-1/4 translate-y-1/3 rounded-full bg-accent-light/50 blur-3xl" />
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left: copy */}
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
             <div className="text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 bg-white border border-gray-100 shadow-sm text-gray-700 text-sm font-medium px-4 py-1.5 rounded-full mb-8">
-                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+              <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border-brand bg-background px-4 py-1.5 text-sm font-medium text-foreground shadow-sm">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
                 Tasks open now · Paid instantly to M-Pesa
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.05] tracking-tight mb-5">
+              <h1 className="font-heading mb-5 text-4xl font-black leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 Real work.
                 <br />
                 Real payouts.
                 <br />
-                <span className="text-rose-500">No drama.</span>
+                <span className="text-accent">From your phone.</span>
               </h1>
 
-              <p className="text-lg sm:text-xl text-gray-500 leading-relaxed mb-4 max-w-xl mx-auto lg:mx-0">
-                Review hotels, train AI models, or handle chat tasks for real
-                clients. Pick a task, complete it, get paid to M-Pesa.
+              <p className="mx-auto mb-4 max-w-xl text-lg leading-relaxed text-foreground-muted sm:text-xl lg:mx-0">
+                Chat with foreigners, moderate communities, label data for AI,
+                take surveys, or review hotels. Five earning tracks, one M-Pesa
+                wallet.
               </p>
 
-              <p className="text-base text-gray-400 mb-10 max-w-lg mx-auto lg:mx-0">
-                Free to join · No experience needed · Instant M-Pesa payouts
+              <p className="mx-auto mb-10 max-w-lg text-base text-foreground-subtle lg:mx-0">
+                No experience needed · Instant M-Pesa payouts · Work from any
+                phone
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+              <div className="flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
                 <Link
                   href={VELLOEARN_REGISTER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-cta/25 transition hover:scale-105 hover:bg-cta-hover active:scale-95"
                 >
-                  Browse Open Tasks →
+                  Browse open tracks <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href="#ways-to-earn"
-                  className="bg-white hover:bg-gray-50 text-gray-700 font-semibold text-base px-8 py-4 rounded-full border border-gray-200 shadow-sm transition-all hover:scale-105 active:scale-95 text-center"
+                  className="inline-flex items-center justify-center rounded-full border border-border-brand bg-background px-8 py-4 text-base font-bold text-brand shadow-sm transition hover:scale-105 hover:bg-brand-light active:scale-95"
                 >
                   See all ways to earn
                 </a>
               </div>
 
-              {/* Micro trust */}
-              <div className="mt-12 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs text-gray-500">
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-foreground-muted lg:justify-start">
                 <span className="inline-flex items-center gap-1.5">
-                  <svg
-                    className="w-4 h-4 text-emerald-500"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  Free to join
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <svg
-                    className="w-4 h-4 text-emerald-500"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
+                  <CheckCircle2 className="h-4 w-4 text-accent" />
                   Instant M-Pesa
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <svg
-                    className="w-4 h-4 text-emerald-500"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  No experience required
+                  <CheckCircle2 className="h-4 w-4 text-accent" />
+                  Phone-only work
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-accent" />
+                  Five tracks
                 </span>
               </div>
             </div>
 
-            {/* Right: image collage */}
-            <div className="hidden lg:flex flex-col gap-3 h-[500px]">
-              <div className="flex gap-3 flex-1 min-h-0">
-                <div className="relative w-[56%] rounded-3xl overflow-hidden shadow-xl">
+            {/* Image collage */}
+            <div className="hidden h-[500px] flex-col gap-3 lg:flex">
+              <div className="flex min-h-0 flex-1 gap-3">
+                <div className="relative w-[56%] overflow-hidden rounded-3xl shadow-xl">
                   <SmartImage
                     src="/hero/hotel-main.jpg"
                     fallback="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=900&fit=crop&auto=format"
@@ -259,26 +207,26 @@ export default function LandingInteractive() {
                     sizes="25vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-3 right-3 bg-white/95 backdrop-blur-sm rounded-2xl px-3 py-2.5 flex items-center gap-2.5">
-                    <div className="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center text-sm shrink-0">
+                  <div className="absolute bottom-4 left-3 right-3 flex items-center gap-2.5 rounded-2xl bg-background/95 px-3 py-2.5 backdrop-blur-sm">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-light text-sm">
                       💸
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[10px] text-gray-400 leading-none mb-0.5">
+                    <div className="min-w-0 flex-1">
+                      <p className="mb-0.5 text-[10px] leading-none text-foreground-subtle">
                         M-Pesa received
                       </p>
-                      <p className="text-sm font-extrabold text-gray-900 leading-none">
+                      <p className="font-heading text-sm font-extrabold leading-none text-foreground">
                         +KES 450
                       </p>
                     </div>
-                    <span className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full whitespace-nowrap">
+                    <span className="whitespace-nowrap rounded-full bg-accent-light px-2 py-0.5 text-[10px] font-semibold text-accent">
                       just now
                     </span>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3 flex-1 min-w-0">
-                  <div className="relative flex-1 rounded-2xl overflow-hidden shadow-lg">
+                <div className="flex min-w-0 flex-1 flex-col gap-3">
+                  <div className="relative flex-1 overflow-hidden rounded-2xl shadow-lg">
                     <SmartImage
                       src="/hero/reviewer.jpg"
                       fallback="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=400&h=300&fit=crop&auto=format"
@@ -287,9 +235,8 @@ export default function LandingInteractive() {
                       className="object-cover"
                       sizes="15vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                   </div>
-                  <div className="relative flex-1 rounded-2xl overflow-hidden shadow-lg">
+                  <div className="relative flex-1 overflow-hidden rounded-2xl shadow-lg">
                     <SmartImage
                       src="/hero/lifestyle.jpg"
                       fallback="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=300&fit=crop&auto=format"
@@ -298,18 +245,16 @@ export default function LandingInteractive() {
                       className="object-cover"
                       sizes="15vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                   </div>
                 </div>
               </div>
 
-              {/* Reviewer strip */}
-              <div className="bg-white rounded-2xl shadow-md border border-gray-100 px-5 py-3.5 flex items-center gap-4 shrink-0">
-                <div className="flex -space-x-2 shrink-0">
+              <div className="flex shrink-0 items-center gap-4 rounded-2xl border border-border-brand bg-background px-5 py-3.5 shadow-md">
+                <div className="flex shrink-0 -space-x-2">
                   {TESTIMONIALS.map((t) => (
                     <div
                       key={t.id}
-                      className="relative w-8 h-8 rounded-full overflow-hidden border-2 border-white shadow-sm"
+                      className="relative h-8 w-8 overflow-hidden rounded-full border-2 border-background shadow-sm"
                     >
                       <SmartImage
                         src={t.image}
@@ -321,15 +266,15 @@ export default function LandingInteractive() {
                       />
                     </div>
                   ))}
-                  <div className="w-8 h-8 rounded-full bg-rose-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-rose-600 shadow-sm shrink-0">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-background bg-brand-light text-[10px] font-bold text-brand shadow-sm">
                     +1k
                   </div>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-gray-900 truncate">
-                    Active reviewers this week
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-semibold text-foreground">
+                    Active earners this week
                   </p>
-                  <p className="text-[10px] text-gray-400 truncate">
+                  <p className="truncate text-[10px] text-foreground-subtle">
                     Nairobi · Mombasa · Kisumu · Eldoret
                   </p>
                 </div>
@@ -340,29 +285,36 @@ export default function LandingInteractive() {
       </section>
 
       {/* ── 2. EARNING METHODS ───────────────────────────────────────────── */}
-      <section id="ways-to-earn" className="py-20 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+      <section
+        id="ways-to-earn"
+        className="border-t border-border-brand bg-background py-20"
+      >
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="mb-12 text-center">
+            <span className="text-sm font-extrabold uppercase tracking-widest text-brand">
               Ways to earn
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
-              Six tracks. One account.
+            <h2 className="font-heading mt-2 mb-3 text-3xl font-black text-foreground sm:text-4xl">
+              Five tracks. One account.
             </h2>
-            <p className="text-gray-500 max-w-xl mx-auto">
+            <p className="mx-auto max-w-xl text-foreground-muted">
               Pick what fits your schedule and skills — or stack them. Every
               track pays to M-Pesa.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {EARNING_METHODS.map((method) => (
               <Link
                 key={method.title}
                 href={method.href}
-                className="group bg-white rounded-2xl border border-gray-200 hover:border-rose-300 shadow-sm hover:shadow-xl hover:shadow-rose-100/50 transition-all block overflow-hidden flex flex-col"
+                className={`group flex flex-col overflow-hidden rounded-2xl border bg-background shadow-sm transition-all hover:shadow-xl ${
+                  method.preferred
+                    ? "border-brand ring-2 ring-brand/15"
+                    : "border-border-brand hover:border-brand/40"
+                }`}
               >
-                <div className="relative w-full h-40 overflow-hidden bg-gray-100">
+                <div className="relative h-40 w-full overflow-hidden bg-brand-light">
                   <SmartImage
                     src={method.image}
                     fallback={method.unsplashFallback}
@@ -372,38 +324,26 @@ export default function LandingInteractive() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                  <span className="absolute top-3 right-3 text-[10px] bg-white/95 backdrop-blur-sm text-gray-900 font-semibold px-2.5 py-1 rounded-full shadow-sm">
+                  <span className="absolute right-3 top-3 rounded-full bg-background/95 px-2.5 py-1 text-[10px] font-semibold text-foreground shadow-sm backdrop-blur-sm">
                     {method.badge}
                   </span>
                   <span className="absolute bottom-3 left-3 text-2xl drop-shadow">
                     {method.icon}
                   </span>
                 </div>
-                <div className="p-5 flex flex-col flex-1">
-                  <h3 className="font-bold text-gray-900 text-base mb-1 group-hover:text-rose-600 transition-colors">
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-heading mb-1 text-base font-bold text-foreground transition-colors group-hover:text-brand">
                     {method.title}
                   </h3>
-                  <p className="text-sm text-rose-500 font-medium mb-2">
+                  <p className="mb-2 text-sm font-semibold text-accent">
                     {method.tagline}
                   </p>
-                  <p className="text-sm text-gray-500 leading-relaxed mb-4 flex-1">
+                  <p className="mb-4 flex-1 text-sm leading-relaxed text-foreground-muted">
                     {method.detail}
                   </p>
-                  <span className="text-sm font-semibold text-rose-500 group-hover:underline inline-flex items-center gap-1">
-                    Explore tasks
-                    <svg
-                      className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand group-hover:underline">
+                    Explore track
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </Link>
@@ -413,49 +353,38 @@ export default function LandingInteractive() {
       </section>
 
       {/* ── 3. WHY IT WORKS ──────────────────────────────────────────────── */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="grid md:grid-cols-2 gap-10 items-center">
+      <section className="border-t border-border-brand bg-background-muted py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="grid items-center gap-10 md:grid-cols-2">
             <div>
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+              <span className="text-sm font-extrabold uppercase tracking-widest text-brand">
                 Why it works
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-5">
+              <h2 className="font-heading mt-2 mb-5 text-3xl font-black text-foreground sm:text-4xl">
                 Real tasks from real clients. Nothing made up.
               </h2>
-              <p className="text-gray-600 leading-relaxed mb-5">
+              <p className="mb-5 leading-relaxed text-foreground-muted">
                 VelloEarn is the onramp to real remote work. Hotels need
                 verified reviews. AI companies need human feedback. Brands need
-                chat support. You complete the task, we clear the payout.
+                chat support and survey answers. You complete the task, we clear
+                the payout.
               </p>
-              <ul className="space-y-3 text-sm text-gray-600">
+              <ul className="space-y-3 text-sm text-foreground-muted">
                 {[
                   "Every task shows the exact payout before you claim it",
                   "No minimum balance — withdraw the moment a task is approved",
                   "Straight to M-Pesa. No payroll cycles, no waiting weeks",
-                  "Free to join. No CV, no interview, no hidden fees",
+                  "One account covers all five tracks",
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
-                    <svg
-                      className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                     {point}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="relative h-[400px] rounded-3xl overflow-hidden shadow-xl">
+            <div className="relative h-[400px] overflow-hidden rounded-3xl shadow-xl">
               <SmartImage
                 src="/about/reviewer.jpg"
                 fallback="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=800&fit=crop&auto=format"
@@ -464,21 +393,21 @@ export default function LandingInteractive() {
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-rose-900/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5">
-                <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-4">
-                  <div className="text-[10px] font-semibold text-rose-600 uppercase tracking-wider mb-1">
-                    Average active reviewer
+                <div className="rounded-2xl bg-background/95 p-4 backdrop-blur-sm">
+                  <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-accent">
+                    Average active earner
                   </div>
-                  <div className="text-xl font-extrabold text-gray-900">
+                  <div className="font-heading text-xl font-extrabold text-foreground">
                     KES 15,000
-                    <span className="text-xs font-normal text-gray-500">
+                    <span className="text-xs font-normal text-foreground-muted">
                       {" "}
                       /month
                     </span>
                   </div>
-                  <div className="text-[11px] text-gray-400 mt-0.5">
-                    combining hotel + AI tasks
+                  <div className="mt-0.5 text-[11px] text-foreground-subtle">
+                    combining chatting + surveys
                   </div>
                 </div>
               </div>
@@ -490,123 +419,109 @@ export default function LandingInteractive() {
       {/* ── 4. REQUIREMENTS ──────────────────────────────────────────────── */}
       <Requirements />
 
-      {/* ── 5. MORE WAYS TO EARN — compact cross-sell ────────────────────── */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8">
-            <span className="text-rose-500 font-semibold text-xs uppercase tracking-wider">
+      {/* ── 5. MORE WAYS TO EARN ─────────────────────────────────────────── */}
+      <section className="border-t border-border-brand bg-background-muted py-16">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="mb-8 text-center">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-brand">
               Not what you&apos;re looking for?
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-2">
+            <h2 className="font-heading mt-2 text-2xl font-black text-foreground sm:text-3xl">
               Explore the other tracks.
             </h2>
-            <p className="text-gray-500 text-sm mt-2 max-w-lg mx-auto">
+            <p className="mx-auto mt-2 max-w-lg text-sm text-foreground-muted">
               Each track has its own task queue, payout structure, and schedule.
               Mix them or stick to one.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               {
-                icon: "🏨",
-                label: "Hotel reviews",
-                sub: "KES 250–800 / review",
-                href: VELLOEARN_REGISTER_URL,
+                icon: "💬",
+                label: "Chatting",
+                sub: "KES 900–2,500 / wk",
+                href: "/go/chatting-with-foreigners",
+              },
+              {
+                icon: "🛡️",
+                label: "Moderation",
+                sub: "KES 1,500–3,500 / wk",
+                href: "/go/chat-moderation-account",
               },
               {
                 icon: "🤖",
-                label: "AI training",
-                sub: "KES 90–200 / task",
-                href: VELLOEARN_REGISTER_URL,
+                label: "Data labelling",
+                sub: "KES 600–1,500 / wk",
+                href: "/go/data-labelling-account",
               },
               {
-                icon: "💬",
-                label: "Chat work",
-                sub: "Per completed shift",
-                href: VELLOEARN_REGISTER_URL,
-              },
-              {
-                icon: "🌍",
-                label: "Swahili teaching",
-                sub: "Set your own rate",
-                href: VELLOEARN_REGISTER_URL,
+                icon: "📋",
+                label: "Surveys",
+                sub: "KES 300–900 / wk",
+                href: "/go/surveys-account",
               },
             ].map((track) => (
               <Link
                 key={track.href}
                 href={track.href}
-                className="group bg-white rounded-xl border border-gray-200 hover:border-rose-300 hover:shadow-md transition-all p-4 text-center"
+                className="group rounded-xl border border-border-brand bg-background p-4 text-center transition-all hover:border-brand/40 hover:shadow-md"
               >
-                <div className="text-2xl mb-2">{track.icon}</div>
-                <div className="text-sm font-bold text-gray-900 group-hover:text-rose-600 transition-colors">
+                <div className="mb-2 text-2xl">{track.icon}</div>
+                <div className="text-sm font-bold text-foreground transition-colors group-hover:text-brand">
                   {track.label}
                 </div>
-                <div className="text-[11px] text-gray-400 mt-1">
+                <div className="mt-1 text-[11px] text-foreground-subtle">
                   {track.sub}
                 </div>
               </Link>
             ))}
           </div>
 
-          <p className="text-center text-xs text-gray-400 mt-6">
+          <p className="mt-6 text-center text-xs text-foreground-subtle">
             Also on VelloEarn:{" "}
             <Link
-              href={VELLOEARN_REGISTER_URL}
-              className="text-rose-500 hover:underline font-medium"
+              href="/go/hotel-reviews-account"
+              className="font-medium text-brand hover:underline"
             >
-              surveys
-            </Link>
-            {" · "}
-            <Link
-              href="/earn/academic-writing"
-              className="text-rose-500 hover:underline font-medium"
-            >
-              academic writing
-            </Link>
-            {" · "}
-            <Link
-              href="/earn/forex"
-              className="text-rose-500 hover:underline font-medium"
-            >
-              forex
+              hotel reviews
             </Link>
           </p>
         </div>
       </section>
 
       {/* ── 6. TESTIMONIALS ──────────────────────────────────────────────── */}
-      <section className="py-20 bg-white">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
-              The soft life, for real
+      <section className="border-t border-border-brand bg-background py-20">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6">
+          <div className="mb-12 text-center">
+            <span className="text-sm font-extrabold uppercase tracking-widest text-brand">
+              Real people, real payouts
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
+            <h2 className="font-heading mt-2 mb-3 text-3xl font-black text-foreground sm:text-4xl">
               From people already doing it
             </h2>
-            <p className="text-gray-500">
+            <p className="text-foreground-muted">
               Not influencers. Regular people who signed up and showed up.
             </p>
           </div>
           <TestimonialSlider testimonials={TESTIMONIALS} />
-          <p className="text-center text-xs text-gray-400 mt-5">
+          <p className="mt-5 text-center text-xs text-foreground-subtle">
             ✅ Real contributors · Real M-Pesa recipients
           </p>
         </div>
       </section>
 
       {/* ── 7. FAQ ───────────────────────────────────────────────────────── */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+      <section className="border-t border-border-brand bg-background-muted py-20">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6">
+          <div className="mb-12 text-center">
+            <span className="text-sm font-extrabold uppercase tracking-widest text-brand">
               Straight answers
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
+            <h2 className="font-heading mt-2 mb-3 text-3xl font-black text-foreground sm:text-4xl">
               The questions you&apos;re already asking
             </h2>
-            <p className="text-gray-500">
+            <p className="text-foreground-muted">
               Transparent answers before you sign up — nothing hidden.
             </p>
           </div>
@@ -615,68 +530,64 @@ export default function LandingInteractive() {
       </section>
 
       {/* ── 8. FINAL CTA ─────────────────────────────────────────────────── */}
-      <section className="relative py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-rose-500 to-pink-600" />
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full translate-x-1/3 -translate-y-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-white/10 rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-dark to-brand py-20">
+        <div className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] translate-x-1/3 -translate-y-1/2 rounded-full bg-white/10" />
+        <div className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 -translate-x-1/3 translate-y-1/3 rounded-full bg-white/10" />
 
-        <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full mb-6">
+        <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm">
             🚀 Tasks open now across Kenya
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4">
-            Pick a task. Start earning <br />
-            <span className="text-rose-200">this week.</span>
+          <h2 className="font-heading mb-4 text-3xl font-black leading-tight text-white sm:text-4xl md:text-5xl">
+            Pick a track. Start earning{" "}
+            <span className="text-accent">this week.</span>
           </h2>
 
-          <p className="text-rose-100 text-lg mb-8 max-w-xl mx-auto">
-            Free to join. No experience needed. Every task shows its payout
-            upfront — the money hits your M-Pesa as soon as it&apos;s approved.
+          <p className="mx-auto mb-8 max-w-xl text-lg text-brand-light/90">
+            Every task shows its payout upfront — the money hits your M-Pesa as
+            soon as it&apos;s approved.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-6 mb-8 text-white/80 text-sm">
-            <span>✅ Free to join</span>
-            <span>💸 No fees ever</span>
-            <span>📱 Phone-only tasks</span>
-            <span>⚡ Instant M-Pesa payouts</span>
+          <div className="mb-8 flex flex-wrap justify-center gap-6 text-sm text-brand-light/80">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-4 w-4 text-accent" /> Instant M-Pesa
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Zap className="h-4 w-4 text-accent" /> Phone-only tasks
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Star className="h-4 w-4 text-accent" /> Five tracks
+            </span>
           </div>
 
           <Link
             href={VELLOEARN_REGISTER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block bg-white text-rose-500 hover:bg-rose-50 font-extrabold text-lg sm:text-xl px-10 sm:px-12 py-4 sm:py-5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all"
+            className="inline-block rounded-full bg-cta px-10 py-4 text-lg font-extrabold text-white shadow-2xl transition-all hover:scale-105 hover:bg-cta-hover active:scale-95 sm:px-12 sm:py-5 sm:text-xl"
           >
-            Browse Open Tasks →
+            Browse Open Tracks →
           </Link>
-
-          <p className="text-rose-200/70 text-sm mt-4">
-            No credit card · No payment required · Start earning today
-          </p>
         </div>
       </section>
 
       {/* ── 9. BLOG LINKS ────────────────────────────────────────────────── */}
-      <section className="py-14 bg-gray-50 border-t border-gray-100">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <p className="text-center text-sm font-semibold text-gray-500 mb-6 uppercase tracking-wider">
+      <section className="border-t border-border-brand bg-background py-14">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p className="mb-6 text-center text-sm font-semibold uppercase tracking-wider text-foreground-subtle">
             Learn more
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {[
-              { label: "Hotel reviews explained", href: "/earn/hotel-reviews" },
-              {
-                label: "Training AI from your phone",
-                href: "/earn/ai-training",
-              },
-              { label: "Remote chat work", href: "/earn/chatting" },
-              { label: "How paid surveys work", href: "/earn/surveys" },
+              { label: "Chatting with Foreigners", href: "/chat" },
+              { label: "Chat Moderation", href: "/chat-moderation" },
+              { label: "Data Labelling", href: "/data-labelling" },
+              { label: "Paid Surveys", href: "/surveys" },
+              { label: "Hotel Reviews", href: "/hotel-reviews" },
             ].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-gray-600 bg-white border border-gray-100 px-4 py-2 rounded-full hover:border-rose-200 hover:text-rose-600 transition-all shadow-sm"
+                className="rounded-full border border-border-brand bg-background-muted px-4 py-2 text-sm text-foreground-muted shadow-sm transition-all hover:border-brand/40 hover:text-brand"
               >
                 {link.label}
               </Link>

@@ -215,7 +215,7 @@ export const TRACKS: Record<
       },
       {
         q: "How much can I earn?",
-        a: "Earnings depend on the number of cases you review and how accurately you apply rules. Active moderators make KES 1,500–3,500 per week. No income is guaranteed.",
+        a: "Earnings depend on the number of cases you review and how accurately you apply rules. Active moderators make KES 5000–15000 per week. No income is guaranteed.",
       },
       {
         q: "What do I actually do?",
@@ -234,7 +234,7 @@ export const TRACKS: Record<
     slug: "surveys-account",
     route: "/surveys",
     name: "Paid Surveys",
-    payout: "KES 300 – 900 / week",
+    payout: "KES 3000 – 9000 / week",
     badge: "Quickest Cashout",
     headline: "Get Paid for Your Opinion",
     subhead:
@@ -280,7 +280,7 @@ export const TRACKS: Record<
       },
       {
         q: "How much can I earn?",
-        a: "Each survey pays a fixed reward shown before you start. Active members make KES 300–900 per week; no income is guaranteed.",
+        a: "Each survey pays a fixed reward shown before you start. Active members make KES 3000–9000 per week; no income is guaranteed.",
       },
       {
         q: "Why do some surveys get rejected?",
@@ -300,7 +300,7 @@ export const TRACKS: Record<
     slug: "data-labelling-account",
     route: "/hotel-reviews",
     name: "Hotel Reviews",
-    payout: "KES 500 – 1,800 / week",
+    payout: "KES 5000 – 11,800 / week",
     badge: "New Track",
     headline: "Get Paid to Review Hotels & Resorts",
     subhead:
@@ -349,7 +349,7 @@ export const TRACKS: Record<
       },
       {
         q: "How much can I earn?",
-        a: "Earnings depend on how many reviews you submit and how many are approved. Active members make KES 500–1,800 per week. No income is guaranteed.",
+        a: "Earnings depend on how many reviews you submit and how many are approved. Active members make KES 5000–15,000 per week. No income is guaranteed.",
       },
       {
         q: "What kind of hotels will I review?",

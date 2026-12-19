@@ -10,9 +10,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const CHECKOUT_BASE =
-  process.env.NEXT_PUBLIC_CHECKOUT_BASE_URL ?? "https://www.lipwahub.site";
-const MOD_CHECKOUT_URL = `${CHECKOUT_BASE}/signup?product=chat-moderation-account`;
+const MOD_CHECKOUT_URL = "/go/chat-moderation-account";
 
 type Severity = "Low" | "Medium" | "High";
 

@@ -19,7 +19,9 @@ interface TestimonialSliderProps {
   testimonials: TestimonialItem[];
 }
 
-export default function TestimonialSlider({ testimonials }: TestimonialSliderProps) {
+export default function TestimonialSlider({
+  testimonials,
+}: TestimonialSliderProps) {
   const [current, setCurrent] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -46,9 +48,9 @@ export default function TestimonialSlider({ testimonials }: TestimonialSliderPro
 
   return (
     <div>
-      <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm min-h-[200px] transition-all duration-500">
-        <div className="flex items-start gap-4 mb-5">
-          <div className="relative w-11 h-11 rounded-full overflow-hidden shrink-0 bg-rose-100">
+      <div className="min-h-[200px] rounded-2xl border border-border-brand bg-background p-6 shadow-sm transition-all duration-500 sm:p-8">
+        <div className="mb-5 flex items-start gap-4">
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-brand-light">
             <SmartImage
               src={t.image}
               fallback={t.unsplashFallback}
@@ -58,28 +60,34 @@ export default function TestimonialSlider({ testimonials }: TestimonialSliderPro
               sizes="44px"
             />
           </div>
-          <div className="flex-1 min-w-0">
-            <div className="font-semibold text-gray-900 text-sm">{t.name}</div>
-            <div className="text-xs text-gray-400">{t.location}</div>
+          <div className="min-w-0 flex-1">
+            <div className="text-sm font-semibold text-foreground">
+              {t.name}
+            </div>
+            <div className="text-xs text-foreground-subtle">{t.location}</div>
           </div>
-          <div className="text-right shrink-0">
-            <div className="text-base font-bold text-emerald-600">{t.earned}</div>
-            <div className="text-xs mt-0.5 bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-medium">
+          <div className="shrink-0 text-right">
+            <div className="font-heading text-base font-bold text-accent">
+              {t.earned}
+            </div>
+            <div className="mt-0.5 rounded-full bg-accent-light px-2 py-0.5 text-xs font-medium text-accent">
               {t.lifestyle}
             </div>
           </div>
         </div>
-        <p className="text-gray-600 text-sm sm:text-base leading-relaxed italic">
+        <p className="text-sm italic leading-relaxed text-foreground-muted sm:text-base">
           &ldquo;{t.quote}&rdquo;
         </p>
       </div>
-      <div className="flex justify-center gap-2 mt-5">
+      <div className="mt-5 flex justify-center gap-2">
         {testimonials.map((_, i) => (
           <button
             key={i}
             onClick={() => goTo(i)}
             className={`rounded-full transition-all duration-300 ${
-              i === current ? "w-6 h-2 bg-rose-500" : "w-2 h-2 bg-gray-200 hover:bg-rose-200"
+              i === current
+                ? "h-2 w-6 bg-brand"
+                : "h-2 w-2 bg-border hover:bg-brand/30"
             }`}
             aria-label={`Testimonial ${i + 1}`}
           />

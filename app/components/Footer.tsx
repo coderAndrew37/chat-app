@@ -7,9 +7,7 @@ const TRACKS = [
   { label: "Remote Chatting", href: "/earn/chatting" },
   { label: "Surveys & Research", href: "/earn/surveys" },
   { label: "AI Training", href: "/earn/ai-training" },
-  { label: "Academic Writing", href: "/earn/academic-writing" },
   { label: "Teach Kiswahili", href: "/earn/swahili-teaching" },
-  { label: "Forex Trading", href: "/earn/forex" },
   { label: "All Tracks", href: "/earn" },
 ];
 
@@ -18,8 +16,6 @@ const REGIONAL = [
   { label: "AI Training Ghana", href: "/earn/ai-training?country=ghana" },
   { label: "Paid Surveys Uganda", href: "/earn/surveys?geo=uganda" },
   { label: "Paid Surveys Ghana", href: "/earn/surveys?geo=ghana" },
-  { label: "Forex Trading Uganda", href: "/earn/forex?geo=uganda" },
-  { label: "Forex Trading Ghana", href: "/earn/forex?geo=ghana" },
 ];
 
 const COMPANY = [

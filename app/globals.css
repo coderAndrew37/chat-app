@@ -1,28 +1,71 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap");
 
 @import "tailwindcss";
-@import 'swiper/css';
-@import 'swiper/css/navigation';
-@import 'swiper/css/pagination';
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
 
+/* ─── Design tokens: VelloEarn palette ───────────────────────────────── */
 :root {
+  /* Surfaces */
   --background: #ffffff;
-  --foreground: #171717;
+  --background-muted: #f3fbf8; /* mint section background */
+  --surface: #ffffff;
+  --surface-subtle: #f6faf8;
+
+  /* Text */
+  --foreground: #0f172a; /* slate-900 */
+  --foreground-muted: #475569; /* slate-600 */
+  --foreground-subtle: #94a3b8; /* slate-400 */
+
+  /* Borders */
+  --border: #e2e8f0; /* slate-200 */
+  --border-brand: #ccece0; /* teal-100-ish */
+
+  /* Brand: teal */
+  --brand: #0f766e;
+  --brand-hover: #0b4f4a;
+  --brand-dark: #0b4f4a;
+  --brand-light: #e6f4f1; /* teal-50 */
+
+  /* Accent: emerald (for payout / success) */
+  --accent: #10b981;
+  --accent-light: #ecfdf5;
+
+  /* CTA: coral */
+  --cta: #ff5a4e;
+  --cta-hover: #e6483c;
 }
+
+/* dark mode intentionally disabled for marketing site */
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: 'Roboto', sans-serif;
-  --font-mono: var(--font-geist-mono);
-  --font-heading: 'Poppins', sans-serif;
-}
+  --color-background-muted: var(--background-muted);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+
+  --color-border: var(--border);
+  --color-border-brand: var(--border-brand);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-light: var(--brand-light);
+
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
 }
 
 body {
@@ -53,22 +96,27 @@ textarea,
   color: #8b5cf6;
   font-size: 24px;
 }
-
 .carousel-container .slick-dots li button:before {
   font-size: 12px;
   color: #cbd5e1;
 }
-
 .carousel-container .slick-dots li.slick-active button:before {
   color: #8b5cf6;
 }
-
-.carousel-container .slick-prev { left: -25px; }
-.carousel-container .slick-next { right: -25px; }
+.carousel-container .slick-prev {
+  left: -25px;
+}
+.carousel-container .slick-next {
+  right: -25px;
+}
 
 @media (max-width: 768px) {
-  .carousel-container .slick-prev { left: -15px; }
-  .carousel-container .slick-next { right: -15px; }
+  .carousel-container .slick-prev {
+    left: -15px;
+  }
+  .carousel-container .slick-next {
+    right: -15px;
+  }
 }
 
 @keyframes slideUp {
@@ -81,7 +129,6 @@ textarea,
     opacity: 1;
   }
 }
-
 .animate-slide-up {
   animation: slideUp 0.3s ease-out;
 }

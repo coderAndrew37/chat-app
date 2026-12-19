@@ -1,19 +1,17 @@
 "use client";
 
+import { REQUIREMENTS, VELLOEARN_REGISTER_URL } from "@/lib/constants";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { REQUIREMENTS } from "@/lib/constants";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants"; // Import the constant
 import Link from "next/link";
 
-
 interface RequirementsProps {
-  onApply?: () => void; // Keep for backward compatibility
+  onApply?: () => void;
 }
 
 export default function Requirements({ onApply }: RequirementsProps) {
   return (
-    <section className="relative py-16 sm:py-20 overflow-hidden rounded-2xl">
-      {/* Background image */}
+    <section className="relative overflow-hidden rounded-none py-16 sm:py-20">
       <div className="absolute inset-0">
         <Image
           src="/background.jpg"
@@ -23,46 +21,46 @@ export default function Requirements({ onApply }: RequirementsProps) {
           className="object-cover"
           quality={90}
         />
-        {/* Frosted overlay */}
-        <div className="absolute inset-0 bg-white/40 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-background/85 backdrop-blur-[2px]" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10 sm:mb-12">
-          <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider bg-white/50 px-3 py-1 rounded-full inline-block">
+      <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="mb-10 text-center sm:mb-12">
+          <span className="inline-block rounded-full border border-border-brand bg-background px-3 py-1 text-sm font-extrabold uppercase tracking-widest text-brand">
             Who qualifies
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mt-3 mb-3">
+          <h2 className="font-heading mt-3 mb-3 text-2xl font-black text-foreground sm:text-3xl md:text-4xl">
             The bar is low. The results aren&apos;t.
           </h2>
-          <p className="text-gray-700 text-sm sm:text-base">
+          <p className="text-sm text-foreground-muted sm:text-base">
             You don&apos;t need a degree, experience, or a laptop. Just these.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
           {REQUIREMENTS.map((req) => (
             <div
               key={req.text}
-              className="flex items-center gap-4 bg-white/80 backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/50 shadow-sm hover:shadow-md transition-shadow"
+              className="flex items-center gap-4 rounded-2xl border border-border-brand bg-background/90 p-4 shadow-sm backdrop-blur-md transition-shadow hover:shadow-md sm:p-5"
             >
-              <span className="text-2xl sm:text-xl shrink-0">{req.icon}</span>
-              <span className="text-gray-800 text-sm sm:text-base font-medium">{req.text}</span>
+              <span className="shrink-0 text-2xl sm:text-xl">{req.icon}</span>
+              <span className="text-sm font-medium text-foreground sm:text-base">
+                {req.text}
+              </span>
             </div>
           ))}
         </div>
 
-        <div className="text-center mt-8 sm:mt-10">
+        <div className="mt-8 text-center sm:mt-10">
           <Link
             href={VELLOEARN_REGISTER_URL}
-            rel="noopener noreferrer"
-            className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95"
+            onClick={onApply}
+            className="inline-flex items-center gap-2 rounded-full bg-cta px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-cta/25 transition-all hover:scale-105 hover:bg-cta-hover active:scale-95"
           >
-            I qualify — Apply Now →
+            I qualify — Pick a track <ArrowRight className="h-4 w-4" />
           </Link>
-          <p className="text-gray-600 text-xs sm:text-sm mt-3">
-            Free to join · No fees · Start earning today
+          <p className="mt-3 text-xs text-foreground-muted sm:text-sm">
+            Start earning today · Instant M-Pesa payouts
           </p>
         </div>
       </div>

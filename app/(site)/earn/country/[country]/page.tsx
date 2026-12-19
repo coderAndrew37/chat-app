@@ -1,4 +1,3 @@
-// app/earn/country/[country]/page.tsx
 import {
   ALL_COUNTRY_SLUGS,
   JOB_TYPES,
@@ -19,7 +18,6 @@ import { notFound } from "next/navigation";
 import Script from "next/script";
 import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
 import LiveForeignersOnline from "@/app/components/LiveForeignersOnline";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 
 interface PageProps {
   params: Promise<{ country: string }>;
@@ -38,7 +36,6 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const resolvedParams = await params;
   const market = getMarketData(resolvedParams.country);
-
   if (!market) return {};
   return countryPageMetadata(market);
 }
@@ -50,19 +47,19 @@ function getMarketFAQs(market: Market) {
   return [
     {
       question: `What are the best ways to earn online in ${country} right now?`,
-      answer: `The biggest earners on VelloEarn are: 1) Chatting with foreigners, 2) AI training, 3) Paid surveys, and 4) Hotel reviews. Each pays directly to your ${payment}.`,
+      answer: `The biggest earners on VelloEarn are: 1) Chatting with foreigners, 2) Chat moderation, 3) Data labelling, 4) Paid surveys, and 5) Hotel reviews. Each pays directly to your ${payment}.`,
     },
     {
       question: `How much can I realistically earn from online jobs in ${country}?`,
       answer: `New members typically earn ${avgEarning}/month within their first 30 days. Top performers consistently earn ${topEarning}/month combining multiple tracks. The more tasks you complete, the more you earn.`,
     },
     {
-      question: `Is VelloEarn free to join?`,
-      answer: `Yes! VelloEarn is 100% free to join. One-time registration fee, no hidden charges, no monthly subscriptions. You earn from your first conversation and withdraw instantly to your ${payment}.`,
+      question: `How do I get started on VelloEarn in ${country}?`,
+      answer: `Create your account from your phone, pick a track, and follow the starter guide. Your earnings clear directly to your ${payment} number. No hidden charges, no monthly subscriptions.`,
     },
     {
       question: `Do I need a laptop to work with VelloEarn in ${country}?`,
-      answer: `No. All VelloEarn tasks are optimized for smartphone use. A stable internet connection and a ${payment}-enabled phone number are all you need to start earning immediately.`,
+      answer: `No. All VelloEarn tasks are optimized for smartphone use. A stable internet connection and a ${payment}-enabled phone number are all you need to start.`,
     },
     {
       question: `How does ${payment} payout work for ${demonym}?`,
@@ -70,33 +67,20 @@ function getMarketFAQs(market: Market) {
     },
     {
       question: `Is VelloEarn a legitimate opportunity for ${demonym}?`,
-      answer: `Yes. VelloEarn is a verified remote work platform with active teams across ${country}. We've paid out millions in earnings to ${demonym} since launch. All tasks are legitimate, and all payout channels are direct to ${payment}.`,
+      answer: `Yes. VelloEarn is a verified remote work platform with active members across ${country}. All tasks are legitimate, and all payout channels clear directly to ${payment}.`,
     },
   ];
 }
 
 export default async function CountryPage({ params }: PageProps) {
   const resolvedParams = await params;
-
-  if (!resolvedParams?.country) {
-    notFound();
-  }
+  if (!resolvedParams?.country) notFound();
 
   const market = getMarketData(resolvedParams.country);
-  if (!market) {
-    notFound();
-  }
+  if (!market) notFound();
 
-  const {
-    slug,
-    country,
-    demonym,
-    payment,
-    currency,
-    avgEarning,
-    topEarning,
-    cities,
-  } = market;
+  const { slug, country, demonym, payment, currency, avgEarning, topEarning } =
+    market;
 
   const faqs = getMarketFAQs(market);
   const liveTracks = LIVE_JOB_TYPES;
@@ -107,15 +91,12 @@ export default async function CountryPage({ params }: PageProps) {
   const schemas = [
     breadcrumbSchema([
       { name: "Home", href: "/" },
-      {
-        name: `Vetted Online Jobs in ${country}`,
-        href: `/earn/country/${slug}`,
-      },
+      { name: `Online Jobs in ${country}`, href: `/earn/country/${slug}` },
     ]),
     faqSchema(faqs),
     jobPostingSchema({
-      title: `Premium Remote Online Jobs in ${country} | VelloEarn`,
-      description: `Earn ${avgEarning}/mo from chatting with foreigners, AI training, surveys, and hotel reviews. Payouts via ${payment}. One-time registration fee to join.`,
+      title: `Remote Online Jobs in ${country} | VelloEarn`,
+      description: `Earn ${avgEarning}/mo by chatting with foreigners, moderating chats, labelling data, taking surveys, and reviewing hotels. Payouts via ${payment}.`,
       country,
       payment,
       minSalary: avgNumeric,
@@ -140,134 +121,140 @@ export default async function CountryPage({ params }: PageProps) {
         />
       ))}
 
-      <main className="bg-gray-50 min-h-screen">
+      <main className="min-h-screen bg-background-muted">
         <nav
           aria-label="breadcrumb"
-          className="bg-white border-b border-gray-100 px-4 py-2 text-xs text-gray-400"
+          className="border-b border-border-brand bg-background px-4 py-2 text-xs text-foreground-subtle"
         >
-          <ol className="flex items-center gap-1 max-w-6xl mx-auto">
+          <ol className="mx-auto flex max-w-6xl items-center gap-1">
             <li>
-              <Link href="/" className="hover:text-rose-500">
+              <Link href="/" className="hover:text-brand">
                 Home
               </Link>
             </li>
             <li>/</li>
-            <li className="text-gray-600">Earn Online in {country}</li>
+            <li className="text-foreground-muted">Earn Online in {country}</li>
           </ol>
         </nav>
 
-        <section className="relative pt-12 pb-16 sm:pt-16 sm:pb-20 overflow-hidden bg-gradient-to-br from-rose-50 via-white to-pink-50">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-rose-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+        <section className="relative overflow-hidden bg-gradient-to-br from-background-muted via-background to-background-muted pb-16 pt-12 sm:pb-20 sm:pt-16">
+          <div className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] -translate-y-1/2 translate-x-1/3 rounded-full bg-brand-light/40 blur-3xl" />
 
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
-            <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+          <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
               <div>
-                <div className="inline-flex items-center gap-2 bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1.5 rounded-full mb-4 uppercase tracking-wider">
+                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-light px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-brand">
                   🔥 #1 Earning Method in {country}
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight mb-4">
+                <h1 className="font-heading mb-4 text-3xl font-black leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
                   Get paid online. <br />
-                  <span className="text-rose-500">From your phone.</span>
+                  <span className="text-accent">From your phone.</span>
                 </h1>
 
-                <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-4 max-w-lg">
-                  No experience? No problem. Thousands of {demonym} are already
-                  earning by completing remote tasks. One-time registration fee
-                  to join.
-                  {payment} payouts daily.
+                <p className="mb-4 max-w-lg text-base leading-relaxed text-foreground-muted sm:text-lg">
+                  Thousands of {demonym} are already earning by completing
+                  remote tasks. {payment} payouts daily.
                 </p>
 
-                <div className="flex flex-wrap gap-6 mb-6">
+                <div className="mb-6 flex flex-wrap gap-6">
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">
+                    <div className="font-heading text-2xl font-black text-foreground">
                       61K+
                     </div>
-                    <div className="text-xs text-gray-400">Active earners</div>
+                    <div className="text-xs text-foreground-subtle">
+                      Active earners
+                    </div>
                   </div>
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">
+                    <div className="font-heading text-2xl font-black text-foreground">
                       {topEarning}
                     </div>
-                    <div className="text-xs text-gray-400">
+                    <div className="text-xs text-foreground-subtle">
                       Top earner this month
                     </div>
                   </div>
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">
-                      One-time fee
+                    <div className="font-heading text-2xl font-black text-foreground">
+                      5
                     </div>
-                    <div className="text-xs text-gray-400">To join</div>
+                    <div className="text-xs text-foreground-subtle">
+                      Tracks available
+                    </div>
                   </div>
                   <div>
-                    <div className="text-2xl font-extrabold text-gray-900">
+                    <div className="font-heading text-2xl font-black text-foreground">
                       30 min
                     </div>
-                    <div className="text-xs text-gray-400">
+                    <div className="text-xs text-foreground-subtle">
                       {payment} payout
                     </div>
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col gap-3 sm:flex-row">
                   <Link
-                    href={VELLOEARN_REGISTER_URL}
-                    className="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-rose-200 transition-all hover:scale-105 active:scale-95 text-center"
+                    href="/go/chatting-with-foreigners"
+                    className="rounded-full bg-cta px-8 py-4 text-center text-base font-extrabold text-white shadow-lg shadow-cta/25 transition-all hover:scale-105 hover:bg-cta-hover active:scale-95"
                   >
                     Start Earning Now →
                   </Link>
                   <Link
                     href="#how-it-works"
-                    className="bg-white hover:bg-gray-50 text-gray-600 font-semibold text-base px-8 py-4 rounded-full border border-gray-200 shadow-sm transition-all hover:scale-105 active:scale-95 text-center"
+                    className="rounded-full border border-border-brand bg-background px-8 py-4 text-center text-base font-bold text-brand shadow-sm transition-all hover:scale-105 hover:bg-brand-light active:scale-95"
                   >
                     See how it works
                   </Link>
                 </div>
 
-                <div className="flex flex-wrap gap-4 mt-6 text-xs text-gray-400">
-                  <span>✅ One-time registration fee</span>
-                  <span>💸 No fees ever</span>
+                <div className="mt-6 flex flex-wrap gap-4 text-xs text-foreground-subtle">
+                  <span>✅ Instant {payment} payouts</span>
                   <span>📱 Phone-only tasks</span>
-                  <span>🌍 Direct {payment} payouts</span>
+                  <span>🌍 61K+ active earners</span>
+                  <span>💸 No monthly fees</span>
                 </div>
               </div>
 
               <div className="relative grid grid-cols-2 gap-3">
-                <div className="col-span-2 relative rounded-2xl overflow-hidden h-48 sm:h-56 shadow-xl">
+                <div className="relative col-span-2 h-48 overflow-hidden rounded-2xl shadow-xl sm:h-56">
                   <Image
                     src={chatImage}
                     alt={`${demonym} chatting online and earning money`}
                     fill
                     className="object-cover"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                    <p className="text-white font-bold text-sm">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                    <p className="text-sm font-bold text-white">
                       💬 Chat with foreigners
                     </p>
-                    <p className="text-white/70 text-xs">
+                    <p className="text-xs text-white/70">
                       Earn from every conversation
                     </p>
                   </div>
                 </div>
-                <div className="relative rounded-2xl overflow-hidden h-40 shadow-xl">
+                <div className="relative h-40 overflow-hidden rounded-2xl shadow-xl">
                   <Image
                     src={aiImage}
-                    alt={`AI training jobs in ${country}`}
+                    alt={`Data labelling jobs in ${country}`}
                     fill
                     className="object-cover"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
-                    <p className="text-white font-bold text-xs">🤖 Train AI</p>
-                    <p className="text-white/60 text-[10px]">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-3">
+                    <p className="text-xs font-bold text-white">
+                      🤖 Data labelling
+                    </p>
+                    <p className="text-[10px] text-white/60">
                       Flexible micro-tasks
                     </p>
                   </div>
                 </div>
-                <div className="relative rounded-2xl overflow-hidden h-40 bg-rose-500 flex items-center justify-center shadow-xl">
-                  <div className="text-center text-white p-4">
-                    <div className="text-3xl font-extrabold">61K+</div>
-                    <div className="text-sm text-rose-100">Active earners</div>
-                    <div className="text-xs text-rose-200 mt-1">
+                <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-brand-dark to-brand shadow-xl">
+                  <div className="p-4 text-center text-white">
+                    <div className="font-heading text-3xl font-black">61K+</div>
+                    <div className="text-sm text-brand-light">
+                      Active earners
+                    </div>
+                    <div className="mt-1 text-xs text-brand-light/70">
                       Join them today
                     </div>
                   </div>
@@ -280,45 +267,45 @@ export default async function CountryPage({ params }: PageProps) {
         <LiveForeignersOnline />
         <TrainingChannelBanner />
 
-        {/* ── DYNAMIC 4-TRACK GRID ── */}
-        <section id="how-it-works" className="py-16 bg-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-12">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+        {/* ── 5-TRACK GRID ── */}
+        <section id="how-it-works" className="bg-background py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mb-12 text-center">
+              <span className="text-sm font-extrabold uppercase tracking-widest text-brand">
                 Ways to earn
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
-                The 4 biggest earners in {country}
+              <h2 className="font-heading mb-3 mt-2 text-3xl font-black text-foreground sm:text-4xl">
+                The 5 biggest earners in {country}
               </h2>
-              <p className="text-gray-500 max-w-xl mx-auto">
+              <p className="mx-auto max-w-xl text-foreground-muted">
                 Pick a track. Every shilling lands in the same {payment} wallet.
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-6">
+            <div className="grid gap-6 sm:grid-cols-2">
               {liveTracks.map((job) => (
                 <div
                   key={job.slug}
-                  className="bg-gray-50 rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm relative overflow-hidden flex flex-col justify-between"
+                  className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border-brand bg-background-muted p-6 shadow-sm sm:p-8"
                 >
                   <div className="relative">
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="mb-4 flex items-center gap-3">
                       <span className="text-4xl">{job.icon}</span>
-                      <span className="bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                      <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">
                         {job.badge}
                       </span>
                     </div>
-                    <h3 className="text-xl font-extrabold text-gray-900 mb-2">
+                    <h3 className="font-heading mb-2 text-xl font-black text-foreground">
                       {job.title}
                     </h3>
-                    <p className="text-sm text-gray-600 mb-6">
+                    <p className="mb-6 text-sm text-foreground-muted">
                       {job.description}
                     </p>
                   </div>
 
                   <Link
-                    href={job.dashboardRoute || VELLOEARN_REGISTER_URL}
-                    className="inline-block bg-rose-500 hover:bg-rose-600 text-white font-bold px-6 py-3 rounded-full transition-all hover:scale-105 text-sm w-full text-center"
+                    href={job.dashboardRoute || "/tracks"}
+                    className="inline-block w-full rounded-full bg-cta px-6 py-3 text-center text-sm font-bold text-white transition-all hover:scale-105 hover:bg-cta-hover"
                   >
                     Start {job.shortTitle} →
                   </Link>
@@ -328,24 +315,24 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
         </section>
 
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-12">
-              <span className="text-rose-500 font-semibold text-sm uppercase tracking-wider">
+        <section className="bg-background-muted py-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <div className="mb-12 text-center">
+              <span className="text-sm font-extrabold uppercase tracking-widest text-brand">
                 3 simple steps
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 mb-3">
+              <h2 className="font-heading mb-3 mt-2 text-3xl font-black text-foreground sm:text-4xl">
                 Start earning today — it&apos;s that easy
               </h2>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid gap-6 md:grid-cols-3">
               {[
                 {
                   icon: "📝",
                   title: "Sign up",
                   description:
-                    "Create your account in 2 minutes. No fees, no CV, no interview.",
+                    "Create your account in 2 minutes. No CV, no interview.",
                 },
                 {
                   icon: "💬",
@@ -361,56 +348,62 @@ export default async function CountryPage({ params }: PageProps) {
               ].map((step, i) => (
                 <div
                   key={i}
-                  className="bg-white rounded-2xl p-6 border border-gray-100 text-center shadow-sm hover:shadow-md transition-shadow"
+                  className="rounded-2xl border border-border-brand bg-background p-6 text-center shadow-sm transition-shadow hover:shadow-md"
                 >
-                  <div className="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-light">
                     <span className="text-3xl">{step.icon}</span>
                   </div>
-                  <div className="text-sm font-mono text-rose-500 mb-1">
+                  <div className="font-mono mb-1 text-sm text-brand">
                     Step {i + 1}
                   </div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-2">
+                  <h3 className="font-heading mb-2 text-lg font-bold text-foreground">
                     {step.title}
                   </h3>
-                  <p className="text-sm text-gray-500">{step.description}</p>
+                  <p className="text-sm text-foreground-muted">
+                    {step.description}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="py-16 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2 text-center">
+        <section className="bg-background py-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <h2 className="font-heading mb-2 text-center text-2xl font-black text-foreground sm:text-3xl">
               More ways to earn in {country}
             </h2>
-            <p className="text-gray-500 text-center mb-10">
+            <p className="mb-10 text-center text-foreground-muted">
               Choose one or combine multiple. All pay directly to {payment}.
             </p>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               {JOB_TYPES.map((job) => (
                 <Link
                   key={job.slug}
-                  href={`/earn/job/${job.slug}/${slug}`}
-                  className="group bg-gray-50 hover:bg-rose-50 border border-gray-100 hover:border-rose-200 rounded-2xl p-5 transition-all"
+                  href={
+                    job.status === "live"
+                      ? job.dashboardRoute || "/tracks"
+                      : "/tracks"
+                  }
+                  className="group rounded-2xl border border-border-brand bg-background-muted p-5 transition-all hover:border-brand/40"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="text-2xl shrink-0">{job.icon}</span>
+                    <span className="shrink-0 text-2xl">{job.icon}</span>
                     <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-bold text-gray-900 text-sm">
+                      <div className="mb-1 flex items-center gap-2">
+                        <h3 className="text-sm font-bold text-foreground">
                           {job.title}
                         </h3>
-                        <span className="text-[10px] bg-rose-100 text-rose-600 font-semibold px-2 py-0.5 rounded-full">
+                        <span className="rounded-full bg-brand-light px-2 py-0.5 text-[10px] font-semibold text-brand">
                           {job.status === "coming-soon"
                             ? "Waitlist"
                             : job.badge}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-500 leading-relaxed">
+                      <p className="text-xs leading-relaxed text-foreground-muted">
                         {job.tagline}
                       </p>
-                      <p className="text-xs text-rose-500 font-medium mt-2 group-hover:underline">
+                      <p className="mt-2 text-xs font-medium text-brand group-hover:underline">
                         Learn more →
                       </p>
                     </div>
@@ -421,40 +414,17 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
         </section>
 
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl font-extrabold text-gray-900 mb-2 text-center">
-              Available across all of {country}
-            </h2>
-            <p className="text-gray-500 text-center text-sm mb-8">
-              Work from home in any city. All you need is a smartphone and{" "}
-              {payment}.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              {cities.map((city) => (
-                <Link
-                  key={city.slug}
-                  href={`/earn/country/${slug}/${city.slug}`}
-                  className="bg-white border border-gray-100 hover:border-rose-200 hover:text-rose-600 text-gray-700 text-sm font-medium px-4 py-2 rounded-full shadow-sm transition-all"
-                >
-                  Jobs in {city.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl font-extrabold text-gray-900 mb-8 text-center">
+        <section className="bg-background-muted py-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <h2 className="font-heading mb-8 text-center text-2xl font-black text-foreground">
               Why {demonym} choose VelloEarn
             </h2>
-            <div className="grid sm:grid-cols-3 gap-5">
+            <div className="grid gap-5 sm:grid-cols-3">
               {[
                 {
                   icon: "✅",
-                  title: "Easy to join",
-                  body: "One-time registration fee. No monthly subscriptions. No hidden charges. Ever.",
+                  title: "Easy to start",
+                  body: "Create your account in two minutes and start your first task straight away.",
                 },
                 {
                   icon: "📱",
@@ -469,28 +439,28 @@ export default async function CountryPage({ params }: PageProps) {
                 {
                   icon: "🌍",
                   title: "Chat with real people",
-                  body: "Real conversations with people from USA, UK, Europe who are lonely and looking for connection.",
+                  body: "Real conversations with people from USA, UK and Europe.",
                 },
                 {
                   icon: "🤖",
-                  title: "Train AI from home",
-                  body: "Rate AI responses, label data, and help train the world's most advanced AI models.",
+                  title: "Multiple earning tracks",
+                  body: "Chat, moderate, label data, take surveys, or review hotels — all under one account.",
                 },
                 {
                   icon: "🏆",
-                  title: "Thriving Community",
-                  body: `Join a thriving community of {demonym} earning money online. You're not alone.`,
+                  title: "Thriving community",
+                  body: `Join thousands of ${demonym} earning money online. You're not alone.`,
                 },
               ].map((card) => (
                 <div
                   key={card.title}
-                  className="bg-gray-50 rounded-2xl p-5 border border-gray-100 hover:border-rose-200 transition-colors"
+                  className="rounded-2xl border border-border-brand bg-background p-5 transition-colors hover:border-brand/40"
                 >
-                  <div className="text-2xl mb-2">{card.icon}</div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1">
+                  <div className="mb-2 text-2xl">{card.icon}</div>
+                  <h3 className="mb-1 text-sm font-bold text-foreground">
                     {card.title}
                   </h3>
-                  <p className="text-xs text-gray-500 leading-relaxed">
+                  <p className="text-xs leading-relaxed text-foreground-muted">
                     {card.body}
                   </p>
                 </div>
@@ -499,21 +469,21 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
         </section>
 
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl font-extrabold text-gray-900 mb-8 text-center">
+        <section className="bg-background py-16">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
+            <h2 className="font-heading mb-8 text-center text-2xl font-black text-foreground">
               Questions? We&apos;ve got answers.
             </h2>
             <div className="space-y-4">
               {faqs.map((faq, i) => (
                 <div
                   key={i}
-                  className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 hover:shadow-md transition-shadow"
+                  className="rounded-2xl border border-border-brand bg-background-muted p-5 shadow-sm transition-shadow hover:shadow-md"
                 >
-                  <h3 className="font-semibold text-gray-900 text-sm sm:text-base mb-2">
+                  <h3 className="mb-2 text-sm font-semibold text-foreground sm:text-base">
                     {faq.question}
                   </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">
+                  <p className="text-sm leading-relaxed text-foreground-muted">
                     {faq.answer}
                   </p>
                 </div>
@@ -522,49 +492,43 @@ export default async function CountryPage({ params }: PageProps) {
           </div>
         </section>
 
-        <section className="relative py-20 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-rose-500 to-pink-600" />
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full translate-x-1/3 -translate-y-1/2 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-white/10 rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
+        <section className="relative overflow-hidden bg-gradient-to-br from-brand-dark to-brand py-20">
+          <div className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] translate-x-1/3 -translate-y-1/2 rounded-full bg-white/10" />
+          <div className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 -translate-x-1/3 translate-y-1/3 rounded-full bg-white/10" />
 
-          <div className="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full mb-6">
+          <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm">
               🚀 Thousands of {demonym} already earning
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4">
+            <h2 className="font-heading mb-4 text-3xl font-black leading-tight text-white sm:text-4xl md:text-5xl">
               Your first {payment} payout could be <br />
-              <span className="text-rose-200">today.</span>
+              <span className="text-accent">today.</span>
             </h2>
 
-            <p className="text-rose-100 text-lg mb-8 max-w-xl mx-auto">
-              One-time registration fee. No experience needed. No ongoing fees.
-              Start earning immediately.
+            <p className="mx-auto mb-8 max-w-xl text-lg text-brand-light/90">
+              Choose a track. Complete real tasks. Withdraw to {payment} when
+              approved.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-6 mb-8 text-white/80 text-sm">
-              <span>✅ One-time registration fee</span>
-              <span>💸 No fees ever</span>
+            <div className="mb-8 flex flex-wrap justify-center gap-6 text-sm text-brand-light/80">
               <span>📱 Work from your phone</span>
               <span>⚡ Instant {payment} payouts</span>
+              <span>🌍 61K+ active earners</span>
             </div>
 
             <Link
-              href={VELLOEARN_REGISTER_URL}
-              className="inline-block bg-white text-rose-500 hover:bg-rose-50 font-extrabold text-xl px-12 py-5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all"
+              href="/go/chatting-with-foreigners"
+              className="inline-block rounded-full bg-cta px-12 py-5 text-xl font-extrabold text-white shadow-2xl transition-all hover:scale-105 hover:bg-cta-hover active:scale-95"
             >
               Start Earning Now →
             </Link>
-
-            <p className="text-rose-200/70 text-sm mt-4">
-              No credit card · No payment required · Start earning instantly
-            </p>
           </div>
         </section>
 
-        <section className="py-10 bg-gray-50 border-t border-gray-100">
-          <div className="max-w-3xl mx-auto px-4 text-center">
-            <p className="text-xs text-gray-400 mb-4 font-medium uppercase tracking-wider">
+        <section className="border-t border-border-brand bg-background-muted py-10">
+          <div className="mx-auto max-w-3xl px-4 text-center">
+            <p className="mb-4 text-xs font-medium uppercase tracking-wider text-foreground-subtle">
               Also available in
             </p>
             <div className="flex flex-wrap justify-center gap-3">
@@ -572,7 +536,7 @@ export default async function CountryPage({ params }: PageProps) {
                 <Link
                   key={m.slug}
                   href={`/earn/country/${m.slug}`}
-                  className="text-sm text-gray-600 bg-white border border-gray-100 px-4 py-2 rounded-full hover:border-rose-200 hover:text-rose-600 transition-all shadow-sm"
+                  className="rounded-full border border-border-brand bg-background px-4 py-2 text-sm text-foreground-muted shadow-sm transition-all hover:border-brand/40 hover:text-brand"
                 >
                   Earn in {m.country} →
                 </Link>
