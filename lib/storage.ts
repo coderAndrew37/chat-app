@@ -85,7 +85,7 @@ export function read(): DashboardState {
   if (typeof window === "undefined") return base;
 
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = window.localStorage.getItem(KEY);
     if (!raw) return base;
 
     const stored = JSON.parse(raw) as Record<string, unknown> | null;
@@ -135,7 +135,7 @@ export function read(): DashboardState {
 export function write(s: DashboardState) {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(KEY, JSON.stringify(s));
+    window.localStorage.setItem(KEY, JSON.stringify(s));
   } catch {
     /* quota exceeded / private mode */
   }

@@ -18,9 +18,12 @@ export default function InstallPrompt() {
   const [isIOS, setIsIOS] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
   const [showPrompt, setShowPrompt] = useState(false);
-  const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
+  const [installEvent, setInstallEvent] =
+    useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     // Check client state
     const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
     const standalone = window.matchMedia("(display-mode: standalone)").matches;
@@ -36,9 +39,14 @@ export default function InstallPrompt() {
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
 
     // Batch prompt check in a single timer to avoid synchronous cascade warnings
-    let timer: NodeJS.Timeout;
+    let timer: NodeJS.Timeout | undefined;
     if (!standalone) {
-      const dismissed = localStorage.getItem("pwa-install-dismissed");
+      let dismissed: string | null = null;
+      try {
+        dismissed = window.localStorage.getItem("pwa-install-dismissed");
+      } catch {
+        /* storage blocked */
+      }
       if (!dismissed) {
         timer = setTimeout(() => {
           setIsIOS(iOS);
@@ -49,7 +57,10 @@ export default function InstallPrompt() {
     }
 
     return () => {
-      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      window.removeEventListener(
+        "beforeinstallprompt",
+        handleBeforeInstallPrompt,
+      );
       if (timer) clearTimeout(timer);
     };
   }, []);
@@ -67,7 +78,13 @@ export default function InstallPrompt() {
   };
 
   const handleDismiss = () => {
-    localStorage.setItem("pwa-install-dismissed", "true");
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem("pwa-install-dismissed", "true");
+      } catch {
+        /* storage blocked */
+      }
+    }
     setShowPrompt(false);
   };
 
@@ -84,21 +101,44 @@ export default function InstallPrompt() {
                 <span className="text-2xl">📱</span>
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-gray-900 text-sm">Install VelloEarn</h3>
+                <h3 className="font-bold text-gray-900 text-sm">
+                  Install VelloEarn
+                </h3>
                 <p className="text-xs text-gray-500 mt-1">
-                  Tap the share button then &quot;Add to Home Screen&quot; to install the app.
+                  Tap the share button then &quot;Add to Home Screen&quot; to
+                  install the app.
                 </p>
                 <div className="flex items-center gap-2 mt-3">
                   <div className="flex items-center gap-1 bg-gray-100 rounded-lg px-2 py-1">
-                    <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    <svg
+                      className="w-4 h-4 text-gray-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                      />
                     </svg>
                     <span className="text-xs text-gray-700">Share</span>
                   </div>
                   <span className="text-xs text-gray-400">→</span>
                   <div className="flex items-center gap-1 bg-gray-100 rounded-lg px-2 py-1">
-                    <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    <svg
+                      className="w-4 h-4 text-gray-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                      />
                     </svg>
                     <span className="text-xs text-gray-700">Add to Home</span>
                   </div>
@@ -108,8 +148,18 @@ export default function InstallPrompt() {
                 onClick={handleDismiss}
                 className="text-gray-400 hover:text-gray-600 transition-colors"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
@@ -126,9 +176,12 @@ export default function InstallPrompt() {
                 <span className="text-2xl">📲</span>
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-gray-900 text-sm">Install VelloEarn App</h3>
+                <h3 className="font-bold text-gray-900 text-sm">
+                  Install VelloEarn App
+                </h3>
                 <p className="text-xs text-gray-500 mt-1">
-                  Get the app for a better experience with faster loading and offline access.
+                  Get the app for a better experience with faster loading and
+                  offline access.
                 </p>
                 <button
                   onClick={handleInstallClick}
@@ -141,8 +194,18 @@ export default function InstallPrompt() {
                 onClick={handleDismiss}
                 className="text-gray-400 hover:text-gray-600 transition-colors"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>

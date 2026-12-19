@@ -2,16 +2,6 @@
 
 /**
  * WhatsAppWidget — VelloEarn edition
- *
- * - Detects the current track from the URL (/chat, /chat-moderation, /data-labelling, /surveys)
- * - On a track page: skips "which track?" and goes straight to intent → name
- * - On generic pages: asks which account, then intent → name
- * - Final screen:
- *     • "Unlock" intent  → primary CTA to LipwaHub checkout (signup?product=...)
- *                          + secondary "Ask on WhatsApp"
- *     • "Question"/"Help" → primary CTA to WhatsApp with prefilled context
- * - Rate-limits: max 3 opens per hour per browser (localStorage)
- * - Styled in VelloEarn teal/coral (not generic dark)
  */
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
@@ -26,8 +16,9 @@ const MAX_SESSIONS = 6;
 const WINDOW_MS = 60 * 60 * 1000;
 
 function checkRateLimit(): { allowed: boolean; remainingMs: number } {
+  if (typeof window === "undefined") return { allowed: true, remainingMs: 0 };
   try {
-    const raw = localStorage.getItem(RATE_KEY);
+    const raw = window.localStorage.getItem(RATE_KEY);
     const sessions = raw ? (JSON.parse(raw) as number[]) : [];
     const now = Date.now();
     const recent = sessions.filter((t) => now - t < WINDOW_MS);
@@ -35,7 +26,7 @@ function checkRateLimit(): { allowed: boolean; remainingMs: number } {
       const oldest = Math.min(...recent);
       return { allowed: false, remainingMs: WINDOW_MS - (now - oldest) };
     }
-    localStorage.setItem(RATE_KEY, JSON.stringify([...recent, now]));
+    window.localStorage.setItem(RATE_KEY, JSON.stringify([...recent, now]));
     return { allowed: true, remainingMs: 0 };
   } catch {
     return { allowed: true, remainingMs: 0 };
@@ -174,16 +165,16 @@ export default function WhatsAppWidget({
   }, [stepIdx, open, done, steps]);
 
   useEffect(() => {
-    if (open) {
-      const t = setTimeout(() => setMounted(true), 10);
-      return () => clearTimeout(t);
-    }
-    setMounted(false);
+    if (!open) return;
+
+    const t = setTimeout(() => setMounted(true), 10);
+    return () => clearTimeout(t);
   }, [open]);
 
   // ── Open ────────────────────────────────────────────────────────────────────
   const handleOpen = useCallback(() => {
     if (open) {
+      setMounted(false);
       setOpen(false);
       return;
     }

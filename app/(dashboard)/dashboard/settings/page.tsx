@@ -73,12 +73,14 @@ function SettingsForm({ state, save, country, countryKey }: FormProps) {
   };
 
   const resetAll = () => {
-    try {
-      localStorage.removeItem(KEY);
-    } catch {
-      /* ignore */
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.removeItem(KEY);
+      } catch {
+        /* ignore */
+      }
+      window.location.reload();
     }
-    window.location.reload();
   };
 
   const previewCountry = COUNTRIES[selectedCountry];
@@ -97,7 +99,9 @@ function SettingsForm({ state, save, country, countryKey }: FormProps) {
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Profile */}
         <form onSubmit={saveProfile} className={`${CARD} p-4 sm:p-5`}>
-          <h3 className="font-heading font-bold text-[#14213d]">Your profile</h3>
+          <h3 className="font-heading font-bold text-[#14213d]">
+            Your profile
+          </h3>
           <div className="mt-4 space-y-3.5">
             <div>
               <label className="mb-1 block text-xs font-semibold text-[#14213d]">
@@ -215,9 +219,7 @@ function SettingsForm({ state, save, country, countryKey }: FormProps) {
 
       {/* Reset */}
       <div className={`${CARD} border-[#fde8e6] p-4 sm:p-5`}>
-        <h3 className="font-heading font-bold text-[#14213d]">
-          Reset my data
-        </h3>
+        <h3 className="font-heading font-bold text-[#14213d]">Reset my data</h3>
         <p className="mt-1 text-xs text-[#667088]">
           Permanently clears your profile, tasks, drafts, wallet, transactions,
           and daily progress from this browser.
