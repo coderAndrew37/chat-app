@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import LiveForeignersOnline from "@/app/components/LiveForeignersOnline";
+import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
+import { VELLOEARN_REGISTER_URL } from "@/lib/constants";
 import {
   ArrowRight,
   BadgeCheck,
@@ -12,9 +13,8 @@ import {
   Smartphone,
   Wallet,
 } from "lucide-react";
-import TrainingChannelBanner from "@/app/components/TrainingChannelBanner";
-import LiveForeignersOnline from "@/app/components/LiveForeignersOnline";
-import { VELLOEARN_REGISTER_URL } from "@/lib/constants.ts";
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "VelloEarn — Get Paid to Chat with Foreigners",
@@ -604,12 +604,12 @@ export default function VelloEarnLandingPage() {
           <p className="mx-auto mt-2 max-w-md text-sm text-teal-100/85">
             Choose your account and unlock your starter guide via M-Pesa today.
           </p>
-          <a
+          <Link
             href="/go/chatting-with-foreigners"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#ff5a4e] px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#e6483c]"
           >
             CREATE YOUR CHATTING ACCOUNT <ArrowRight className="h-4 w-4" />
-          </a>
+          </Link>
           <p className="mt-3 text-[11px] text-teal-100/70">
             Secure sign-up · M-Pesa and mobile money · Earnings not guaranteed
           </p>
@@ -666,9 +666,7 @@ export default function VelloEarnLandingPage() {
             <Link href="/privacy" className="hover:text-slate-900">
               Privacy
             </Link>
-            <Link href="/refund" className="hover:text-slate-900">
-              Refunds
-            </Link>
+
             <Link href="/contact" className="hover:text-slate-900">
               Contact
             </Link>

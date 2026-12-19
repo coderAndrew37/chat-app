@@ -25,7 +25,7 @@ export type JobType = {
   dashboardRoute?: string;
 };
 
-// ─── Markets (6 live countries — expand later) ────────────────────────────────
+// ─── Markets (6 live countries) ───────────────────────────────────────────────
 
 export const MARKETS: Market[] = [
   {
@@ -108,7 +108,7 @@ export const MARKETS: Market[] = [
   },
 ];
 
-// ─── Job Types (5 live tracks) ────────────────────────────────────────────────
+// ─── Job Types (5 live tracks + 2 waitlist) ───────────────────────────────────
 
 export const JOB_TYPES: JobType[] = [
   {
@@ -164,7 +164,7 @@ export const JOB_TYPES: JobType[] = [
     dashboardRoute: "/go/surveys-account",
   },
   {
-    slug: "data-labelling",
+    slug: "hotel-reviews",
     title: "Hotel Reviews",
     shortTitle: "hotel reviews",
     icon: "🏨",

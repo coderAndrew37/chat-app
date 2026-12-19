@@ -1,10 +1,8 @@
-// app/robots.ts
 import type { MetadataRoute } from "next";
 
-// Standardized fallback path to prevent subdomain fragmentation
-const BASE_URL = 
-  process.env.NEXT_PUBLIC_SITE_URL || 
-  process.env.NEXT_PUBLIC_BASE_URL || 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.NEXT_PUBLIC_BASE_URL ||
   "https://www.velloearn.co.ke";
 
 export default function robots(): MetadataRoute.Robots {
@@ -13,8 +11,18 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // FIXED: Shield checkout and application screens from index spiders completely
-        disallow: ["/api/", "/admin/", "/_next/", "/join", "/dashboard/" "/tracks/", "/chat/", "/chat-moderation/", "/surveys/"],
+        disallow: [
+          "/api/",
+          "/admin/",
+          "/_next/",
+          "/join",
+          "/dashboard/",
+          "/go/",
+          "/tracks/",
+          "/chat/",
+          "/chat-moderation/",
+          "/surveys/",
+        ],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,
