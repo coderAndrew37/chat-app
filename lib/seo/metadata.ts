@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
-import type { Market, JobType, City } from "./keyword-matrix";
 import { BASE_URL as CONFIG_BASE_URL } from "@/lib/config";
+import type { Metadata } from "next";
+import type { Market } from "./keyword-matrix";
 
 const SITE_NAME = "VelloEarn";
 const BASE_URL = CONFIG_BASE_URL.replace(/\/$/, "");
@@ -11,9 +11,6 @@ const BASE_URL = CONFIG_BASE_URL.replace(/\/$/, "");
 
 export const paths = {
   country: (m: Market) => `/earn/country/${m.slug}`,
-  city: (m: Market, c: City) => `/earn/country/${m.slug}/${c.slug}`,
-  jobRoot: (j: JobType) => `/earn/job/${j.slug}`,
-  jobCountry: (j: JobType, m: Market) => `/earn/job/${j.slug}/${m.slug}`,
   blog: (slug: string) => `/blog/${slug}`,
 };
 
@@ -23,7 +20,9 @@ const abs = (path: string) => `${BASE_URL}${path}`;
 
 /** Pick the first candidate that fits; fall back to the shortest one. */
 function fitTitle(candidates: string[], max = 60): string {
-  return candidates.find((c) => c.length <= max) ?? candidates[candidates.length - 1];
+  return (
+    candidates.find((c) => c.length <= max) ?? candidates[candidates.length - 1]
+  );
 }
 
 /** Trim a description at a word boundary. */
@@ -39,7 +38,7 @@ export function homepageMetadata(): Metadata {
   return {
     title: "VelloEarn — Legit Online Jobs Across Africa | Mobile Payouts",
     description: fitDescription(
-      "Earn from your phone: remote chatting, AI training, paid surveys & teaching. Direct payouts via M-Pesa, MTN MoMo, OPay & Orange Money."
+      "Earn from your phone: remote chatting, AI training, paid surveys & teaching. Direct payouts via M-Pesa, MTN MoMo, OPay & Orange Money.",
     ),
     keywords: [
       "online jobs Kenya",
@@ -64,7 +63,8 @@ export function homepageMetadata(): Metadata {
     twitter: {
       card: "summary_large_image",
       title: "VelloEarn — Legit Online Jobs | Local Mobile Payouts",
-      description: "Earn from your phone. Remote chatting, AI training, surveys & more.",
+      description:
+        "Earn from your phone. Remote chatting, AI training, surveys & more.",
     },
     alternates: { canonical: BASE_URL },
   };
@@ -76,7 +76,9 @@ export function countryPageMetadata(market: Market): Metadata {
   const { country, payment, currency, topEarning, demonym, slug } = market;
   const url = abs(paths.country(market));
 
-  const isDiaspora = ["saudi-arabia", "qatar", "oman", "lebanon"].includes(slug);
+  const isDiaspora = ["saudi-arabia", "qatar", "oman", "lebanon"].includes(
+    slug,
+  );
 
   const title = isDiaspora
     ? fitTitle([
@@ -91,7 +93,7 @@ export function countryPageMetadata(market: Market): Metadata {
   const description = fitDescription(
     isDiaspora
       ? `Legit online jobs for ${demonym}. Earn during off-hours with instant payouts to ${payment}. Chatting, AI tasks & micro-jobs. Free to apply.`
-      : `Legit online jobs in ${country} paid to ${payment}. Chatting, AI training, surveys & more. Top earners make ${topEarning}/month. Free to apply.`
+      : `Legit online jobs in ${country} paid to ${payment}. Chatting, AI training, surveys & more. Top earners make ${topEarning}/month. Free to apply.`,
   );
 
   return {
@@ -107,88 +109,17 @@ export function countryPageMetadata(market: Market): Metadata {
       `online jobs for ${demonym}`,
       `earn money online ${country}`,
     ],
-    openGraph: { title, description, url, siteName: SITE_NAME, type: "website" },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: SITE_NAME,
+      type: "website",
+    },
     twitter: {
       card: "summary_large_image",
       title,
       description: `Earn ${currency} from your phone. Legit remote work for ${demonym}.`,
-    },
-    alternates: { canonical: url },
-  };
-}
-
-// ─── City page: /earn/country/[country]/[city] ───────────────────────────────
-
-export function cityPageMetadata(market: Market, city: City): Metadata {
-  const { country, payment } = market;
-  const url = abs(paths.city(market, city));
-
-  const title = fitTitle([
-    `Online Jobs in ${city.name}, ${country} — Paid via ${payment} | VelloEarn`,
-    `Online Jobs in ${city.name}, ${country} | VelloEarn`,
-  ]);
-
-  const description = fitDescription(
-    `Online jobs in ${city.name}, ${country}: remote chatting, AI training and survey work paid directly to ${payment}. Apply free.`
-  );
-
-  return {
-    title,
-    description,
-    keywords: [
-      `online jobs ${city.name}`,
-      `work from home ${city.name}`,
-      `remote jobs ${city.name} ${country}`,
-      `earn money online ${city.name}`,
-      `${city.name} ${payment} jobs`,
-    ],
-    openGraph: {
-      title: `Online Jobs in ${city.name} — Paid via ${payment}`,
-      description: `Remote work for ${city.name} residents. No laptop needed. Free to apply.`,
-      url,
-      siteName: SITE_NAME,
-      type: "website",
-    },
-    alternates: { canonical: url },
-  };
-}
-
-// ─── Job × country page: /earn/job/[jobSlug]/[country] ───────────────────────
-
-export function jobCountryPageMetadata(market: Market, jobType: JobType): Metadata {
-  const { country, payment } = market;
-  const url = abs(paths.jobCountry(jobType, market));
-
-  // Avoid "Micro-Jobs Jobs" / "Side Hustles Jobs"
-  const label = /(jobs|hustles)$/i.test(jobType.title)
-    ? jobType.title
-    : `${jobType.title} Jobs`;
-
-  const title = fitTitle([
-    `${label} in ${country} — Paid via ${payment} | VelloEarn`,
-    `${label} in ${country} | VelloEarn`,
-  ]);
-
-  const description = fitDescription(
-    `${jobType.tagline} ${jobType.shortTitle} jobs in ${country} with direct ${payment} payouts. Free to apply.`
-  );
-
-  return {
-    title,
-    description,
-    keywords: [
-      `${jobType.shortTitle} jobs ${country}`,
-      `${jobType.shortTitle} jobs ${country} ${payment}`,
-      `online ${jobType.shortTitle} ${country}`,
-      `earn from ${jobType.shortTitle} ${country}`,
-      `legit ${jobType.shortTitle} jobs ${country}`,
-    ],
-    openGraph: {
-      title: `${label} in ${country} | ${payment}`,
-      description: jobType.tagline,
-      url,
-      siteName: SITE_NAME,
-      type: "website",
     },
     alternates: { canonical: url },
   };
@@ -270,7 +201,9 @@ export function jobPostingSchema(opts: {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
-        addressCountry: opts.countryCode ? opts.countryCode.toUpperCase() : opts.country,
+        addressCountry: opts.countryCode
+          ? opts.countryCode.toUpperCase()
+          : opts.country,
       },
     },
     employmentType: "CONTRACTOR",
