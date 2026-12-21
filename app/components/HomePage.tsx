@@ -34,7 +34,7 @@ const TRACKS = [
     badge: "Most popular",
   },
   {
-    slug: "data-labelling-account",
+    slug: "hotel-reviews-account",
     name: "Review Hotels",
     payout: "KES 250 – 800 / review",
     pitch: "Honest reviews of hotels, lodges, and resorts across the region.",
