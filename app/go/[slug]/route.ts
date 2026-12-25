@@ -8,6 +8,8 @@ const ALLOWED = new Set([
   "chat-moderation-account",
   "data-labelling-account",
   "surveys-account",
+  "hotel-reviews-account",
+  "funza-wazungu-kiswahili",
 ]);
 
 export async function GET(
