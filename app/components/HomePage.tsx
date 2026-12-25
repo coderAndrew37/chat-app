@@ -69,6 +69,17 @@ const TRACKS = [
     image:
       "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&q=80",
   },
+  {
+    slug: "funza-wazungu-kiswahili",
+    name: "Funza Wazungu Kiswahili",
+    payout: "KES 6,000 – 28,000 / month",
+    pitch: "Message real people abroad. No experience or laptop needed.",
+    icon: "💬",
+    image:
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+    preferred: true,
+    badge: "Hot",
+  },
 ];
 
 const STEPS = [
