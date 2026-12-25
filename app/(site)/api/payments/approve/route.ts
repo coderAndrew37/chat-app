@@ -1,25 +1,34 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
-import { createAdminClient } from "@/lib/supabase/admin"; // service-role client
+import { supabaseAdmin } from "@/lib/supabase/admin"; // service-role client
 
-const hash = (v: string) => createHash("sha256").update(v.trim().toLowerCase()).digest("hex");
+const hash = (v: string) =>
+  createHash("sha256").update(v.trim().toLowerCase()).digest("hex");
 
 export async function POST(req: NextRequest) {
   const { submissionId } = await req.json();
-  const supabase = createAdminClient();
+  const supabase = supabaseAdmin();
 
   const { data: submission, error } = await supabase
     .from("payment_submissions")
     .update({ status: "approved", approved_at: new Date().toISOString() })
     .eq("id", submissionId)
-    .select("*, profiles!payment_submissions_user_id_fkey(id, fbclid, gclid, phone, email)")
+    .select(
+      "*, profiles!payment_submissions_user_id_fkey(id, fbclid, gclid, phone, email)",
+    )
     .single();
 
   if (error || !submission) {
-    return NextResponse.json({ error: "Submission not found" }, { status: 404 });
+    return NextResponse.json(
+      { error: "Submission not found" },
+      { status: 404 },
+    );
   }
 
-  await supabase.from("profiles").update({ is_activated: true }).eq("id", submission.user_id);
+  await supabase
+    .from("profiles")
+    .update({ is_activated: true })
+    .eq("id", submission.user_id);
 
   const p = submission.profiles;
 
@@ -30,15 +39,17 @@ export async function POST(req: NextRequest) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          data: [{
-            event_name: "Activated",
-            event_time: Math.floor(Date.now() / 1000),
-            action_source: "website",
-            user_data: { ph: [hash(p.phone)], em: [hash(p.email)] },
-            custom_data: { currency: "KES", value: submission.amount },
-          }],
+          data: [
+            {
+              event_name: "Activated",
+              event_time: Math.floor(Date.now() / 1000),
+              action_source: "website",
+              user_data: { ph: [hash(p.phone)], em: [hash(p.email)] },
+              custom_data: { currency: "KES", value: submission.amount },
+            },
+          ],
         }),
-      }
+      },
     );
   }
 
